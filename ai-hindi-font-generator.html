@@ -1,0 +1,398 @@
+---
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Hindi Font Generator Helper: AI Prompts and Fonts by Occasion</title>
+<meta name="description" content="Free AI Hindi font generator helper. Copy AI prompts for Gemini or ChatGPT, then see your Hindi text in fonts picked for birthdays, weddings and more.">
+<link rel="canonical" href="https://hindifontgen.in/ai-hindi-font-generator-helper.html">
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HindiFontGen">
+<meta property="og:title" content="AI Hindi Font Generator Helper: AI Prompts and Fonts by Occasion">
+<meta property="og:description" content="Copy ready AI prompts, then see your Hindi text in fonts that suit the occasion.">
+<meta property="og:url" content="https://hindifontgen.in/ai-hindi-font-generator-helper.html">
+<meta property="og:image" content="https://hindifontgen.in/hindifontgen-intro.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0A6E5A">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;600&family=Mukta:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+
+{% raw %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"AI Hindi Font Generator Helper","url":"https://hindifontgen.in/ai-hindi-font-generator-helper.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"HindiFontGen","url":"https://hindifontgen.in/"}}
+</script>
+
+<style>
+  .et{--g900:#064B3E;--g700:#0A6E5A;--g100:#D8EBE5;--g50:#F0F7F4;--ink:#14201C;--muted:#4B5F58;--line:#C5DAD2;
+    font-family:"Mukta","Hind","Noto Sans Devanagari",system-ui,sans-serif;color:var(--ink);line-height:1.65;font-size:17px;
+    width:100%;max-width:1120px;margin:0 auto;padding:24px 16px 56px;overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  .et *,.et *::before,.et *::after{box-sizing:border-box}
+  .et h1{font-size:clamp(1.85rem,6vw,3rem);line-height:1.12;font-weight:700;letter-spacing:-.01em;margin:0 0 10px;color:var(--g900);overflow-wrap:anywhere}
+  .et h2{font-size:clamp(1.35rem,3.6vw,1.65rem);line-height:1.25;font-weight:700;margin:0 0 10px;color:var(--g900)}
+  .et h3{font-size:1.1rem;font-weight:700;margin:0 0 4px;color:var(--ink)}
+  .et p{margin:0 0 12px}
+  .et a{color:var(--g700);text-decoration:underline;text-underline-offset:3px}
+  .et a:hover{color:var(--g900)}
+  .et-lead{max-width:62ch;color:var(--muted);font-size:1.1rem;margin-bottom:8px}
+  .et-by{font-size:.95rem;color:var(--muted);margin-bottom:24px}
+  .et-prose{max-width:68ch}
+  .et section{margin-top:48px}
+  .et-grid,.et-twocol{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+  .et-grid>*,.et-twocol>*{min-width:0}
+  @media (min-width:880px){.et-grid,.et-twocol{grid-template-columns:repeat(2,minmax(0,1fr))}.et{padding:36px 24px 72px}}
+
+  .et-pane{border:2px solid var(--line);border-radius:14px;padding:14px;background:#fff;display:flex;flex-direction:column;min-width:0}
+  .et-label{display:block;font-weight:700;font-size:1rem;color:var(--g900);margin-bottom:8px}
+  .et-meta{font-size:.9rem;color:var(--muted)}
+  .et-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 4px}
+  .et-chip{border:1.5px solid var(--g700);color:var(--g900);background:#fff;border-radius:999px;padding:6px 14px;min-height:38px;font:inherit;font-size:.95rem;cursor:pointer;text-align:left}
+  .et-chip:hover{background:var(--g100)}
+  .et-chip[aria-pressed="true"]{background:var(--g700);color:#fff}
+  .et-sub .et-chip{border-radius:8px;border-color:var(--line);color:var(--ink)}
+  .et-sub .et-chip[aria-pressed="true"]{background:var(--g50);border-color:var(--g700);color:var(--ink)}
+  #txt{display:block;width:100%;border:2px solid var(--line);border-radius:10px;padding:12px 14px;font:inherit;font-size:1.1rem;color:var(--ink);background:var(--g50);margin-bottom:10px}
+  #txt:focus{outline:3px solid var(--g700);outline-offset:1px;background:#fff}
+  .et input[type=range]{accent-color:var(--g700);width:100%;min-height:32px}
+  .et-pre{background:var(--g50);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font-size:.98rem;line-height:1.55;margin-bottom:8px;overflow-wrap:anywhere}
+  .et-btn{font:inherit;font-weight:600;border-radius:10px;padding:8px 16px;min-height:44px;border:2px solid var(--g700);cursor:pointer;background:#fff;color:var(--g900);text-decoration:none!important;display:inline-flex;align-items:center}
+  .et-btn:hover{background:var(--g100)}
+  .et-btn.primary{background:var(--g700);color:#fff!important}
+  .et-btn.primary:hover{background:var(--g900);border-color:var(--g900)}
+  .et-btn:focus-visible,.et-chip:focus-visible,.et input:focus-visible,.et summary:focus-visible,.et a:focus-visible{outline:3px solid #E9A400;outline-offset:2px}
+  .et-step{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--g700);color:#fff;font-size:.9rem;margin-right:8px}
+  .et-card{border:2px solid var(--line);border-radius:14px;padding:14px;background:#fff}
+  .et-card .sample{background:var(--g900);color:#FFE9A8;border-radius:10px;padding:10px 14px;margin:8px 0;font-size:var(--sz,34px);line-height:1.6;overflow-wrap:anywhere;font-family:"Hind",sans-serif}
+  .et-card .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+  #status{min-height:1.5em;font-size:.95rem;color:var(--g700);font-weight:600;margin:10px 0 0}
+  .et-note{background:var(--g50);border-left:5px solid var(--g700);padding:12px 16px;border-radius:0 10px 10px 0;margin:16px 0}
+  .et-note p:last-child{margin-bottom:0}
+  .et-steps{max-width:68ch;padding-left:1.25rem;margin:0 0 12px}
+  .et-steps li{margin-bottom:10px}
+  .et-faq details{border-bottom:1px solid var(--line);padding:12px 0}
+  .et-faq summary{font-weight:700;cursor:pointer;color:var(--g900);font-size:1.06rem}
+  .et-faq details p{margin:8px 0 0;max-width:68ch}
+  .et-about{border:2px solid var(--line);border-radius:14px;padding:16px;background:var(--g50);max-width:68ch}
+  @media (prefers-reduced-motion:reduce){.et *{transition:none!important;scroll-behavior:auto!important}}
+</style>
+{% endraw %}
+</head>
+<body>
+{% include header.html %}
+
+<main id="main" class="et">
+
+  <h1>AI Hindi font generator helper</h1>
+  <p class="et-lead">Make a Hindi greeting in three steps. Copy ready AI prompts for the wish and the background, then see your Hindi text in fonts chosen for the occasion. Free, and it runs in your browser.</p>
+  <p class="et-by">By <a href="/author.html">Ali Hamza</a>. Last reviewed December 2026.</p>
+
+  <div class="et-pane" id="tool">
+    <span class="et-label" id="l1">Choose an occasion</span>
+    <div class="et-chips" id="occ" role="group" aria-labelledby="l1"></div>
+  </div>
+
+  <div class="et-pane et-sub" style="margin-top:18px">
+    <label class="et-label" for="txt">Your Hindi text</label>
+    <input type="text" id="txt" lang="hi" maxlength="120" autocomplete="off" placeholder="Type or paste your Hindi line here">
+    <div class="et-chips" id="phr" role="group" aria-label="Sample phrases"></div>
+    <label for="size" class="et-meta" style="margin-top:12px">Preview size: <span id="sv">34</span>px</label>
+    <input type="range" id="size" min="22" max="64" value="34">
+    <p class="et-meta" style="margin:10px 0 0">Only know the words in English letters? Convert them first with the <a href="/hinglish-to-hindi-typing.html">Hinglish to Hindi converter</a>.</p>
+  </div>
+
+  <h2 id="h-fonts" style="margin-top:32px">Fonts that suit <span id="on">this occasion</span></h2>
+  <div class="et-note"><p id="tip"></p></div>
+  <div class="et-twocol" id="cards" aria-live="polite"></div>
+  <p id="status" role="status"></p>
+  <p style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap"><a class="et-btn primary" href="/">Save it as an image in the Hindi font generator</a><a class="et-btn" href="#prompts">Get AI prompts for this occasion</a></p>
+  <noscript><p class="et-note">This helper needs JavaScript. The guide below works without it.</p></noscript>
+
+  <section id="prompts" aria-labelledby="h-prompts">
+    <h2 id="h-prompts">AI prompts for <span id="on2">this occasion</span></h2>
+    <div class="et-prose">
+      <p>Copy a prompt into Gemini, ChatGPT or any AI tool. The prompts follow the occasion chosen in the tool at the top, so <a href="#tool">change it there</a> if you need another one.</p>
+    </div>
+    <div class="et-grid">
+      <div class="et-pane">
+        <h3>Prompt for the Hindi wish</h3>
+        <div class="et-pre" id="pr1"></div>
+        <div><button type="button" class="et-btn" id="c1">Copy wish prompt</button></div>
+      </div>
+      <div class="et-pane">
+        <h3>Prompt for the background image</h3>
+        <div class="et-pre" id="pr2"></div>
+        <div><button type="button" class="et-btn" id="c2">Copy image prompt</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-what">
+    <h2 id="h-what">What is an AI Hindi font generator helper?</h2>
+    <div class="et-prose">
+      <p>People who search for an AI Hindi font generator usually want a finished Hindi greeting: a good wish, a nice picture and clean letters. No single tool does all three well, so this helper splits the job into parts that each tool does best.</p>
+      <p>The AI part happens in Gemini, ChatGPT or any tool you choose. This page prepares the prompts for it. The font part happens here: it shows your Hindi text in fonts suited to the occasion. The helper does not run an AI model on our server, and the font suggestions are chosen by hand, not by AI.</p>
+      <p>It is made for anyone who posts a birthday wish on Instagram, sends a WhatsApp status for Raksha Bandhan, designs a small wedding card or just wants a better looking Hindi line, and does not want to learn design software first.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-how">
+    <h2 id="h-how">How to use it</h2>
+    <ol class="et-steps">
+      <li><strong>Choose the occasion</strong> at the top. The sample phrases, fonts and prompts change with it.</li>
+      <li><strong>Type or pick a Hindi line</strong> and compare it in the four fonts. Use the size slider to see how it looks big or small.</li>
+      <li><strong>Copy the prompts</strong> from the section above. Run the wish prompt to get Hindi messages, and the image prompt to get a background with room for your words.</li>
+      <li><strong>Paste the wish you like</strong> back into the tool and pick the font you prefer.</li>
+      <li><strong>Add the text to the picture.</strong> Open the <a href="/">Hindi font generator</a>, download a Transparent PNG and place it over the AI image in Canva or any photo editor.</li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="h-wish">
+    <h2 id="h-wish">How to write a good prompt for Hindi wishes</h2>
+    <div class="et-prose">
+      <p>A short, vague prompt gives generic lines. A few extra details give a wish that sounds like you wrote it.</p>
+      <ul class="et-steps">
+        <li><strong>Say who it is for.</strong> A wish for your mother reads differently from one for a friend or a boss.</li>
+        <li><strong>Name the tone.</strong> Emotional, funny, respectful or simple.</li>
+        <li><strong>Limit the length.</strong> Under 12 to 15 words fits on an image at a readable size.</li>
+        <li><strong>Ask for Devanagari.</strong> Without this, some tools answer in English letters.</li>
+        <li><strong>Ask for five versions</strong> and pick the best, or mix two of them.</li>
+      </ul>
+      <p>An example you can adapt:</p>
+      <div class="et-pre">Write 5 emotional Hindi birthday wishes for my elder sister. Use Devanagari script and simple everyday Hindi. Keep each under 15 words and avoid English words.</div>
+      <p>You can also write the prompt in Hinglish. Most AI tools understand it, so add a line asking for the reply in Devanagari.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-bg">
+    <h2 id="h-bg">How to write a good prompt for the background</h2>
+    <div class="et-prose">
+      <ul class="et-steps">
+        <li><strong>Say "no text, no letters, no logos".</strong> Otherwise the AI adds made-up words to the picture.</li>
+        <li><strong>Say where the empty space should be:</strong> top, centre or one side, so the subject stays away from your words.</li>
+        <li><strong>Name the shape.</strong> Square works for Instagram posts, tall 9:16 for stories and WhatsApp status, and wide 16:9 for YouTube thumbnails.</li>
+        <li><strong>Describe colours and mood in a few words.</strong> Too many details confuse the model.</li>
+      </ul>
+      <p>An example you can adapt:</p>
+      <div class="et-pre">A square Instagram background for a friendship day post: two friends seen from behind at sunset, warm orange sky, empty space across the top third. No text, no letters, no logos.</div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-wrong">
+    <h2 id="h-wrong">Why AI image tools get Hindi wrong</h2>
+    <div class="et-prose">
+      <p>Image models learn from far more English than Hindi text, and Devanagari is harder to draw. Each word is built from consonants, matras and conjuncts joined along the shirorekha, the line on top. A small slip changes the word.</p>
+      <ul class="et-steps">
+        <li>A matra sits on the wrong letter or is missing.</li>
+        <li>A conjunct such as क्ष or त्र is replaced by a lookalike shape.</li>
+        <li>The shirorekha breaks, so the letters float apart.</li>
+        <li>The line looks like Hindi at a glance but is not a real word.</li>
+      </ul>
+      <p>That is why the prompts here ask for a picture with no text. Adding the words yourself in a real font keeps every letter correct.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-choose">
+    <h2 id="h-choose">How to choose a Hindi font</h2>
+    <div class="et-prose">
+      <p>The cards above give a starting point for each occasion. These rules help you decide between them.</p>
+      <ul class="et-steps">
+        <li><strong>Match the mood.</strong> Soft handwriting feels personal, a serif feels formal, and a heavy display font suits banners and festival titles.</li>
+        <li><strong>Use one font, or two at most.</strong> A heading font and a plain font for details is enough.</li>
+        <li><strong>Keep long lines plain.</strong> Decorative fonts suit one to four words. For a full sentence use a clean font such as Hind, Mukta or Sarala.</li>
+        <li><strong>Test a joined word.</strong> Type something like विद्यालय or क्षमा. Some decorative fonts draw conjuncts badly.</li>
+        <li><strong>Check it on a phone.</strong> Most people will see your image on a small screen.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-put">
+    <h2 id="h-put">How to put the text on your AI image</h2>
+    <ol class="et-steps">
+      <li>In the <a href="/">Hindi font generator</a>, type your line, choose the font and colour, and download a Transparent PNG.</li>
+      <li>Open Canva, Photoshop or your phone's photo editor, add the AI image, then add the PNG on top.</li>
+      <li>Keep the words inside the central part of the picture. Apps crop images, and text near the edge can get cut.</li>
+      <li>Check contrast. If the letters blend into the picture, add a soft shadow or a semi-transparent band behind them.</li>
+      <li>Export at full size. Common sizes are 1080 by 1080 for a square post and 1080 by 1920 for stories and status.</li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="h-mist">
+    <h2 id="h-mist">Mistakes to avoid</h2>
+    <ul class="et-steps">
+      <li>Asking the AI to draw the Hindi text inside the image.</li>
+      <li>Using a wish that is too long, which forces the letters to become tiny.</li>
+      <li>Mixing three or four fonts in one image.</li>
+      <li>Putting light text on a light part of the picture.</li>
+      <li>Sharing without reading. AI can slip in a wrong matra or an odd word, so read the wish once, or ask a Hindi-speaking friend.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="h-limits">
+    <h2 id="h-limits">What it cannot do</h2>
+    <ul class="et-steps">
+      <li>It does not create AI text or images by itself. You run the prompts in your own AI tool.</li>
+      <li>It does not check the spelling of text you paste.</li>
+      <li>Copy gives plain Unicode text, so the app you paste into shows it in its own font. Use a PNG to keep the style.</li>
+    </ul>
+  </section>
+
+  <section class="et-faq" aria-labelledby="h-faq">
+    <h2 id="h-faq">Questions people ask</h2>
+    <details>
+      <summary>Does this tool use AI?</summary>
+      <p>Not on this site. It gives you prompts to use in an AI tool, and it shows fonts that were picked by hand for each occasion.</p>
+    </details>
+    <details>
+      <summary>Why not let the AI write the Hindi on the image?</summary>
+      <p>AI image tools often draw Devanagari with wrong matras or broken conjuncts. A picture with empty space plus your own text in a real font is safer.</p>
+    </details>
+    <details>
+      <summary>Which AI tool should I use?</summary>
+      <p>Gemini, ChatGPT and other tools can all write Hindi wishes, and the quality changes from tool to tool and from day to day. Try the same prompt in two tools and keep the better result.</p>
+    </details>
+    <details>
+      <summary>Can I write my prompt in Hinglish?</summary>
+      <p>Yes, most AI tools understand it. Add a line such as "reply in Devanagari script" so the answer comes back in Hindi letters.</p>
+    </details>
+    <details>
+      <summary>What image size should I use?</summary>
+      <p>Common sizes are 1080 by 1080 for a square post, 1080 by 1920 for stories and WhatsApp status, and 1280 by 720 for a YouTube thumbnail. Check the app you post on if you need an exact size.</p>
+    </details>
+    <details>
+      <summary>Is my text stored or sent anywhere?</summary>
+      <p>The text you type stays in your browser and is not saved on a server. Your browser loads the fonts from Google Fonts, as on the main generator. The prompts are only copied to your clipboard. What you paste into an AI tool is covered by that tool's own policy. Read our <a href="/privacy-policy.html">Privacy Policy</a> for details.</p>
+    </details>
+    <details>
+      <summary>Can I use these fonts commercially?</summary>
+      <p>They come from Google Fonts and are published under open licences. For a large commercial project, read the licence on the font's Google Fonts page first.</p>
+    </details>
+  </section>
+
+  <section aria-labelledby="h-about">
+    <div class="et-about">
+      <h2 id="h-about" style="font-size:1.2rem">About this tool</h2>
+      <p>This helper is part of <a href="/">HindiFontGen</a>, made by <a href="/author.html">Ali Hamza</a>. For more fonts see <a href="/fonts/">fonts by category</a>, the <a href="/character-map.html">Hindi character map</a> and <a href="/how-to-use.html">How to use</a>. If something looks wrong, email <a href="mailto:contact@hindifontgen.in">contact@hindifontgen.in</a>. You can also read the <a href="/about.html">About page</a> or the <a href="/disclaimer.html">Disclaimer</a>.</p>
+    </div>
+  </section>
+
+</main>
+
+{% include footer.html %}
+
+{% raw %}
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var D = {
+    birthday:{l:"Birthday",p:["जन्मदिन की हार्दिक शुभकामनाएं","हैप्पी बर्थडे","आपका हर दिन खुशियों से भरा हो"],
+      t:"Round, friendly fonts feel warm. Keep it to one short line so the letters can be big.",
+      a:"A bright birthday background with balloons and confetti along the edges, soft pastel colours and a large empty space in the centre for a headline. No text, no letters.",
+      f:[["Kalam","Friendly handwriting that feels personal."],["Baloo 2","Round and cheerful, easy to read on a phone."],["Amita","Soft calligraphy for a more graceful card."],["Modak","Very bubbly, best for kids' birthdays."]]},
+    wedding:{l:"Wedding",p:["शुभ विवाह","विवाह की हार्दिक शुभकामनाएं","श्री गणेशाय नमः"],
+      t:"Classic serif fonts print cleanly and look formal. Avoid heavy effects on invitations.",
+      a:"An elegant wedding invitation background with ivory paper texture, a thin gold floral border and marigold garlands at the corners. Centre left empty. No text, no lettering.",
+      f:[["Tiro Devanagari Hindi","Refined proportions, suits invitations."],["Sanskrit Text","Traditional look for pooja and wedding cards."],["Eczar","Strong serif with steady contrast."],["Rozha One","Elegant, high-contrast headline font."]]},
+    friendship:{l:"Friendship",p:["हैप्पी फ्रेंडशिप डे","यारों का यार","दोस्ती सबसे खूबसूरत रिश्ता है"],
+      t:"Casual handwriting or a bold condensed face both work for friend posts. Pick one, not both.",
+      a:"A cheerful friendship day background with two friends seen from behind watching a sunset, warm orange sky, empty space at the top for a caption. No text.",
+      f:[["Kalam","Casual pen style, good for captions."],["Playpen Sans Devanagari","Playful and relaxed."],["Teko","Tall and sporty, good for bold status text."],["Sarala","Clean with a friendly touch."]]},
+    siblings:{l:"Brother and Sister",p:["रक्षाबंधन की हार्दिक बधाई","भाई बहन का प्यार अनमोल है","मेरे प्यारे भाई"],
+      t:"Warm calligraphy suits Raksha Bandhan. For a short title, a display font looks great.",
+      a:"A Raksha Bandhan background with a decorated rakhi and diyas on a soft cream cloth, warm light, empty space on the right for a greeting. No text.",
+      f:[["Amita","Flowing, gentle curves for greetings."],["Sahitya","Calm book-style serif for longer lines."],["Kalam","Handwritten feel for personal notes."],["Yatra One","Poster-style letters for a festival title."]]},
+    love:{l:"Love and Shayari",p:["तुम्हारे बिना सब अधूरा है","दिल से दिल तक","तुम मेरी दुनिया हो"],
+      t:"Shayari reads best in a calm font at a medium size. Leave generous space around the lines.",
+      a:"A calm romantic background with a night sky, soft bokeh lights and a faint moon in deep blue and gold tones, with wide empty space for a shayari. No text.",
+      f:[["Sahitya","Smooth serif that suits poetry."],["Halant","Elegant and slightly formal."],["Kurale","Soft serif with a gentle rhythm."],["Kalam","Handwritten, like a note to someone."]]},
+    morning:{l:"Good Morning",p:["सुप्रभात","आपका दिन मंगलमय हो","शुभ प्रभात"],
+      t:"Light, friendly fonts on a bright background are the usual choice for morning images.",
+      a:"A fresh good morning background with sunrise over green hills, mist and soft golden light, empty space in the upper third. No text.",
+      f:[["Playpen Sans Devanagari","Soft and cheerful."],["Amita","Graceful calligraphy for a single word."],["Sahitya","Calm serif for a longer wish."],["Hind","Plain and readable at any size."]]},
+    festival:{l:"Festival",p:["शुभ दीपावली","होली की हार्दिक शुभकामनाएं","ईद मुबारक"],
+      t:"Festival banners can take heavy, decorative fonts. A dark background helps them stand out.",
+      a:"A festive background with rows of glowing diyas, rangoli and sparkling lights on a dark blue base, empty space at the top for a title. No text.",
+      f:[["Yatra One","Thick poster letters for big titles."],["Rozha One","Elegant and festive."],["Tillana","Warm, hand-drawn lettering."],["Jaini","Decorative, traditional strokes."]]},
+    thanks:{l:"Thank You",p:["धन्यवाद","आपका बहुत-बहुत शुक्रिया","दिल से आभार"],
+      t:"A clear font with a little personality keeps a thank-you note sincere, not flashy.",
+      a:"A simple thank-you card background with soft watercolour flowers in muted green and cream and a large empty centre. No text.",
+      f:[["Sarala","Clean with a friendly feel."],["Halant","Polished for formal thanks."],["Mukta","Very readable for longer lines."],["Kalam","Personal, handwritten touch."]]}
+  };
+  var cur = "birthday", loaded = {}, timer = null;
+  var occ = $("occ"), phr = $("phr"), cards = $("cards"), txt = $("txt"), size = $("size"), status = $("status");
+
+  function say(m) { status.textContent = m; clearTimeout(timer); timer = setTimeout(function () { status.textContent = ""; }, 3000); }
+  function copy(t) {
+    function fb() {
+      var ta = document.createElement("textarea"); ta.value = t; ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta); say(ok ? "Copied." : "Copy was blocked. Select the text and copy it by hand.");
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function () { say("Copied."); }, fb); else fb();
+  }
+  function loadFont(n) {
+    if (loaded[n]) return; loaded[n] = 1;
+    var l = document.createElement("link"); l.rel = "stylesheet";
+    l.href = "https://fonts.googleapis.com/css2?family=" + n.replace(/ /g, "+") + "&display=swap";
+    document.head.appendChild(l);
+  }
+  function wishPrompt() {
+    return "Write 5 short Hindi messages in Devanagari script for this occasion: " + D[cur].l + ". Keep each under 12 words, use simple everyday Hindi with no English words, and check every matra and spelling twice.";
+  }
+  function renderCards() {
+    var t = txt.value || D[cur].p[0];
+    cards.textContent = "";
+    D[cur].f.forEach(function (f) {
+      loadFont(f[0]);
+      var c = document.createElement("div"); c.className = "et-card";
+      var h = document.createElement("h3"); h.textContent = f[0];
+      var p = document.createElement("p"); p.className = "et-meta"; p.style.margin = "0"; p.textContent = f[1];
+      var s = document.createElement("div"); s.className = "sample"; s.setAttribute("lang", "hi");
+      s.style.fontFamily = "'" + f[0] + "', 'Noto Sans Devanagari', sans-serif"; s.textContent = t;
+      var r = document.createElement("div"); r.className = "row";
+      var b = document.createElement("button"); b.type = "button"; b.className = "et-btn"; b.textContent = "Copy text";
+      b.addEventListener("click", function () { copy(t); });
+      var g = document.createElement("a"); g.className = "et-btn"; g.textContent = "Get font"; g.target = "_blank"; g.rel = "noopener";
+      g.href = "https://fonts.google.com/specimen/" + f[0].replace(/ /g, "+");
+      r.appendChild(b); r.appendChild(g);
+      c.appendChild(h); c.appendChild(p); c.appendChild(s); c.appendChild(r); cards.appendChild(c);
+    });
+  }
+  function renderPhrases() {
+    phr.textContent = "";
+    D[cur].p.forEach(function (p) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "et-chip"; b.textContent = p;
+      b.setAttribute("aria-pressed", txt.value === p ? "true" : "false");
+      b.addEventListener("click", function () { txt.value = p; renderPhrases(); renderCards(); });
+      phr.appendChild(b);
+    });
+  }
+  function pick(k) {
+    cur = k; txt.value = D[k].p[0];
+    $("pr1").textContent = wishPrompt(); $("pr2").textContent = D[k].a;
+    $("tip").textContent = D[k].t; $("on").textContent = D[k].l; $("on2").textContent = D[k].l;
+    Array.prototype.forEach.call(occ.children, function (b) { b.setAttribute("aria-pressed", b.dataset.k === k ? "true" : "false"); });
+    renderPhrases(); renderCards();
+  }
+  Object.keys(D).forEach(function (k) {
+    var b = document.createElement("button"); b.type = "button"; b.className = "et-chip"; b.textContent = D[k].l; b.dataset.k = k;
+    b.addEventListener("click", function () { pick(k); }); occ.appendChild(b);
+  });
+  $("c1").addEventListener("click", function () { copy($("pr1").textContent); });
+  $("c2").addEventListener("click", function () { copy($("pr2").textContent); });
+  txt.addEventListener("input", function () { renderPhrases(); renderCards(); });
+  size.addEventListener("input", function () { $("sv").textContent = size.value; cards.style.setProperty("--sz", size.value + "px"); });
+  if (window.innerWidth < 480) size.value = 30;
+  $("sv").textContent = size.value; cards.style.setProperty("--sz", size.value + "px");
+  pick("birthday");
+})();
+</script>
+{% endraw %}
+</body>
+</html>
