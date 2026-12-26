@@ -32,6 +32,7 @@ next_label: "Diagnose a copy-paste problem"
 <div class="demo" id="poster">
 <div class="paper" id="preview" lang="hi" style="background:#fff5da;color:#064B3E">
 <div class="display" id="heading-sample" style="font-weight:700">किताब मेला</div>
+<img id="title-image" alt="किताब मेला" width="290" hidden style="max-width:100%;height:auto;vertical-align:middle;margin:10px auto">
 <strong id="when" style="color:inherit;font-size:22px">रविवार, सुबह १० बजे</strong>
 <div>विद्यालय प्रांगण</div>
 </div>
@@ -42,7 +43,8 @@ next_label: "Diagnose a copy-paste problem"
 <label>Start time
 <select id="time"><option value="१०">10 am</option><option value="११">11 am</option></select></label>
 </div>
-<button class="primary" type="button" id="download">Download transparent title PNG</button>
+<div class="row"><a id="download" hidden style="padding:10px 16px;background:var(--accent);color:white;border-radius:7px;text-decoration:none" download>Download transparent title PNG</a></div>
+<p class="meta" id="save-hint" hidden>On a phone you can also press and hold the title above and choose the option to save the image.</p>
 <div class="status" id="download-state" role="status"></div>
 </div>
 <noscript><p>To practise without the download button, use the generator steps below with the title <span lang="hi">किताब मेला</span>.</p></noscript>
@@ -77,49 +79,65 @@ next_label: "Diagnose a copy-paste problem"
   const get = id => document.getElementById(id);
   const paper = get('paper'), clock = get('time'), preview = get('preview');
   const download = get('download'), message = get('download-state');
+  const image = get('title-image'), text = get('heading-sample');
+  // Prepare both colours once. A normal download link keeps the tap and
+  // the download together, even if the web font initially arrived late.
+  function makeTitle(word, font, color) {
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d');
+    ctx.font = font;
+    const size = ctx.measureText(word);
+    const top = Math.ceil(size.actualBoundingBoxAscent || 250);
+    const bottom = Math.ceil(size.actualBoundingBoxDescent || 100);
+    const left = Math.ceil(Math.max(0, size.actualBoundingBoxLeft || 0));
+    canvas.width = left + Math.ceil(Math.max(size.width, size.actualBoundingBoxRight || 0)) + 96;
+    canvas.height = top + bottom + 96;
+    ctx.font = font;
+    ctx.fillStyle = color;
+    ctx.fillText(word, left + 48, top + 48);
+    const url = canvas.toDataURL('image/png');
+    if (!url.startsWith('data:image/png;base64,')) throw new Error('No PNG');
+    return url;
+  }
+  let titles;
   function show() {
     const dark = paper.value === 'green';
     preview.style.backgroundColor = dark ? '#064B3E' : '#fff5da';
     preview.style.color = dark ? '#ffffff' : '#064B3E';
     get('when').textContent = 'रविवार, सुबह ' + clock.value + ' बजे';
+    if (!titles) return;
+    const ink = dark ? 'white' : 'green';
+    const url = titles[ink];
+    if (image.src !== url) image.src = url;
+    download.href = url;
+    download.download = 'kitab-mela-' + ink + '.png';
+    download.hidden = false;
     message.textContent = dark ? 'White title for a dark poster' : 'Green title for a light poster';
   }
-  paper.onchange = clock.onchange = show;
-  download.onclick = async () => {
-    const word = get('heading-sample').textContent;
-    const font = '700 200px Eczar';
-    const dark = paper.value === 'green';
-    download.disabled = paper.disabled = clock.disabled = true;
+  image.onload = () => {
+    text.hidden = true;
+    image.hidden = get('save-hint').hidden = false;
+  };
+  image.onerror = () => {
+    text.hidden = false;
+    image.hidden = get('save-hint').hidden = true;
+  };
+  async function prepare() {
     message.textContent = 'Preparing the lettering…';
+    const font = '700 200px Eczar';
     try {
+      const word = text.textContent;
       const faces = await document.fonts.load(font, word);
       if (!faces.length) throw new Error('Font unavailable');
-      const canvas = document.createElement('canvas');
-      const ctx = canvas.getContext('2d');
-      ctx.font = font;
-      const size = ctx.measureText(word);
-      const top = Math.ceil(size.actualBoundingBoxAscent || 250);
-      const bottom = Math.ceil(size.actualBoundingBoxDescent || 100);
-      const left = Math.ceil(Math.max(0,size.actualBoundingBoxLeft || 0));
-      canvas.width = left + Math.ceil(Math.max(size.width, size.actualBoundingBoxRight || 0)) + 96;
-      canvas.height = top + bottom + 96;
-      ctx.font = font;
-      ctx.fillStyle = dark ? '#ffffff' : '#064B3E';
-      ctx.fillText(word, left + 48, top + 48);
-      const link = document.createElement('a');
-      link.download = 'kitab-mela-' + (dark ? 'white' : 'green') + '.png';
-      link.href = canvas.toDataURL('image/png');
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-      message.textContent = 'Prepared ' + link.download + ' · ' + canvas.width + ' × ' + canvas.height + ' px. Check Downloads or save the opened image.';
+      titles = {green:makeTitle(word,font,'#064B3E'), white:makeTitle(word,font,'#ffffff')};
+      show();
     } catch (error) {
       message.textContent = 'The title could not be prepared. Check your connection or use Transparent in the generator below.';
-    } finally {
-      download.disabled = paper.disabled = clock.disabled = false;
     }
-  };
-  show();
+  }
+  paper.onchange = clock.onchange = show;
   get('poster-controls').hidden = false;
+  show();
+  prepare();
 })();
 </script>
