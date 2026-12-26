@@ -239,7 +239,7 @@
         </p>
 
         <p class="mt-4 text-sm text-white/75">
-          Last updated: October 28, 2026
+          Last updated: December 26, 2026
         </p>
 
       </div>
@@ -268,8 +268,7 @@
 
           <div class="policy-note">
             <strong>In short:</strong>
-            HindiFontGen stores one small setting in your browser (that you
-            have seen our privacy notice). The text you type into the
+            HindiFontGen uses browser storage for notices and advertising preferences. The text you type into the
             generator is not saved on our server. Fonts are loaded from Google
             Fonts. Where advertising is shown, Google and its partners may use
             cookies to serve and measure ads, and you can opt out of
@@ -310,25 +309,25 @@
 
           <h2 id="how-we-use">2. What we store and why</h2>
 
-          <h3>Remembering the privacy notice</h3>
+          <h3>Notices and ad preferences</h3>
 
           <p>
-            HindiFontGen uses your browser's local storage to remember that
-            you have acknowledged the privacy notice shown on the site. This
-            stops the same notice from appearing on every visit. The setting
-            is saved under the name <code>hfg_cookie_consent</code> and stays
-            on your device until you clear your site data.
+            Where the ad preference banner appears, <code>hfg_consent</code>
+            records your choice about ad personalisation. On the Classic and
+            Clean font pages, <code>hfg_cookie_consent</code> records that
+            you dismissed a privacy notice. These settings are separate.
+            Neither controls analytics or push notifications.
           </p>
 
           <p>
-            This setting is not a traditional cookie, and it is not used to
+            These settings use local storage. They do not
             store the text you type into the generator.
           </p>
 
           <h3>Loading fonts</h3>
 
           <p>
-            The generator loads its typefaces from Google Fonts so that Hindi
+            The main generator, numbered pages and Classic and Clean tools load fonts from Google Fonts so that Hindi
             text can be shown in many Devanagari styles. When this happens,
             your browser connects to Google's servers to request the font
             files, and the request includes the distinct characters you typed
@@ -350,7 +349,7 @@
 
           <p>
             Font previews, colour controls and image creation run in your own
-            browser. We do not use the stored privacy-notice setting to
+            browser. We do not use these settings to
             collect or save what you enter.
           </p>
 
@@ -367,6 +366,12 @@
                 </tr>
               </thead>
               <tbody>
+                <tr>
+                  <td>Local storage item <code>hfg_consent</code></td>
+                  <td>Records the ad personalisation choice</td>
+                  <td>HindiFontGen</td>
+                  <td>Until you clear site data</td>
+                </tr>
                 <tr>
                   <td>Local storage item <code>hfg_cookie_consent</code></td>
                   <td>Remembers that you have seen the privacy notice</td>
@@ -403,6 +408,14 @@
             We do not control every cookie or data-processing activity carried
             out by an external service. If we add another third-party service
             in the future, we will update this page.
+          </p>
+
+          <p>
+            We use Google Tag Manager to manage scripts such as analytics,
+            OneSignal for notification features and a Buy Me a Coffee support
+            widget. They may receive device details, page information and your IP
+            address and may use browser storage. To stop push notifications,
+            revoke this site's permission in your browser settings.
           </p>
 
           <h2 id="google-ads">5. Advertising and Google cookies</h2>
@@ -486,7 +499,7 @@
 
           <p>
             If you clear the site data stored for HindiFontGen, the saved
-            privacy-notice setting is removed and the notice may appear again
+            preferences are removed and the notice may appear again
             on your next visit. Blocking all cookies and site storage can
             affect how some websites work, and external services may behave
             differently when their cookies are blocked.
@@ -536,7 +549,7 @@
           </div>
 
           <p class="mt-8 border-t border-brand-line pt-5 text-sm">
-            Last reviewed: October 28, 2026.
+            Last reviewed: December 26, 2026.
           </p>
 
         </article>

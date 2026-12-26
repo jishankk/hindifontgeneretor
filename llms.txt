@@ -19,7 +19,8 @@ HindiFontGen focuses on practical Hindi typography, readable Devanagari text, fo
 
 - [Unicode Hindi Text](https://hindifontgen.in/): Understand how Unicode Devanagari text works and why changing a typeface does not convert text into a different encoding.
 - [Font Selection Guide](https://hindifontgen.in/): Compare decorative, handwritten, bold, serif, and sans-serif styles for headings, names, invitations, and digital graphics.
-- [Font Usage and Installation](https://hindifontgen.in/): Learn how to use downloaded PNG images in designs and how to obtain font files from their respective Google Fonts pages.
+- [Hindi typing test in Mangal font](https://hindifontgen.in/hindi-typing-test-mangal-font.html): Practise with a timed passage, check words per minute and retry missed words.
+- [Font Usage and Installation](https://hindifontgen.in/hindi-font-download.html): Learn how to use downloaded PNG images in designs and how to obtain font files from their respective Google Fonts pages.
 - [Troubleshooting Hindi Fonts](https://hindifontgen.in/): Find guidance for missing glyphs, matra spacing, conjunct rendering, clipboard formatting, and differences between previews and exported images.
 
 ## Policies and Website Information

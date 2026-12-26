@@ -189,7 +189,7 @@ button,select,input,textarea{font:inherit;color:inherit;margin:0}button{cursor:p
 <option value="device">Device keyboard</option><option value="ins">InScript</option><option value="gail">Remington GAIL</option>
 </select></label>
 <label><span class="label">Passage</span><select id="topic">
-<option value="0">Morning walk</option><option value="1">At the market</option><option value="2">Train journey</option><option value="3">Library day</option><option value="4">Office notice</option><option value="5">Water supply</option><option value="6">Matra practice</option><option value="7">Conjuncts</option><option value="8">Punctuation</option><option value="custom">Your own text</option><option value="drill" hidden>Missed words</option>
+<option value="0">Morning walk</option><option value="1">At the market</option><option value="2">Train journey</option><option value="3">Library day</option><option value="4">Office notice</option><option value="5">Water supply</option><option value="6">Matra practice</option><option value="7">Conjuncts</option><option value="8">Punctuation</option><option value="9">Short i and long i</option><option value="custom">Your own text</option><option value="drill" hidden>Missed words</option>
 </select></label>
 </div>
 <div id="own" class="custom" hidden>
@@ -220,7 +220,8 @@ button,select,input,textarea{font:inherit;color:inherit;margin:0}button{cursor:p
 </div>
 <div id="report" class="work" hidden tabindex="-1">
 <h2 id="resultTitle">Your result</h2>
-<p id="summary"></p><div class="review table" id="review" hidden><table><thead><tr><th scope="col">Word</th><th scope="col">Passage</th><th scope="col">You typed</th></tr></thead><tbody id="missed"></tbody></table></div>
+<p id="summary"></p>
+<p id="practiceTip" hidden></p><div class="review table" id="review" hidden><table><thead><tr><th scope="col">Word</th><th scope="col">Passage</th><th scope="col">You typed</th></tr></thead><tbody id="missed"></tbody></table></div>
 <div class="row"><button type="button" id="again" class="btn primary">Try again</button><button type="button" id="retry" class="btn">Practise mistakes</button><button type="button" class="btn" id="save">Save result</button></div>
 </div>
 </section>
@@ -242,6 +243,7 @@ button,select,input,textarea{font:inherit;color:inherit;margin:0}button{cursor:p
 <h2>Mangal, InScript and Remington GAIL</h2>
 <div class="copy">
 <p><a href="https://learn.microsoft.com/en-us/typography/font-list/mangal">Mangal</a> is a Unicode Devanagari font. It controls the shape of the Hindi text you see. Your keyboard layout determines what appears when you press a key. Changing the font alone will not turn the English letter K into <span lang="hi">क</span>.</p>
+<p>If Mangal is missing, you can still practise the key sequence. For an exercise that requires the exact typeface, check the font on the device you will use. See the <a href="/hindi-font-download.html#install">font installation guide</a> for Windows or use the <a href="/kruti-dev-keyboard-layout.html">Kruti Dev keyboard chart</a> if your document uses legacy text.</p>
 <p><strong>Device keyboard</strong> accepts the Hindi text your phone or computer produces. Choose it if you already use a Hindi keyboard or transliteration. For a manual speed check, turn off word suggestions and autocorrect on your device.</p>
 <p><strong>Built-in keyboards</strong> use the English QWERTY keys inside the typing box. Keep your system keyboard in English. Use the extra row on the on-screen keyboard for marks such as <span lang="hi">ँ</span> and <span lang="hi">ः</span>. Select a layout and open <strong>Show keyboard</strong> to see the keys. You can also tap the keys on screen. Shift changes the next on-screen key.</p>
 <div class="table"><table><thead><tr><th scope="col">Type</th><th scope="col">InScript</th><th scope="col">Remington GAIL</th></tr></thead><tbody>
@@ -262,6 +264,7 @@ button,select,input,textarea{font:inherit;color:inherit;margin:0}button{cursor:p
 <p><strong>WPM</strong> is the number of correct words divided by elapsed minutes. <strong>Accuracy</strong> is the percentage of submitted words that match. WPM appears after five seconds. Ending sooner gives you a word count and accuracy only.</p>
 <p>Suppose you submit 54 words in two minutes. You miss the dot in <span lang="hi">में</span> once and forget two full stops. That leaves 51 correct words and 3 mistakes. Your speed is <strong>25.5 WPM</strong> and your accuracy is <strong>94.4%</strong>.</p>
 <p>Pressing Space twice does not add an empty word. When the clock stops, a fully matched final word counts without a trailing space. An unfinished entry is shown separately and left out of the score. Finishing early uses the actual time you spent.</p>
+<p>After a missed word, the result looks for one repeated pattern to practise. For example, <span lang="hi">दिन</span> typed as <span lang="hi">दीन</span> counts as one vowel error. An omitted full stop counts as a punctuation error. A word with several kinds of changes stays in your review list without a guessed cause. These tips do not change your score.</p>
 <p>Some recruitment tests measure keystrokes or use a fixed number of characters per standard word. Their penalties can also differ. Use this result to compare your own practice sessions and check the current exam instructions before comparing it with a qualifying score.</p>
 </div></div></section>
 <section class="guide" id="practice"><div class="wrap">
@@ -272,6 +275,11 @@ button,select,input,textarea{font:inherit;color:inherit;margin:0}button{cursor:p
 <p lang="hi">दिन दीन मिल मील सुर सूर कुल कूल लिखना सीखना किताब कीमती</p>
 <p>Look at the next vowel sign before you press the first letter. Try the pairs slowly, then type the same list again without looking down at the keys.</p>
 <button type="button" class="link" data-drill="6">Practise matras →</button>
+<h3>Hindi typing in Mangal font: <span lang="hi">कि</span> and <span lang="hi">की</span></h3>
+<p lang="hi">दिन दीन पिला पीला मिली नीली कि की सिलाई सीढ़ी खिड़की घड़ी</p>
+<p lang="hi">पहले “कि” और “की” का अभ्यास करें। इनस्क्रिप्ट में “कि” लिखने के लिए पहले <kbd>k</kbd> फिर <kbd>f</kbd> दबाएँ। रेमिंगटन गेल में पहले <kbd>f</kbd> फिर <kbd>d</kbd> दबाएँ। दोनों में टाइप करने के बाद अगला शब्द शुरू करने के लिए स्पेस दबाएँ।</p>
+<p>For a one-minute drill, use the same keyboard for both rounds. On the second attempt, look for the short and long vowel signs before starting each word. Check the missed words in your result to see which pair still needs work.</p>
+<button type="button" class="link" data-drill="9">Practise short and long i →</button>
 <h3>Joined letters and half forms</h3>
 <p lang="hi">शक्ति कक्षा पत्र प्रश्न श्रम मित्र अभ्यास पुस्तक विद्यार्थी</p>
 <p>Break a difficult word into parts. In <span lang="hi">पत्र</span>, the last two consonants share a join. In InScript, type <kbd>h l d j</kbd> for <span lang="hi">प + त + ् + र</span>. Adding a space between the consonants breaks the join.</p>
@@ -307,7 +315,8 @@ const passages=[
 'ग्रीष्म ऋतु में जल वितरण की व्यवस्था सुधारने के लिए नगर परिषद ने विभिन्न क्षेत्रों का निरीक्षण किया। स्थानीय निवासियों ने बताया कि ऊँचाई पर स्थित मकानों में दबाव कम होने के कारण पानी समय पर नहीं पहुँचता। अभियंताओं ने पाइप की क्षतिग्रस्त सतह को चिह्नित किया और मरम्मत का प्रस्ताव प्रस्तुत किया। कार्य पूर्ण होने पर प्रत्येक क्षेत्र में आपूर्ति की अवधि तथा जल के दबाव का पुनः परीक्षण किया जाएगा।',
 'दिन दीन मिल मील सुर सूर कुल कूल लिखना सीखना किताब कीमती चिड़िया सीढ़ी छोटी बड़ी सुबह सूरज कुर्सी फूल किसान खीर नदी किनारा पानी बिजली हवा परीक्षा चित्र गीत',
 'शक्ति कक्षा पत्र प्रश्न श्रम मित्र अभ्यास पुस्तक विद्यार्थी स्वास्थ्य प्रगति दृष्टि राष्ट्र विद्यालय स्वच्छता विश्वास प्रक्रिया निर्माण यात्रा स्वतंत्रता प्रार्थना उद्देश्य क्षेत्र ज्ञान कार्यक्रम',
-'आज धूप निकली है। हवा ठंडी है, फिर भी बच्चे बाहर खेल रहे हैं। क्या तुम भी चलोगे? अगर समय मिला, तो हम साथ चलेंगे। रास्ता कहाँ है? सामने देखो, वह रही पगडंडी।'
+'आज धूप निकली है। हवा ठंडी है, फिर भी बच्चे बाहर खेल रहे हैं। क्या तुम भी चलोगे? अगर समय मिला, तो हम साथ चलेंगे। रास्ता कहाँ है? सामने देखो, वह रही पगडंडी।',
+'दिन दीन पिला पीला मिली नीली कि की सिलाई सीढ़ी खिड़की घड़ी किताब किसान संगीत नदी चित्र दीपक किसी दिल्ली जीवन साथी पानी सीखिए लिखिए',
 ];
 const normal=t=>t.normalize('NFC').replace(/[\u200c\u200d\uFEFF]/g,'');
 const split=t=>normal(t).trim().split(/\s+/).filter(Boolean);
@@ -427,6 +436,25 @@ function undoWord(){
  const value=entries.pop();if(value===words[entries.length])correct--;
  field.value=value;pending=false;draw();assess();
 }
+// Give one practice suggestion only when a single transformation explains a miss.
+function practiceHint(expected, typed){
+ const checks=[
+  [s=>s.replace(/ि/g,'ी'), 'Check short ि and long ी. Try the short and long i drill.'],
+  [s=>s.replace(/[।॥,.?!]+$/,''), 'Check the punctuation at the end of each word. Try the sentence endings drill.'],
+  [s=>s.replace(/[ंँ]/g,''), 'Check dots and chandrabindus above the line, especially in में and माँ.'],
+  [s=>s.replace(/़/g,''), 'Look for a nukta below the letter, as in ड़ and ढ़.'],
+  [s=>s.replace(/्/g,''), 'Check the halant in joined letters. Try the conjuncts drill.'],
+  [s=>s.replace(/[ा-ौ]/g,''), 'Compare the vowel signs in each pair. Try the matra drill.']
+ ];
+ const counts=checks.map(()=>0);
+ typed.forEach((word,i)=>{
+  if(word===expected[i])return;
+  const match=checks.findIndex(([strip])=>strip(word)===strip(expected[i]));
+  if(match>=0)counts[match]++;
+ });
+ const most=Math.max(...counts);
+ return most ? 'Practice tip ('+most+(most===1?' word':' words')+'). '+checks[counts.indexOf(most)][1] : '';
+}
 function finish(){
  if(state!=='running')return;
  const t=Math.max(0.1,elapsed());clearInterval(timer);state='done';
@@ -440,6 +468,10 @@ function finish(){
  $('summary').textContent=correct+' of '+n+' words correct in '+fmt(t)+' seconds.'+note+(t<15?' Try a longer round for a steadier speed.':errors?' Review the pairs below, then practise these words again.':n?' Try another passage at the same speed.':' Submit each word with Space.');
  $('missed').replaceChildren();$('review').hidden=$('retry').hidden=!errors;
  const lines=['HindiFontGen · Hindi typing practice',topic.selectedOptions[0].textContent+' · '+keyboard.selectedOptions[0].textContent,$('summary').textContent,(t<5?'Under 5 seconds, no speed score':wpm+' WPM')+' · '+accuracy+' accuracy · '+errors+' mistakes'];
+ const tip=practiceHint(words,entries);
+ $('practiceTip').hidden=!tip;
+ $('practiceTip').textContent=tip;
+ if(tip)lines.push(tip);
  const training=new Set();
  entries.forEach((value,i)=>{
    if(value===words[i])return;
