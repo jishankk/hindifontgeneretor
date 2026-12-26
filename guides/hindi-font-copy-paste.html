@@ -1,0 +1,101 @@
+---
+layout: guide
+permalink: /guides/hindi-font-copy-paste.html
+guide_date: "2026-12-26"
+display_date: "26 December 2026"
+title: "Why Hindi Font Style Changes After Copy Paste | HindiFontGen"
+description: "Paste the original and copied Hindi side by side. Check what changed, fix misplaced matras and choose between plain text, a font file and a PNG."
+h1: "Why does my Hindi font change after copy and paste?"
+short: "Copy and paste"
+intro: "The Copy button on HindiFontGen sends the letters to your clipboard. When you paste them into a bio, message or text box, the receiving app draws those letters in a font it can use."
+sections:
+  - {anchor: word, label: "One word, two fonts"}
+  - {anchor: compare, label: "Compare your text"}
+  - {anchor: matra, label: "Check a matra"}
+  - {anchor: fix, label: "Choose the right fix"}
+next_path: /guides/hindi-fonts-instagram.html
+next_label: "Hindi text for Instagram"
+---
+<section id="word">
+<h2>One word, two fonts</h2>
+<p>Look at the top line over <span lang="hi">किताब</span> and the curve at the bottom of <span lang="hi">ब</span>. Both samples contain exactly the same five Unicode code points. The difference here comes from the typeface and weight.</p>
+<div class="pair">
+<div class="specimen"><b class="display" lang="hi">किताब</b>Eczar · Bold</div>
+<div class="specimen"><b lang="hi" style="font-weight:400">किताब</b>Mukta · Regular</div>
+</div>
+<p>Imagine that you copied the first sample into a book catalogue and got the second. If a search for <span lang="hi">किताब</span> still finds it, the word is probably fine. Before you retype a whole page, check a short line.</p>
+</section>
+<section id="compare">
+<h2>Did the letters change too?</h2>
+<p>Put your original line in the first box. In the app where the font looks wrong, select the pasted line, copy it back and put it in the second box. Both boxes here use the same font so you can concentrate on spelling.</p>
+<div class="demo" id="comparison" hidden>
+<label for="original">Original Hindi</label>
+<textarea id="original" rows="2" lang="hi" spellcheck="false">दिन में दो बार</textarea>
+<label for="pasted">Text copied back from the other app</label>
+<textarea id="pasted" rows="2" lang="hi" spellcheck="false">दीन में दो बार</textarea>
+<div class="row">
+<button type="button" data-test="match">Same text</button>
+<button type="button" data-test="vowel">Changed matra</button>
+<button type="button" data-test="space">Extra space</button>
+<button type="button" data-test="clear">Clear</button>
+</div>
+<div class="status" role="status" id="difference"></div>
+<p class="meta">The comparison runs in this tab. It checks Unicode characters and spaces. It cannot identify an installed font or inspect a screenshot.</p>
+</div>
+<p>In the example, <span lang="hi">दिन में दो बार</span> means “twice a day”. Change the short <span lang="hi">◌ि</span> to the long <span lang="hi">◌ी</span> and <span lang="hi">दिन</span> becomes <span lang="hi">दीन</span>. Changing fonts will leave the spelling intact. Edit the vowel in the text itself.</p>
+<p class="note" lang="hi">अगर दोनों जगह अक्षर एक जैसे हैं और सिर्फ़ लिखावट बदली है, तो दोबारा टाइप करने की ज़रूरत नहीं है। जिस ऐप में पेस्ट किया है, उसमें फ़ॉन्ट बदलकर देखें।</p>
+</section>
+<section id="matra">
+<h2>Why the short i appears on the left</h2>
+<p>In <span lang="hi">कि</span> you see the short vowel sign on the left of <span lang="hi">क</span>. The underlying order is <span lang="hi">क</span> (U+0915), followed by the vowel sign <span lang="hi">◌ि</span> (U+093F). The software that draws the word positions the sign. This is why the checker can report a difference at the second code point even when the first visible stroke changed.</p>
+<p>Try <span lang="hi">किरण</span> and <span lang="hi">क्रिया</span> in the same text box. In the second word the vowel has to work with the joined consonants <span lang="hi">क्र</span>. If the letters match but the join looks broken, switch to a Devanagari font, reset letter spacing and compare the exported file with the editor. Avoid adding a space to push the vowel into place. That space becomes part of the word.</p>
+</section>
+<section id="fix">
+<h2>Choose the fix that fits the job</h2>
+<h3>The shop name has to look the same on a poster</h3>
+<p>Open the <a href="/">font generator</a>, type the name and choose <strong>Transparent</strong> on its font card. Place the saved PNG over your design. If the designer needs to correct a spelling, send the original text and the font name along with the image.</p>
+<h3>The text must stay editable</h3>
+<p>For a Word document, get the <a href="/hindi-font-download.html">font family</a> and apply it to the pasted line. If your colleague lacks the font, send a reference PDF as well. In an Instagram bio, keep the line readable in the app’s own style. Here are <a href="/guides/hindi-fonts-instagram.html#bio">two ways to break a long Hindi bio</a>.</p>
+<h3>The text turns into Latin letters or symbols</h3>
+<p>Ask what font the original document used. An older file that reads as Hindi only in Kruti Dev 010 may contain legacy codes. Work on a copy and test one line in the <a href="/unicode-to-krutidev-converter.html">Kruti Dev converter</a> using <strong>Kruti Dev to Unicode</strong>. Check names and numbers against the source before converting the rest. Avoid running ordinary readable Hindi through a converter just to change its look.</p>
+<p class="meta">Further reading · <a href="https://www.unicode.org/charts/PDF/U0900.pdf">Unicode’s Devanagari character chart (PDF)</a> and <a href="https://developer.mozilla.org/en-US/docs/Web/API/Clipboard/writeText">how a browser writes plain text</a>.</p>
+</section>
+<script>
+(function () {
+  const panel = document.getElementById('comparison');
+  const left = document.getElementById('original');
+  const right = document.getElementById('pasted');
+  const output = document.getElementById('difference');
+  const names = {' ':'space','\n':'line break','\t':'tab','\u00a0':'non-breaking space',
+    '\u200b':'zero-width space','\u200c':'non-joiner','\u200d':'joiner',
+    'ि':'short i (◌ि)','ी':'long i (◌ी)','्':'halant (◌्)','़':'nukta (◌़)'};
+  function describe(c) {
+    if (c === undefined) return 'end of text';
+    const code = c.codePointAt(0).toString(16).toUpperCase().padStart(4,'0');
+    return (names[c] || '“' + c + '”') + ' (U+' + code + ')';
+  }
+  function compare() {
+    const a = left.value, b = right.value;
+    if (!a || !b) return 'Enter both lines to compare them.';
+    if (a === b) return 'Exact match, including spaces. If the shape changed, check the app’s font and spacing.';
+    if (a.normalize('NFC') === b.normalize('NFC')) return 'Same text after Unicode normalization. A letter or mark is stored in a different but equivalent form.';
+    const x = Array.from(a), y = Array.from(b);
+    let i = 0;
+    while (i < x.length && x[i] === y[i]) i++;
+    return 'First difference at code point ' + (i+1) + ' (counting spaces and marks).\nOriginal — ' +
+      describe(x[i]) + '\nPasted — ' + describe(y[i]);
+  }
+  const update = () => { output.textContent = compare(); };
+  const examples = {match:'दिन में दो बार',vowel:'दीन में दो बार',space:'दिन में  दो बार',clear:''};
+  panel.querySelectorAll('[data-test]').forEach(button => button.onclick = () => {
+    const choice = button.dataset.test;
+    left.value = choice === 'clear' ? '' : examples.match;
+    right.value = examples[choice];
+    update();
+    if (choice === 'clear') left.focus();
+  });
+  left.oninput = right.oninput = update;
+  update();
+  panel.hidden = false;
+})();
+</script>

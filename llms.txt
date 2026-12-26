@@ -17,6 +17,10 @@ HindiFontGen focuses on practical Hindi typography, readable Devanagari text, fo
 
 ## Hindi Text and Font Information
 
+- [Hindi font guides](https://hindifontgen.in/guides/)
+- [Compare original and pasted Hindi text](https://hindifontgen.in/guides/hindi-font-copy-paste.html)
+- [Hindi fonts for Instagram bios and Stories](https://hindifontgen.in/guides/hindi-fonts-instagram.html)
+- [Using Hindi fonts in Canva on mobile](https://hindifontgen.in/guides/hindi-fonts-canva-mobile.html)
 - [Unicode Hindi Text](https://hindifontgen.in/): Understand how Unicode Devanagari text works and why changing a typeface does not convert text into a different encoding.
 - [Font Selection Guide](https://hindifontgen.in/): Compare decorative, handwritten, bold, serif, and sans-serif styles for headings, names, invitations, and digital graphics.
 - [Hindi typing test in Mangal font](https://hindifontgen.in/hindi-typing-test-mangal-font.html): Practise with a timed passage, check words per minute and retry missed words.

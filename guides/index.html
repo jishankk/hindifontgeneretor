@@ -1,0 +1,45 @@
+---
+layout: guide
+permalink: /guides/
+hub: true
+title: "Hindi Font Guides for Copy Paste, Instagram and Canva | HindiFontGen"
+h1: "Hindi Font Guides"
+description: "Compare pasted Hindi text, draft a readable Instagram bio or make a Canva poster on your phone. Each guide includes a Hindi example you can try."
+intro: "Why did the font change in your bio? Can you fix a price on a finished poster? Try these examples with a line of Hindi before you redo the whole design."
+guides:
+  - name: "Why Hindi fonts change after copy and paste"
+    path: /guides/hindi-font-copy-paste.html
+    example: "किताब"
+    detail: "किताब"
+    summary: "Compare the original and pasted words. Spot a changed matra, an extra space or a difference in the font itself."
+    activity: "Compare two lines"
+  - name: "Hindi fonts for Instagram bios and Stories"
+    path: /guides/hindi-fonts-instagram.html
+    example: "पुरानी दिल्ली"
+    detail: "गलियों की कहानियाँ"
+    summary: "Turn a long profile description into two useful lines. Then plan a Story with a title that stays clear of the controls."
+    activity: "Draft a Hindi bio"
+  - name: "How to use Hindi fonts in Canva on mobile"
+    path: /guides/hindi-fonts-canva-mobile.html
+    example: "किताब मेला"
+    detail: "रविवार  •  सुबह १० बजे"
+    summary: "Put a Hindi title over a coloured poster and keep the time editable. Download a transparent title to practise with."
+    activity: "Try a poster layout"
+---
+<div class="shelf">
+{% for item in page.guides %}
+<a class="entry" href="{{ item.path }}">
+<div class="art" lang="hi" aria-hidden="true">{% if forloop.first %}
+<div class="faces"><span><b class="display">{{ item.example }}</b><small lang="en">Eczar</small></span>
+<span><b>{{ item.detail }}</b><small lang="en">Mukta</small></span></div>
+{% else %}<b class="display">{{ item.example }}</b><span>{{ item.detail }}</span>{% endif %}</div>
+<div class="details"><h2>{{ item.name | escape }}</h2>
+<p>{{ item.summary | escape }}</p><span>{{ item.activity | escape }} →</span></div>
+</a>
+{% endfor %}
+</div>
+<section class="more">
+<h2>Working with a font file?</h2>
+<p>For a Word document, start with the <a href="/hindi-font-download.html">Hindi font download and installation guide</a>. For a name or quote you want to save as an image, see <a href="/how-to-use.html">how to use the generator</a>.</p>
+<p lang="hi">अगर आपको सिर्फ़ हिंदी में लिखना है, तो <a href="/hinglish-to-hindi-typing.html">अंग्रेज़ी अक्षरों से हिंदी टाइप करें</a>। फिर उस लाइन को अपनी पसंद के फ़ॉन्ट में देख सकते हैं।</p>
+</section>
