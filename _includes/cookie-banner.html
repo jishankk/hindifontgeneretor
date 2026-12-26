@@ -61,9 +61,9 @@
   function read() {
     try {
       var value = localStorage.getItem(key);
-      if (value === 'accepted' || value === 'rejected') return value;
-      // An old ad preference is never permission for analytics.
-      if (localStorage.getItem('hfg_consent') === 'rejected') return 'rejected';
+      // The original banner promised a complete opt-out for "rejected".
+      if (value === 'accepted' || value === 'cookies_denied' || value === 'rejected') return value;
+      if (localStorage.getItem('hfg_consent') === 'rejected') return 'cookies_denied';
     } catch (e) {}
     return null;
   }
@@ -73,6 +73,7 @@
     analytics_storage: 'denied', ad_storage: 'denied',
     ad_user_data: 'denied', ad_personalization: 'denied'
   });
+  window.gtag('set', 'ads_data_redaction', true);
 
   function clearAnalytics() {
     try {
@@ -85,11 +86,7 @@
       });
     } catch (e) {}
   }
-  function apply(value) {
-    var allow = value === 'accepted';
-    window['ga-disable-G-YBLT0RDCKN'] = !allow;
-    window.gtag('consent', 'update', {analytics_storage: allow ? 'granted' : 'denied'});
-    if (!allow) { clearAnalytics(); return; }
+  function startTagManager() {
     if (started) return;
     started = true;
     window.dataLayer.push({'gtm.start': Date.now(), event: 'gtm.js'});
@@ -97,6 +94,24 @@
     tag.async = true;
     tag.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-NGZ9CX45';
     document.head.appendChild(tag);
+  }
+  var legacyOptOut = false;
+  function apply(value) {
+    var allow = value === 'accepted';
+    var previousOptOut = legacyOptOut;
+    legacyOptOut = value === 'rejected';
+    // An older tab may still save a full opt-out after this page has loaded.
+    if (started && (legacyOptOut || previousOptOut)) {
+      window['ga-disable-G-YBLT0RDCKN'] = legacyOptOut;
+    }
+    // The analytics choice must never grant any advertising permissions.
+    if (value !== null || started) {
+      window.gtag('consent', 'update', {analytics_storage: allow ? 'granted' : 'denied'});
+    }
+    if (!allow) clearAnalytics();
+    // Advanced mode loads the tag even without cookie permission. Consent
+    // defaults and any saved choice are already queued before gtm.js.
+    if (!legacyOptOut) startTagManager();
   }
   function close() {
     if (box) box.classList.remove('hfg-show');
@@ -115,13 +130,13 @@
       box.setAttribute('aria-label', 'Analytics cookies');
       box.innerHTML =
         '<p class="hfg-title">Analytics cookies</p>' +
-        '<p>Allow Google Analytics to measure visits and tool usage? All tools work either way. Change your choice in Cookie settings. ' +
+        '<p>Allow Google Analytics cookies to measure visits? Before you choose or if you reject, Google still receives limited visit data without Analytics cookies. Change this in Cookie settings. ' +
         '<a href="/cookie-policy.html">Learn more</a></p>' +
         '<div class="hfg-row"><button type="button" class="hfg-reject">Reject</button>' +
         '<button type="button" class="hfg-accept">Accept</button></div>';
       document.body.appendChild(box);
       box.querySelector('.hfg-accept').onclick = function () { choose('accepted'); };
-      box.querySelector('.hfg-reject').onclick = function () { choose('rejected'); };
+      box.querySelector('.hfg-reject').onclick = function () { choose('cookies_denied'); };
       box.onkeydown = function (event) { if (event.key === 'Escape') close(); };
     }
     box.classList.add('hfg-show');
@@ -132,12 +147,16 @@
     box.querySelector('.hfg-reject').focus({preventScroll:true});
   };
   apply(read());
+  window.addEventListener('pageshow', function (event) {
+    if (event.persisted) syncChoice();
+  });
+  function syncChoice() {
+    var choice = read();
+    apply(choice);
+    if (choice) close(); else show();
+  }
   window.addEventListener('storage', function (event) {
-    if (event.key === key || event.key === null) {
-      var choice = read();
-      apply(choice);
-      if (choice) close(); else show();
-    }
+    if (event.key === key || event.key === null) syncChoice();
   });
   document.addEventListener('DOMContentLoaded', function () {
     if (!read()) show();

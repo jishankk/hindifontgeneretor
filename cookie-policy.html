@@ -268,7 +268,8 @@
 
           <div class="policy-note">
             <strong>In short:</strong>
-            HindiFontGen uses browser storage for your analytics choice. The text you type into the
+            HindiFontGen remembers your analytics choice in browser storage. Google can receive
+            limited visit data without Analytics cookies. The text you type into the
             generator is not saved on our server. Fonts are loaded from Google
             Fonts. Where advertising is shown, Google and its partners may use
             cookies to serve and measure ads, and you can opt out of
@@ -313,11 +314,17 @@
 
           <p>
             The analytics banner stores your choice in <code>hfg_analytics_v1</code>.
-            Accept lets Google Analytics measure visits through Google Tag Manager.
-            Reject keeps Analytics off. Open <strong>Cookie settings</strong> in the footer
-            to change your choice. Reject also clears first-party Analytics cookies.
-            An older rejection is respected. An earlier advertising choice cannot enable analytics.
-            Push notifications and advertising are separate.
+            Accept lets Google Analytics use cookies to measure sessions and returning visits.
+            Before you choose or if you select Reject, Google can still receive limited requests
+            without reading or writing Analytics cookies. These requests can include the page URL,
+            referrer, browser information, time and consent status. Google may use them to estimate visits.
+          </p>
+
+          <p>
+            To change your choice, open <strong>Cookie settings</strong> in the footer.
+            Reject clears first-party Analytics cookies and keeps cookie use off.
+            If you opted out of all analytics under the earlier banner, that setting still applies
+            until you change it or clear browser storage. Advertising and push notifications are separate.
           </p>
 
           <p>
@@ -411,7 +418,7 @@
           </p>
 
           <p>
-            Google Tag Manager loads for analytics after you accept. OneSignal loads
+            Google Tag Manager loads with Analytics cookies disabled unless you have accepted them. OneSignal loads
             when your browser has granted notification permission. Use Get updates
             in the footer to request permission. Buy Me a Coffee provides a desktop
             support widget and a mobile link. These services may receive device details, page information and your IP
