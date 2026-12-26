@@ -102,6 +102,7 @@ table.tb{min-width:34rem}
 @media(max-width:850px){#converter .boxes{grid-template-columns:minmax(0,1fr);gap:18px}#converter textarea{height:125px}}
 </style>
 
+{% include cookie-banner.html %}
 </head>
 <body class="bg-white text-brand-ink antialiased">
 <a href="#converter" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-brand-ink">Skip to the converter</a>
@@ -349,7 +350,6 @@ table.tb{min-width:34rem}
 </main>
 
 {% include footer.html %}
-{% include cookie-banner.html %}
 
 {% raw %}
 <script>

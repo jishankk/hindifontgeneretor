@@ -82,6 +82,7 @@
   @media (prefers-reduced-motion:reduce){.et *{transition:none!important;scroll-behavior:auto!important}}
 </style>
 {% endraw %}
+{% include cookie-banner.html %}
 </head>
 <body>
 {% include header.html %}
@@ -266,11 +267,11 @@
     </details>
     <details>
       <summary>Is my text stored or sent anywhere?</summary>
-      <p>The text you type stays in your browser and is not saved on a server. Your browser loads the fonts from Google Fonts, as on the main generator. The prompts are only copied to your clipboard. What you paste into an AI tool is covered by that tool's own policy. Read our <a href="/privacy-policy.html">Privacy Policy</a> for details.</p>
+      <p>The text you type stays in your browser and is not saved on a server. The previews use Google Fonts and, for Sanskrit Text, a copy installed on your device. The prompts are only copied to your clipboard. What you paste into an AI tool is covered by that tool's own policy. Read our <a href="/privacy-policy.html">Privacy Policy</a> for details.</p>
     </details>
     <details>
       <summary>Can I use these fonts commercially?</summary>
-      <p>They come from Google Fonts and are published under open licences. For a large commercial project, read the licence on the font's Google Fonts page first.</p>
+      <p>Check the licence linked from the font card. Google Fonts families have open licences. Sanskrit Text is supplied with certain Microsoft products and has separate terms.</p>
     </details>
   </section>
 
@@ -301,7 +302,7 @@
     friendship:{l:"Friendship",p:["हैप्पी फ्रेंडशिप डे","यारों का यार","दोस्ती सबसे खूबसूरत रिश्ता है"],
       t:"Casual handwriting or a bold condensed face both work for friend posts. Pick one, not both.",
       a:"A cheerful friendship day background with two friends seen from behind watching a sunset, warm orange sky, empty space at the top for a caption. No text.",
-      f:[["Kalam","Casual pen style, good for captions."],["Playpen Sans Devanagari","Playful and relaxed."],["Teko","Tall and sporty, good for bold status text."],["Sarala","Clean with a friendly touch."]]},
+      f:[["Kalam","Casual pen style, good for captions."],["Playpen Sans Deva","Playful and relaxed."],["Teko","Tall and sporty, good for bold status text."],["Sarala","Clean with a friendly touch."]]},
     siblings:{l:"Brother and Sister",p:["रक्षाबंधन की हार्दिक बधाई","भाई बहन का प्यार अनमोल है","मेरे प्यारे भाई"],
       t:"Warm calligraphy suits Raksha Bandhan. For a short title, a display font looks great.",
       a:"A Raksha Bandhan background with a decorated rakhi and diyas on a soft cream cloth, warm light, empty space on the right for a greeting. No text.",
@@ -313,7 +314,7 @@
     morning:{l:"Good Morning",p:["सुप्रभात","आपका दिन मंगलमय हो","शुभ प्रभात"],
       t:"Light, friendly fonts on a bright background are the usual choice for morning images.",
       a:"A fresh good morning background with sunrise over green hills, mist and soft golden light, empty space in the upper third. No text.",
-      f:[["Playpen Sans Devanagari","Soft and cheerful."],["Amita","Graceful calligraphy for a single word."],["Sahitya","Calm serif for a longer wish."],["Hind","Plain and readable at any size."]]},
+      f:[["Playpen Sans Deva","Soft and cheerful."],["Amita","Graceful calligraphy for a single word."],["Sahitya","Calm serif for a longer wish."],["Hind","Plain and readable at any size."]]},
     festival:{l:"Festival",p:["शुभ दीपावली","होली की हार्दिक शुभकामनाएं","ईद मुबारक"],
       t:"Festival banners can take heavy, decorative fonts. A dark background helps them stand out.",
       a:"A festive background with rows of glowing diyas, rangoli and sparkling lights on a dark blue base, empty space at the top for a title. No text.",
@@ -336,11 +337,10 @@
     }
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function () { say("Copied."); }, fb); else fb();
   }
+  {% include font-sources.html %}
   function loadFont(n) {
-    if (loaded[n]) return; loaded[n] = 1;
-    var l = document.createElement("link"); l.rel = "stylesheet";
-    l.href = "https://fonts.googleapis.com/css2?family=" + n.replace(/ /g, "+") + "&display=swap";
-    document.head.appendChild(l);
+    if (!loaded[n]) loaded[n] = localSources[n] ? loadInstalled(n) : fontSheet([n.replace(/ /g, "+")]);
+    return loaded[n];
   }
   function wishPrompt() {
     return "Write 5 short Hindi messages in Devanagari script for this occasion: " + D[cur].l + ". Keep each under 12 words, use simple everyday Hindi with no English words, and check every matra and spelling twice.";
@@ -349,7 +349,6 @@
     var t = txt.value || D[cur].p[0];
     cards.textContent = "";
     D[cur].f.forEach(function (f) {
-      loadFont(f[0]);
       var c = document.createElement("div"); c.className = "et-card";
       var h = document.createElement("h3"); h.textContent = f[0];
       var p = document.createElement("p"); p.className = "et-meta"; p.style.margin = "0"; p.textContent = f[1];
@@ -359,7 +358,16 @@
       var b = document.createElement("button"); b.type = "button"; b.className = "et-btn"; b.textContent = "Copy text";
       b.addEventListener("click", function () { copy(t); });
       var g = document.createElement("a"); g.className = "et-btn"; g.textContent = "Get font"; g.target = "_blank"; g.rel = "noopener";
-      g.href = "https://fonts.google.com/specimen/" + f[0].replace(/ /g, "+");
+      g.href = fontSource(f[0]);
+      if (f[0] === "Sanskrit Text") g.textContent = "Font info";
+      loadFont(f[0]).then(function (ok) {
+        return ok && checkFace(f[0], t);
+      }).then(function (ok) {
+        if (!ok) {
+          s.hidden = true;
+          p.textContent = localSources[f[0]] ? "Preview requires " + f[0] + " installed on this device." : "Preview unavailable. Check your connection and reload.";
+        }
+      });
       r.appendChild(b); r.appendChild(g);
       c.appendChild(h); c.appendChild(p); c.appendChild(s); c.appendChild(r); cards.appendChild(c);
     });

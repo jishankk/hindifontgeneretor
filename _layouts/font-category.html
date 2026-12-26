@@ -88,14 +88,7 @@ details p{margin:0;padding:0 1.25rem 1.1rem;color:var(--soft)}
 @media(max-width:700px){.cmap-fab{width:50px;height:50px;right:14px;bottom:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px))}.cmap-fab svg{width:24px;height:24px}.cmap-fab span{display:none}}
 
 /* ---- notice ---- */
-#cookieConsent{position:fixed;left:16px;bottom:16px;z-index:999;max-width:380px;background:#fff;border:1px solid var(--rule);border-radius:.5rem;box-shadow:0 8px 28px rgba(0,0,0,.14);padding:16px 18px;transform:translateY(140%);opacity:0;transition:.35s;pointer-events:none}
-#cookieConsent.show{transform:none;opacity:1;pointer-events:auto}
-#cookieConsent p{margin:0 0 12px;font-size:13px;max-width:none;color:var(--soft)}
-#cookieConsent a{color:var(--accent);font-weight:600}
-#cookieConsent button{font:inherit;font-size:13px;font-weight:600;background:var(--accent);color:#fff;border:0;border-radius:.375rem;padding:.45rem 1rem;cursor:pointer}
-#cookieConsent button:hover{background:var(--accent-dark)}
-@media(max-width:560px){#cookieConsent{right:16px;max-width:none}}
-@media print{.cmap-fab,#cookieConsent{display:none!important}}
+@media print{.cmap-fab,#hfg-cc{display:none!important}}
 
 /* ---- mobile / no horizontal scroll ---- */
 html{-webkit-text-size-adjust:100%}
@@ -113,9 +106,9 @@ table.tb{min-width:34rem}
   .preview{min-height:80px;padding:12px}
   summary{padding:.9rem 1rem}
   details p{padding:0 1rem 1rem}
-  #cookieConsent{left:12px;right:12px;bottom:12px}
 }
 </style>
+{% include cookie-banner.html %}
 </head>
 <body class="bg-white text-brand-ink antialiased">
 <a href="#tool" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-brand-ink">Skip to the generator</a>
@@ -236,20 +229,16 @@ table.tb{min-width:34rem}
 
 {% include footer.html %}
 
-<div id="cookieConsent" role="dialog" aria-label="Privacy notice">
-  <p><strong>Privacy notice</strong><br>This site does not store your text. To show fonts, your browser asks Google Fonts for the characters you type. This notice saves one setting on your device so it does not appear again. <a href="https://hindifontgen.in/privacy-policy.html">Privacy Policy</a></p>
-  <button type="button" id="cookieAccept">Got it</button>
-</div>
 
 <script>
 (function(){
 "use strict";
 // Format: category/Name|GoogleFamilyParam (param optional). Categories: s=Stylish, b=Bold, c=Classic, n=Clean.
-var RAW="s/Kalam|Kalam:wght@700,s/Playpen Sans Devanagari,s/Amita|Amita:wght@700,s/Tillana|Tillana:wght@700,s/Modak,s/Jaini,s/Jaini Purva,s/Gajraj One,s/Yatra One,s/Rozha One,s/Sahitya|Sahitya:wght@700,s/Sarala|Sarala:wght@700,s/Halant|Halant:wght@600,s/Kurale,s/Sanskrit Text,s/Tiro Devanagari Hindi,s/Tiro Devanagari Marathi,s/Tiro Devanagari Sanskrit,s/Shobhika,s/Amiko|Amiko:wght@700,s/Sura,s/Bakbak One,s/Sansita|Sansita:wght@700,s/Arya|Arya:wght@700,s/Karma|Karma:wght@700,b/Khand|Khand:wght@700,b/Teko|Teko:wght@600,b/Rajdhani|Rajdhani:wght@700,b/Sarpanch|Sarpanch:wght@800,b/Biryani|Biryani:wght@800,b/Jaldi|Jaldi:wght@700,b/Baloo 2|Baloo+2:wght@700,b/Pragati Narrow|Pragati+Narrow:wght@700,b/Khula|Khula:wght@800,b/Kadwa|Kadwa:wght@700,c/Eczar|Eczar:wght@700,c/Noto Serif Devanagari|Noto+Serif+Devanagari:wght@700,c/Inknut Antiqua|Inknut+Antiqua:wght@700,c/Vesper Libre|Vesper+Libre:wght@700,c/Rhodium Libre,c/Glegoo|Glegoo:wght@700,c/Asar,c/Martel|Martel:wght@800,c/Annapurna SIL|Annapurna+SIL:wght@700,n/Hind|Hind:wght@600,n/Mukta|Mukta:wght@600,n/Noto Sans Devanagari|Noto+Sans+Devanagari:wght@600,n/Anek Devanagari|Anek+Devanagari:wght@600,n/Palanquin|Palanquin:wght@700,n/Palanquin Dark|Palanquin+Dark:wght@700,n/Martel Sans|Martel+Sans:wght@800,n/Yantramanav|Yantramanav:wght@700,n/Laila|Laila:wght@700,n/Ranga|Ranga:wght@700,n/Dekko,n/Gotu,n/Sumana,n/Cambay|Cambay:wght@700,n/Akshar|Akshar:wght@700,n/Poppins|Poppins:wght@600,n/Noto Sans|Noto+Sans:wght@600";
+var RAW="s/Kalam|Kalam:wght@700,s/Playpen Sans Deva,s/Amita|Amita:wght@700,s/Tillana|Tillana:wght@700,s/Modak,s/Jaini,s/Jaini Purva,s/Gajraj One,s/Yatra One,s/Rozha One,s/Sahitya|Sahitya:wght@700,s/Sarala|Sarala:wght@700,s/Halant|Halant:wght@600,s/Kurale,s/Sanskrit Text,s/Tiro Devanagari Hindi,s/Tiro Devanagari Marathi,s/Tiro Devanagari Sanskrit,s/Shobhika,s/Amiko|Amiko:wght@700,s/Sura,s/Bakbak One,s/Sansita|Sansita:wght@700,s/Arya|Arya:wght@700,s/Karma|Karma:wght@700,b/Khand|Khand:wght@700,b/Teko|Teko:wght@600,b/Rajdhani|Rajdhani:wght@700,b/Sarpanch|Sarpanch:wght@800,b/Biryani|Biryani:wght@800,b/Jaldi|Jaldi:wght@700,b/Baloo 2|Baloo+2:wght@700,b/Pragati Narrow|Pragati+Narrow:wght@700,b/Khula|Khula:wght@800,b/Kadwa|Kadwa:wght@700,c/Eczar|Eczar:wght@700,c/Noto Serif Devanagari|Noto+Serif+Devanagari:wght@700,c/Inknut Antiqua|Inknut+Antiqua:wght@700,c/Vesper Libre|Vesper+Libre:wght@700,c/Rhodium Libre,c/Glegoo|Glegoo:wght@700,c/Asar,c/Martel|Martel:wght@800,c/Annapurna SIL|Annapurna+SIL:wght@700,n/Hind|Hind:wght@600,n/Mukta|Mukta:wght@600,n/Noto Sans Devanagari|Noto+Sans+Devanagari:wght@600,n/Anek Devanagari|Anek+Devanagari:wght@600,n/Palanquin|Palanquin:wght@700,n/Palanquin Dark|Palanquin+Dark:wght@700,n/Martel Sans|Martel+Sans:wght@800,n/Yantramanav|Yantramanav:wght@700,n/Laila|Laila:wght@700,n/Ranga|Ranga:wght@700,n/Dekko,n/Gotu,n/Sumana,n/Cambay|Cambay:wght@700,n/Akshar|Akshar:wght@700,n/Poppins|Poppins:wght@600,n/Noto Sans|Noto+Sans:wght@600";
 var LAB={s:"Stylish",b:"Bold",c:"Classic",n:"Clean"};
 var FONTS=RAW.split(",").map(function(x){var i=x.indexOf("/"),r=x.slice(i+1).split("|");return {n:r[0],p:r[1]||r[0].replace(/ /g,"+"),c:x.slice(0,i)};});
 var PICKS={
-  names:["Kalam","Sarala","Halant","Amita","Playpen Sans Devanagari","Sahitya","Tillana","Karma"],
+  names:["Kalam","Sarala","Halant","Amita","Playpen Sans Deva","Sahitya","Tillana","Karma"],
   wedding:["Tiro Devanagari Hindi","Eczar","Rozha One","Sanskrit Text","Inknut Antiqua","Amita","Vesper Libre","Shobhika","Annapurna SIL"],
   festival:["Yatra One","Rozha One","Tillana","Jaini","Amita","Modak"],
   poster:["Khand","Teko","Rajdhani","Sarpanch","Modak","Yatra One","Baloo 2","Gajraj One","Bakbak One"],
@@ -267,7 +256,7 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-font-count]"),func
 function say(m){toast.textContent=m;toast.classList.add("show");clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove("show");},2200);}
 
 function list(){
-  var set=pick?PICKS[pick]:null,qq=q.trim().toLowerCase();
+  var set=pick?PICKS[pick]:null,qq=q.trim().toLowerCase().replace(/^playpen sans devanagari$/, "playpen sans deva");
   var l=FONTS.filter(function(f){
     return (cat==="all"||f.c===cat)&&(!set||set.indexOf(f.n)>-1)&&(!qq||f.n.toLowerCase().indexOf(qq)>-1);
   });
@@ -275,7 +264,6 @@ function list(){
   return l;
 }
 function pages(){return Math.max(1,Math.ceil(list().length/PAGE));}
-function tkey(){return Array.from(new Set((input.value.replace(/[\r\n]/g,"")+" ").split(""))).join("");}
 
 function efx(e,c){
   if(e==="outline")return "-webkit-text-stroke:1.5px "+c+";color:transparent";
@@ -286,42 +274,8 @@ function efx(e,c){
   return "";
 }
 
-function cssUrl(fs,key){return "https://fonts.googleapis.com/css2?"+fs.map(function(f){return "family="+f.p;}).join("&")+"&text="+encodeURIComponent(key)+"&display=swap";}
-function sheet(href){
-  return new Promise(function(res){
-    var l=document.createElement("link"),done=false;
-    function fin(ok){if(!done){done=true;res(ok);}}
-    l.rel="stylesheet";l.href=href;
-    l.onload=function(){fin(true);};l.onerror=function(){fin(false);};
-    setTimeout(function(){fin(true);},4000);
-    document.head.appendChild(l);
-  });
-}
-function markFailed(){
-  Array.prototype.forEach.call(grid.querySelectorAll(".font-card"),function(card){
-    var n=card.getAttribute("data-name"),note=card.querySelector("[data-fail]");
-    if(note)note.classList.toggle("hidden",!failed[n]);
-  });
-}
-function loadFonts(items){
-  var key=tkey(),todo=[];
-  items.forEach(function(f){
-    if(f.p.charAt(0)==="/"){
-      if(loaded[f.n])return;loaded[f.n]="local";
-      var st=document.createElement("style");st.textContent='@font-face{font-family:"'+f.n+'";src:url("'+f.p+'");font-display:swap}';document.head.appendChild(st);
-      return;
-    }
-    if(loaded[f.n]===key)return;
-    loaded[f.n]=key;todo.push(f);
-  });
-  if(!todo.length)return Promise.resolve();
-  return sheet(cssUrl(todo,key)).then(function(ok){
-    if(ok){todo.forEach(function(f){failed[f.n]=false;});return;}
-    return Promise.all(todo.map(function(f){
-      return sheet(cssUrl([f],key)).then(function(ok2){failed[f.n]=!ok2;if(!ok2)loaded[f.n]="";});
-    }));
-  }).then(markFailed);
-}
+{% include font-sources.html %}
+{% include preview-loader.html %}
 
 function buildPager(){
   pager.innerHTML="";var n=pages();if(n<2)return;
@@ -358,8 +312,8 @@ function build(){
     var btns=[["Copy","act act-primary",copyText,"Copy your text"],
               ["PNG","act",function(){png(name,false);},"Download PNG in "+name],
               ["Transparent","act",function(){png(name,true);},"Download transparent PNG in "+name]];
-    if(f.p.charAt(0)!=="/")btns.push(["Get font","act",function(){window.open("https://fonts.google.com/specimen/"+name.replace(/ /g,"+"),"_blank","noopener");},"Open "+name+" on Google Fonts"]);
-    btns.forEach(function(a){var b=document.createElement("button");b.type="button";b.className=a[1];b.textContent=a[0];b.setAttribute("aria-label",a[3]);b.onclick=a[2];act.appendChild(b);});
+    if(f.p.charAt(0)!=="/")btns.push([name==="Sanskrit Text"?"Font info":"Get font","act",function(){window.open(fontSource(name),"_blank","noopener");},"Open "+name+" font source"]);
+    btns.forEach(function(a,i){var b=document.createElement("button");if(i===1||i===2)b.setAttribute("data-export","");b.type="button";b.className=a[1];b.textContent=a[0];b.setAttribute("aria-label",a[3]);b.onclick=a[2];act.appendChild(b);});
     grid.appendChild(card);
   });
   shown=items;buildPager();applyStyles();loadFonts(items);markFailed();
@@ -396,8 +350,7 @@ async function png(name,transparent){
   var text=input.value.trim();if(!text)return;
   var size=+range.value,pad=32,MAXW=900,font=size+'px "'+name+'"';
   var f=FONTS.filter(function(x){return x.n===name;})[0];
-  try{await loadFonts([f]);await document.fonts.load(font,text);}catch(e){}
-  if(failed[name]){say("This font could not be loaded, so the PNG was not created.");return;}
+  if(!await loadFonts([f]) || text!==input.value.trim()){say("This font could not be loaded, so the PNG was not created.");return;}
   var cv=document.createElement("canvas"),ctx=cv.getContext("2d");
   ctx.font=font;
   function wrap(line){
@@ -441,7 +394,7 @@ async function png(name,transparent){
   },"image/png");
 }
 
-function onInput(){$("charCount").textContent=input.value.length;applyStyles();clearTimeout(dt);dt=setTimeout(function(){loadFonts(shown);},350);}
+function onInput(){$("charCount").textContent=input.value.length;applyStyles();markFailed();clearTimeout(dt);dt=setTimeout(function(){loadFonts(shown);},350);}
 input.addEventListener("input",onInput);
 range.addEventListener("input",function(){$("sizeVal").textContent=range.value+"px";applyStyles();});
 fc.addEventListener("input",applyStyles);bc.addEventListener("input",applyStyles);eff.addEventListener("change",applyStyles);
@@ -469,12 +422,6 @@ $("charCount").textContent=input.value.length;
 syncChips();
 build();
 
-/* ---- privacy notice ---- */
-var KEY="hfg_cookie_consent",cb=$("cookieConsent");
-function has(){try{return !!localStorage.getItem(KEY);}catch(e){return false;}}
-function save(){try{localStorage.setItem(KEY,"seen");}catch(e){}cb.classList.remove("show");}
-if(!has())setTimeout(function(){cb.classList.add("show");},600);
-$("cookieAccept").onclick=save;
 })();
 </script>
 </body>

@@ -1,0 +1,53 @@
+function unsupported(name, text) {
+  return name === "Sansita" && /[\u0900-\u097f\ua8e0-\ua8ff]/.test(text);
+}
+function markFailed() {
+  Array.prototype.forEach.call(grid.querySelectorAll(".font-card"), function (card) {
+    var name = card.getAttribute("data-name"), note = card.querySelector("[data-fail]");
+    var latin = unsupported(name, input.value);
+    var blocked = latin || !!failed[name];
+    if (latin) note.textContent = "Sansita supports Latin letters. Type an English line to preview it, or try Arya for Hindi.";
+    else if (localSources[name]) note.textContent = "This preview needs " + name + " installed on your device. Check the source below, then reload after installation.";
+    else note.textContent = "This font could not load. Check your connection and reload the page.";
+    note.classList.toggle("hidden", !blocked);
+    card.querySelector(".preview").style.display = blocked ? "none" : "";
+    Array.prototype.forEach.call(card.querySelectorAll("[data-export]"), function (b) {
+      b.disabled = blocked;
+      b.style.opacity = blocked ? "0.5" : "";
+    });
+  });
+}
+function prepareFonts(items) {
+  var todo = [];
+  items.forEach(function (f) {
+    if (loaded[f.n]) return;
+    if (localSources[f.n]) loaded[f.n] = loadInstalled(f.n);
+    else if (f.p.charAt(0) === "/") {
+      var face = new FontFace(f.n, 'url("' + f.p + '")');
+      loaded[f.n] = face.load().then(function () { document.fonts.add(face); return true; }, function () { return false; });
+    } else todo.push(f);
+  });
+  if (!todo.length) return;
+  var group = fontSheet(todo.map(function (f) { return f.p; }));
+  todo.forEach(function (f) {
+    loaded[f.n] = group.then(function (ok) {
+      return ok || todo.length === 1 ? ok : fontSheet([f.p]);
+    });
+  });
+}
+function loadFonts(items) {
+  var text = input.value.trim();
+  var active = items.filter(function (f) { return text && !unsupported(f.n, text); });
+  prepareFonts(active);
+  return Promise.all(active.map(function (f) {
+    return loaded[f.n].then(function (ok) {
+      return ok && checkFace(f.n, text);
+    }).then(function (ok) {
+      if (input.value.trim() === text) failed[f.n] = !ok;
+      return ok;
+    });
+  })).then(function (results) {
+    markFailed();
+    return active.length === items.length && results.every(Boolean);
+  });
+}

@@ -5,7 +5,7 @@
   page: 1
   look: "Natural brush-pen handwriting with a casual, personal feel"
   use: "Quotes, captions, Instagram bios, notes"
-- name: "Playpen Sans Devanagari"
+- name: "Playpen Sans Deva"
   cat: "s"
   page: 1
   look: "Playful, rounded handwriting that looks relaxed and friendly"
@@ -73,7 +73,7 @@
 - name: "Sanskrit Text"
   cat: "s"
   page: 2
-  look: "Traditional manuscript-style lettering suited to Sanskrit"
+  look: "Traditional manuscript-style lettering for Sanskrit (requires a local installation)"
   use: "Shlokas, mantras, devotional posts"
 - name: "Tiro Devanagari Hindi"
   cat: "s"
@@ -93,7 +93,7 @@
 - name: "Shobhika"
   cat: "s"
   page: 2
-  look: "Elegant, formal serif designed with printed books in mind"
+  look: "Formal book serif (requires a local installation)"
   use: "Invitations, certificates, formal headings"
 - name: "Amiko"
   cat: "s"
@@ -113,8 +113,8 @@
 - name: "Sansita"
   cat: "s"
   page: 3
-  look: "Flowing, slanted letters with an ornate, lively feel"
-  use: "Greetings, headings, invitations"
+  look: "Flowing Latin letters for English text only"
+  use: "English greetings and invitations"
 - name: "Arya"
   cat: "s"
   page: 3

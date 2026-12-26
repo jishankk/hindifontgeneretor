@@ -268,7 +268,7 @@
 
           <div class="policy-note">
             <strong>In short:</strong>
-            HindiFontGen uses browser storage for notices and advertising preferences. The text you type into the
+            HindiFontGen uses browser storage for your analytics choice. The text you type into the
             generator is not saved on our server. Fonts are loaded from Google
             Fonts. Where advertising is shown, Google and its partners may use
             cookies to serve and measure ads, and you can opt out of
@@ -309,18 +309,19 @@
 
           <h2 id="how-we-use">2. What we store and why</h2>
 
-          <h3>Notices and ad preferences</h3>
+          <h3>Analytics preferences</h3>
 
           <p>
-            Where the ad preference banner appears, <code>hfg_consent</code>
-            records your choice about ad personalisation. On the Classic and
-            Clean font pages, <code>hfg_cookie_consent</code> records that
-            you dismissed a privacy notice. These settings are separate.
-            Neither controls analytics or push notifications.
+            The analytics banner stores your choice in <code>hfg_analytics_v1</code>.
+            Accept lets Google Analytics measure visits through Google Tag Manager.
+            Reject keeps Analytics off. Open <strong>Cookie settings</strong> in the footer
+            to change your choice. Reject also clears first-party Analytics cookies.
+            An older rejection is respected. An earlier advertising choice cannot enable analytics.
+            Push notifications and advertising are separate.
           </p>
 
           <p>
-            These settings use local storage. They do not
+            This setting uses local storage. It does not
             store the text you type into the generator.
           </p>
 
@@ -330,8 +331,7 @@
             The main generator, numbered pages and Classic and Clean tools load fonts from Google Fonts so that Hindi
             text can be shown in many Devanagari styles. When this happens,
             your browser connects to Google's servers to request the font
-            files, and the request includes the distinct characters you typed
-            so that only those letters are downloaded. Google may receive
+            files by family and style. Your sample text stays out of those URLs. Google may receive
             technical information that is part of any web request, such as
             your IP address and browser details.
           </p>
@@ -367,16 +367,16 @@
               </thead>
               <tbody>
                 <tr>
-                  <td>Local storage item <code>hfg_consent</code></td>
-                  <td>Records the ad personalisation choice</td>
+                  <td>Local storage item <code>hfg_analytics_v1</code></td>
+                  <td>Records your analytics choice</td>
                   <td>HindiFontGen</td>
                   <td>Until you clear site data</td>
                 </tr>
                 <tr>
-                  <td>Local storage item <code>hfg_cookie_consent</code></td>
-                  <td>Remembers that you have seen the privacy notice</td>
-                  <td>HindiFontGen</td>
-                  <td>Until you clear site data</td>
+                  <td>Analytics cookies such as <code>_ga</code> (after acceptance)</td>
+                  <td>Measure visits and sessions</td>
+                  <td>Google Analytics</td>
+                  <td>Varies by browser and cookie. Reject to clear them here.</td>
                 </tr>
                 <tr>
                   <td>Font requests to Google Fonts</td>
@@ -411,9 +411,10 @@
           </p>
 
           <p>
-            We use Google Tag Manager to manage scripts such as analytics,
-            OneSignal for notification features and a Buy Me a Coffee support
-            widget. They may receive device details, page information and your IP
+            Google Tag Manager loads for analytics after you accept. OneSignal loads
+            when your browser has granted notification permission. Use Get updates
+            in the footer to request permission. Buy Me a Coffee provides a desktop
+            support widget and a mobile link. These services may receive device details, page information and your IP
             address and may use browser storage. To stop push notifications,
             revoke this site's permission in your browser settings.
           </p>

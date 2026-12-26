@@ -1,0 +1,36 @@
+var localSources = {
+  "Sanskrit Text": 'local("Sanskrit Text"),local("SanskritText")',
+  "Shobhika": 'local("Shobhika"),local("Shobhika Regular"),local("Shobhika-Regular")'
+};
+function fontSource(name) {
+  if (name === "Sanskrit Text") return "https://learn.microsoft.com/en-us/typography/font-list/sanskrit-text";
+  if (name === "Shobhika") return "https://github.com/Sandhi-IITBombay/Shobhika/releases/latest";
+  return "https://fonts.google.com/specimen/" + name.replace(/ /g, "+");
+}
+function loadInstalled(name) {
+  return Promise.resolve().then(function () {
+    return new FontFace(name, localSources[name]).load();
+  }).then(function (face) {
+    document.fonts.add(face);
+    return true;
+  }).catch(function () { return false; });
+}
+function fontSheet(families) {
+  return new Promise(function (resolve) {
+    var link = document.createElement("link");
+    var timer = setTimeout(function () { resolve(false); }, 15000);
+    link.rel = "stylesheet";
+    link.href = "https://fonts.googleapis.com/css2?" + families.map(function (family) {
+      return "family=" + family;
+    }).join("&") + "&display=swap";
+    link.onload = function () { clearTimeout(timer); resolve(true); };
+    link.onerror = function () { clearTimeout(timer); resolve(false); };
+    document.head.appendChild(link);
+  });
+}
+function checkFace(name, text) {
+  if (!document.fonts || !document.fonts.load) return Promise.resolve(false);
+  return document.fonts.load('32px "' + name + '"', text).then(function (faces) {
+    return faces.length > 0;
+  }).catch(function () { return false; });
+}

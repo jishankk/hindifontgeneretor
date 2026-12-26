@@ -33,7 +33,7 @@ tailwind.config={theme:{extend:{colors:{brand:{DEFAULT:'#0A6E5A',deep:'#064B3E',
 {"@type":"WebPage","@id":"https://hindifontgen.in/#webpage","url":"https://hindifontgen.in{{ page.url }}","name":{{ page.title | jsonify }},"isPartOf":{"@id":"https://hindifontgen.in/#website"},"about":{"@id":"https://hindifontgen.in/#tool"},"inLanguage":"en-IN","dateModified":"2026-10-27"},
 {"@type":"Organization","@id":"https://hindifontgen.in/#organization","name":"HindiFontGen","url":"https://hindifontgen.in/","email":"contact@hindifontgen.in","founder":{"@id":"https://hindifontgen.in/#author"}},
 {"@type":"Person","@id":"https://hindifontgen.in/#author","name":"Ali Hamza","url":"https://hindifontgen.in/about.html","sameAs":["https://www.facebook.com/profile.php?id=61577195696602","https://www.instagram.com/ali_hamza_786_n/","https://x.com/ihamzali","https://www.youtube.com/@alihamzah.Official"]},
-{"@type":"WebApplication","@id":"https://hindifontgen.in/#tool","name":"Hindi Font Generator","url":"https://hindifontgen.in/","description":"Preview Unicode Devanagari text in 61 Google Fonts, adjust size, colours and effects, copy the text and download PNG images.","applicationCategory":"DesignApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"featureList":["Live preview of Hindi text in 61 Devanagari fonts","Font size, text colour and background colour controls","Outline, shadow, glow, 3D and gradient effects","Copy plain text","Download PNG or transparent PNG"],"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"creator":{"@id":"https://hindifontgen.in/#author"},"provider":{"@id":"https://hindifontgen.in/#organization"}}
+{"@type":"WebApplication","@id":"https://hindifontgen.in/#tool","name":"Hindi Font Generator","url":"https://hindifontgen.in/","description":"Preview Unicode Devanagari text in different fonts, adjust size, colours and effects, copy the text and download PNG images.","applicationCategory":"DesignApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"featureList":["Live preview of Hindi text","Font size, text colour and background colour controls","Outline, shadow, glow, 3D and gradient effects","Copy plain text","Download PNG or transparent PNG"],"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"creator":{"@id":"https://hindifontgen.in/#author"},"provider":{"@id":"https://hindifontgen.in/#organization"}}
 ]}
 </script>
 <style>
@@ -218,7 +218,7 @@ table.tb{min-width:34rem}
   <h2 class="font-display text-2xl font-bold text-brand-ink">Fonts on this page</h2>
   <ul class="bc mt-4 text-brand-soft">
     {% for f in site.data.fonts %}{% if f.page == page.font_page %}
-    <li><strong>{{ f.name }}</strong> ({% if f.cat == "s" %}Stylish &amp; calligraphy{% elsif f.cat == "b" %}Bold{% elsif f.cat == "c" %}Classic serif{% else %}Clean sans-serif{% endif %}){% if f.look %} &ndash; {{ f.look }}.{% endif %}{% if f.use %} Try it for: {{ f.use }}.{% endif %} <a href="https://fonts.google.com/specimen/{{ f.name | replace: ' ', '+' }}" target="_blank" rel="noopener">Google Fonts page</a></li>
+    <li><strong>{{ f.name }}</strong> ({% if f.cat == "s" %}Stylish &amp; calligraphy{% elsif f.cat == "b" %}Bold{% elsif f.cat == "c" %}Classic serif{% else %}Clean sans-serif{% endif %}){% if f.look %} &ndash; {{ f.look }}.{% endif %}{% if f.use %} Try it for: {{ f.use }}.{% endif %} {% if f.name == "Sanskrit Text" %}<a href="https://learn.microsoft.com/en-us/typography/font-list/sanskrit-text" target="_blank" rel="noopener">Microsoft font information</a>{% elsif f.name == "Shobhika" %}<a href="https://github.com/Sandhi-IITBombay/Shobhika/releases/latest" target="_blank" rel="noopener">IIT Bombay releases</a>{% else %}<a href="https://fonts.google.com/specimen/{{ f.name | replace: ' ', '+' }}" target="_blank" rel="noopener">Google Fonts page</a>{% endif %}</li>
     {% endif %}{% endfor %}
   </ul>
 </section>
@@ -244,11 +244,11 @@ table.tb{min-width:34rem}
   <div class="border-l-4 border-brand pl-5">
     <h3 class="font-display text-xl font-bold text-brand-ink">What it does</h3>
     <ul class="bc mt-3 text-brand-soft">
-      <li>Shows your text in <span data-font-count>61</span> Devanagari fonts, 12 at a time</li>
+      <li>Lets you browse <span data-font-count>61</span> fonts, up to 12 at a time</li>
       <li>Changes size, text colour, background colour and effect</li>
       <li>Copies your text as plain Unicode</li>
       <li>Saves a PNG with a background, or a transparent PNG</li>
-      <li>Opens each font's Google Fonts page</li>
+      <li>Links to each font’s source</li>
     </ul>
   </div>
   <div class="border-l-4 border-brand-gold pl-5">
@@ -258,7 +258,7 @@ table.tb{min-width:34rem}
       <li>Keep the font when you paste text into another app</li>
       <li>Convert to Kruti Dev here (use the <a href="https://hindifontgen.in/unicode-to-krutidev-converter.html">converter</a>)</li>
       <li>Save the text you type on a server</li>
-      <li>Offer fonts that are not on Google Fonts</li>
+      <li>Provide a licence to redistribute font files</li>
     </ul>
   </div>
 </div>
@@ -273,7 +273,7 @@ table.tb{min-width:34rem}
   <li class="flex gap-5 py-5"><b class="w-8 shrink-0 font-display text-3xl leading-none text-brand">1</b><div><h3 class="text-lg font-semibold text-brand-ink">Type your text</h3><p class="mt-1 text-brand-soft">Enter Hindi or English text in the box at the top (up to 200 characters), or tap one of the sample phrases.</p></div></li>
   <li class="flex gap-5 py-5"><b class="w-8 shrink-0 font-display text-3xl leading-none text-brand">2</b><div><h3 class="text-lg font-semibold text-brand-ink">Set size and colours</h3><p class="mt-1 text-brand-soft">Move the slider, pick text and background colours, and optionally an effect: Outline, Shadow, Glow, 3D or Gradient.</p></div></li>
   <li class="flex gap-5 py-5"><b class="w-8 shrink-0 font-display text-3xl leading-none text-brand">3</b><div><h3 class="text-lg font-semibold text-brand-ink">Narrow down the styles</h3><p class="mt-1 text-brand-soft">Use the Stylish, Bold, Classic and Clean tabs, the Best for shortcuts, or search a font by name. Each card shows your text in a different font.</p></div></li>
-  <li class="flex gap-5 py-5"><b class="w-8 shrink-0 font-display text-3xl leading-none text-brand">4</b><div><h3 class="text-lg font-semibold text-brand-ink">Copy or download</h3><p class="mt-1 text-brand-soft">Use Copy for text, PNG or Transparent for an image, or Get font to open that typeface on Google Fonts.</p></div></li>
+  <li class="flex gap-5 py-5"><b class="w-8 shrink-0 font-display text-3xl leading-none text-brand">4</b><div><h3 class="text-lg font-semibold text-brand-ink">Copy or download</h3><p class="mt-1 text-brand-soft">Use Copy for text, PNG or Transparent for an image, or Get font or Font info to check the source.</p></div></li>
 </ol>
 </div>
   </div>
@@ -283,10 +283,10 @@ table.tb{min-width:34rem}
     <h2 class="font-display text-[1.75rem] font-bold leading-tight text-brand-ink sm:text-3xl lg:sticky lg:top-24 lg:self-start">All <span data-font-count>61</span> fonts, grouped by look</h2>
     <div>
 <div class="bc text-[1.0625rem] leading-[1.7] text-brand-soft">
-<p>Every font in the generator is listed here, so you can see what is available before you type anything. Names link to the font's Google Fonts page, where you can read the licence and download the family.</p>
+<p>Every font in the generator is listed here, so you can see what is available before you type anything. The names link to their sources. Google Fonts supplies 59 families, including Sansita for Latin lettering. Shobhika and Sanskrit Text previews need those fonts installed on your device.</p>
 </div>
 <div class="mt-8 max-w-3xl space-y-8">
-  <div class="border-t border-brand-line pt-5"><h3 class="font-display text-xl font-bold text-brand-ink">Stylish &amp; calligraphy (25)</h3><p class="mt-1 text-brand-soft">Handwriting, display and decorative faces. Best for names, quotes, Instagram bios, greeting and wedding cards.</p><ul class="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-[0.95rem]"><li><a class="lnk" href="https://fonts.google.com/specimen/Kalam" target="_blank" rel="noopener">Kalam</a></li><li><a class="lnk" href="https://fonts.google.com/specimen/Playpen+Sans+Devanagari" target="_blank" rel="noopener">Playpen Sans Devanagari</a></li><li><a class="lnk" href="https://fonts.google.com/specimen/Amita" target="_blank" rel="noopener">Amita</a></li><li><a class="lnk" href="https://fonts.google.com/specimen/Tillana" target="_blank" rel="noopener">Tillana</a></li><li><a class="lnk" href="https://fonts.google.com/specimen/Modak" target="_blank" rel="noopener">Modak</a></li><li><a class="lnk" href="https://fonts.google.com/specimen/Jaini" target="_blank" rel="noopener">Jaini</a></li><li><a class="lnk" href="https://fonts.google.com/specimen/Jaini+Purva" target="_blank" rel="noopener">Jaini Purva</a></li><li><a class="lnk" href="https://fonts.google.com/specimen/Gajraj+One" target="_blank" rel="noopener">Gajraj One</a></li><li><a class="lnk" href="https://fonts.google.com/specimen/Yatra+One" target="_blank" rel="noopener">Yatra One</a></li><li><a class="lnk" href="https://fonts.google.com/specimen/Rozha+One" target="_blank" rel="noopener">Rozha One</a></li><li><a class="lnk" href="https://fonts.google.com/specimen/Sahitya" target="_blank" rel="noopener">Sahitya</a></li><li><a class="lnk" href="https://fonts.google.com/specimen/Sarala" target="_blank" rel="noopener">Sarala</a></li><li><a class="lnk" href="https://fonts.google.com/specimen/Halant" target="_blank" rel="noopener">Halant</a></li><li><a class="lnk" href="https://fonts.google.com/specimen/Kurale" target="_blank" rel="noopener">Kurale</a></li><li><a class="lnk" href="https://fonts.google.com/specimen/Sanskrit+Text" target="_blank" rel="noopener">Sanskrit Text</a></li><li><a class="lnk" href="https://fonts.google.com/specimen/Tiro+Devanagari+Hindi" target="_blank" rel="noopener">Tiro Devanagari Hindi</a></li><li><a class="lnk" href="https://fonts.google.com/specimen/Tiro+Devanagari+Marathi" target="_blank" rel="noopener">Tiro Devanagari Marathi</a></li><li><a class="lnk" href="https://fonts.google.com/specimen/Tiro+Devanagari+Sanskrit" target="_blank" rel="noopener">Tiro Devanagari Sanskrit</a></li><li><a class="lnk" href="https://fonts.google.com/specimen/Shobhika" target="_blank" rel="noopener">Shobhika</a></li><li><a class="lnk" href="https://fonts.google.com/specimen/Amiko" target="_blank" rel="noopener">Amiko</a></li><li><a class="lnk" href="https://fonts.google.com/specimen/Sura" target="_blank" rel="noopener">Sura</a></li><li><a class="lnk" href="https://fonts.google.com/specimen/Bakbak+One" target="_blank" rel="noopener">Bakbak One</a></li><li><a class="lnk" href="https://fonts.google.com/specimen/Sansita" target="_blank" rel="noopener">Sansita</a></li><li><a class="lnk" href="https://fonts.google.com/specimen/Arya" target="_blank" rel="noopener">Arya</a></li><li><a class="lnk" href="https://fonts.google.com/specimen/Karma" target="_blank" rel="noopener">Karma</a></li></ul></div>
+  <div class="border-t border-brand-line pt-5"><h3 class="font-display text-xl font-bold text-brand-ink">Stylish &amp; calligraphy (25)</h3><p class="mt-1 text-brand-soft">Handwriting, display and decorative faces. Best for names, quotes, Instagram bios, greeting and wedding cards.</p><ul class="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-[0.95rem]"><li><a class="lnk" href="https://fonts.google.com/specimen/Kalam" target="_blank" rel="noopener">Kalam</a></li><li><a class="lnk" href="https://fonts.google.com/specimen/Playpen+Sans+Deva" target="_blank" rel="noopener">Playpen Sans Deva</a></li><li><a class="lnk" href="https://fonts.google.com/specimen/Amita" target="_blank" rel="noopener">Amita</a></li><li><a class="lnk" href="https://fonts.google.com/specimen/Tillana" target="_blank" rel="noopener">Tillana</a></li><li><a class="lnk" href="https://fonts.google.com/specimen/Modak" target="_blank" rel="noopener">Modak</a></li><li><a class="lnk" href="https://fonts.google.com/specimen/Jaini" target="_blank" rel="noopener">Jaini</a></li><li><a class="lnk" href="https://fonts.google.com/specimen/Jaini+Purva" target="_blank" rel="noopener">Jaini Purva</a></li><li><a class="lnk" href="https://fonts.google.com/specimen/Gajraj+One" target="_blank" rel="noopener">Gajraj One</a></li><li><a class="lnk" href="https://fonts.google.com/specimen/Yatra+One" target="_blank" rel="noopener">Yatra One</a></li><li><a class="lnk" href="https://fonts.google.com/specimen/Rozha+One" target="_blank" rel="noopener">Rozha One</a></li><li><a class="lnk" href="https://fonts.google.com/specimen/Sahitya" target="_blank" rel="noopener">Sahitya</a></li><li><a class="lnk" href="https://fonts.google.com/specimen/Sarala" target="_blank" rel="noopener">Sarala</a></li><li><a class="lnk" href="https://fonts.google.com/specimen/Halant" target="_blank" rel="noopener">Halant</a></li><li><a class="lnk" href="https://fonts.google.com/specimen/Kurale" target="_blank" rel="noopener">Kurale</a></li><li><a class="lnk" href="https://learn.microsoft.com/en-us/typography/font-list/sanskrit-text" target="_blank" rel="noopener">Sanskrit Text</a></li><li><a class="lnk" href="https://fonts.google.com/specimen/Tiro+Devanagari+Hindi" target="_blank" rel="noopener">Tiro Devanagari Hindi</a></li><li><a class="lnk" href="https://fonts.google.com/specimen/Tiro+Devanagari+Marathi" target="_blank" rel="noopener">Tiro Devanagari Marathi</a></li><li><a class="lnk" href="https://fonts.google.com/specimen/Tiro+Devanagari+Sanskrit" target="_blank" rel="noopener">Tiro Devanagari Sanskrit</a></li><li><a class="lnk" href="https://github.com/Sandhi-IITBombay/Shobhika/releases/latest" target="_blank" rel="noopener">Shobhika</a></li><li><a class="lnk" href="https://fonts.google.com/specimen/Amiko" target="_blank" rel="noopener">Amiko</a></li><li><a class="lnk" href="https://fonts.google.com/specimen/Sura" target="_blank" rel="noopener">Sura</a></li><li><a class="lnk" href="https://fonts.google.com/specimen/Bakbak+One" target="_blank" rel="noopener">Bakbak One</a></li><li><a class="lnk" href="https://fonts.google.com/specimen/Sansita" target="_blank" rel="noopener">Sansita</a></li><li><a class="lnk" href="https://fonts.google.com/specimen/Arya" target="_blank" rel="noopener">Arya</a></li><li><a class="lnk" href="https://fonts.google.com/specimen/Karma" target="_blank" rel="noopener">Karma</a></li></ul></div>
   <div class="border-t border-brand-line pt-5"><h3 class="font-display text-xl font-bold text-brand-ink">Bold (10)</h3><p class="mt-1 text-brand-soft">Heavy, condensed or high-impact faces. Best for posters, banners and YouTube thumbnails.</p><ul class="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-[0.95rem]"><li><a class="lnk" href="https://fonts.google.com/specimen/Khand" target="_blank" rel="noopener">Khand</a></li><li><a class="lnk" href="https://fonts.google.com/specimen/Teko" target="_blank" rel="noopener">Teko</a></li><li><a class="lnk" href="https://fonts.google.com/specimen/Rajdhani" target="_blank" rel="noopener">Rajdhani</a></li><li><a class="lnk" href="https://fonts.google.com/specimen/Sarpanch" target="_blank" rel="noopener">Sarpanch</a></li><li><a class="lnk" href="https://fonts.google.com/specimen/Biryani" target="_blank" rel="noopener">Biryani</a></li><li><a class="lnk" href="https://fonts.google.com/specimen/Jaldi" target="_blank" rel="noopener">Jaldi</a></li><li><a class="lnk" href="https://fonts.google.com/specimen/Baloo+2" target="_blank" rel="noopener">Baloo 2</a></li><li><a class="lnk" href="https://fonts.google.com/specimen/Pragati+Narrow" target="_blank" rel="noopener">Pragati Narrow</a></li><li><a class="lnk" href="https://fonts.google.com/specimen/Khula" target="_blank" rel="noopener">Khula</a></li><li><a class="lnk" href="https://fonts.google.com/specimen/Kadwa" target="_blank" rel="noopener">Kadwa</a></li></ul></div>
   <div class="border-t border-brand-line pt-5"><h3 class="font-display text-xl font-bold text-brand-ink">Classic serif (9)</h3><p class="mt-1 text-brand-soft">Serif faces with traditional proportions. Best for formal invitations, certificates and book-style text.</p><ul class="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-[0.95rem]"><li><a class="lnk" href="https://fonts.google.com/specimen/Eczar" target="_blank" rel="noopener">Eczar</a></li><li><a class="lnk" href="https://fonts.google.com/specimen/Noto+Serif+Devanagari" target="_blank" rel="noopener">Noto Serif Devanagari</a></li><li><a class="lnk" href="https://fonts.google.com/specimen/Inknut+Antiqua" target="_blank" rel="noopener">Inknut Antiqua</a></li><li><a class="lnk" href="https://fonts.google.com/specimen/Vesper+Libre" target="_blank" rel="noopener">Vesper Libre</a></li><li><a class="lnk" href="https://fonts.google.com/specimen/Rhodium+Libre" target="_blank" rel="noopener">Rhodium Libre</a></li><li><a class="lnk" href="https://fonts.google.com/specimen/Glegoo" target="_blank" rel="noopener">Glegoo</a></li><li><a class="lnk" href="https://fonts.google.com/specimen/Asar" target="_blank" rel="noopener">Asar</a></li><li><a class="lnk" href="https://fonts.google.com/specimen/Martel" target="_blank" rel="noopener">Martel</a></li><li><a class="lnk" href="https://fonts.google.com/specimen/Annapurna+SIL" target="_blank" rel="noopener">Annapurna SIL</a></li></ul></div>
   <div class="border-t border-brand-line pt-5"><h3 class="font-display text-xl font-bold text-brand-ink">Clean sans-serif (17)</h3><p class="mt-1 text-brand-soft">Plain, readable faces. Best for captions, longer text and website headings.</p><ul class="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-[0.95rem]"><li><a class="lnk" href="https://fonts.google.com/specimen/Hind" target="_blank" rel="noopener">Hind</a></li><li><a class="lnk" href="https://fonts.google.com/specimen/Mukta" target="_blank" rel="noopener">Mukta</a></li><li><a class="lnk" href="https://fonts.google.com/specimen/Noto+Sans+Devanagari" target="_blank" rel="noopener">Noto Sans Devanagari</a></li><li><a class="lnk" href="https://fonts.google.com/specimen/Anek+Devanagari" target="_blank" rel="noopener">Anek Devanagari</a></li><li><a class="lnk" href="https://fonts.google.com/specimen/Palanquin" target="_blank" rel="noopener">Palanquin</a></li><li><a class="lnk" href="https://fonts.google.com/specimen/Palanquin+Dark" target="_blank" rel="noopener">Palanquin Dark</a></li><li><a class="lnk" href="https://fonts.google.com/specimen/Martel+Sans" target="_blank" rel="noopener">Martel Sans</a></li><li><a class="lnk" href="https://fonts.google.com/specimen/Yantramanav" target="_blank" rel="noopener">Yantramanav</a></li><li><a class="lnk" href="https://fonts.google.com/specimen/Laila" target="_blank" rel="noopener">Laila</a></li><li><a class="lnk" href="https://fonts.google.com/specimen/Ranga" target="_blank" rel="noopener">Ranga</a></li><li><a class="lnk" href="https://fonts.google.com/specimen/Dekko" target="_blank" rel="noopener">Dekko</a></li><li><a class="lnk" href="https://fonts.google.com/specimen/Gotu" target="_blank" rel="noopener">Gotu</a></li><li><a class="lnk" href="https://fonts.google.com/specimen/Sumana" target="_blank" rel="noopener">Sumana</a></li><li><a class="lnk" href="https://fonts.google.com/specimen/Cambay" target="_blank" rel="noopener">Cambay</a></li><li><a class="lnk" href="https://fonts.google.com/specimen/Akshar" target="_blank" rel="noopener">Akshar</a></li><li><a class="lnk" href="https://fonts.google.com/specimen/Poppins" target="_blank" rel="noopener">Poppins</a></li><li><a class="lnk" href="https://fonts.google.com/specimen/Noto+Sans" target="_blank" rel="noopener">Noto Sans</a></li></ul></div>
@@ -319,7 +319,7 @@ table.tb{min-width:34rem}
     <tr><td lang="hi">शुभ दीपावली</td><td>Festival greetings, WhatsApp status</td><td>Yatra One, Rozha One, Tillana</td><td><button type="button" class="chip chip-sm" data-phrase="शुभ दीपावली" aria-label="Try the phrase शुभ दीपावली">Try</button></td></tr>
     <tr><td lang="hi">जन्मदिन की हार्दिक शुभकामनाएं</td><td>Birthday posts and cards (long phrase, so readability matters)</td><td>Kalam, Hind, Mukta</td><td><button type="button" class="chip chip-sm" data-phrase="जन्मदिन की हार्दिक शुभकामनाएं" aria-label="Try the phrase जन्मदिन की हार्दिक शुभकामनाएं">Try</button></td></tr>
     <tr><td lang="hi">आपका स्वागत है</td><td>Shop banners, event boards</td><td>Khand, Baloo 2, Sarpanch</td><td><button type="button" class="chip chip-sm" data-phrase="आपका स्वागत है" aria-label="Try the phrase आपका स्वागत है">Try</button></td></tr>
-    <tr><td lang="hi">सुप्रभात</td><td>Good-morning images</td><td>Playpen Sans Devanagari, Amita, Sahitya</td><td><button type="button" class="chip chip-sm" data-phrase="सुप्रभात" aria-label="Try the phrase सुप्रभात">Try</button></td></tr>
+    <tr><td lang="hi">सुप्रभात</td><td>Good-morning images</td><td>Playpen Sans Deva, Amita, Sahitya</td><td><button type="button" class="chip chip-sm" data-phrase="सुप्रभात" aria-label="Try the phrase सुप्रभात">Try</button></td></tr>
     <tr><td lang="hi">श्री गणेशाय नमः</td><td>Invitations, pooja and wedding cards</td><td>Tiro Devanagari Hindi, Eczar, Sanskrit Text</td><td><button type="button" class="chip chip-sm" data-phrase="श्री गणेशाय नमः" aria-label="Try the phrase श्री गणेशाय नमः">Try</button></td></tr>
   </tbody>
 </table>
@@ -408,9 +408,9 @@ table.tb{min-width:34rem}
     <h2 class="font-display text-[1.75rem] font-bold leading-tight text-brand-ink sm:text-3xl lg:sticky lg:top-24 lg:self-start">Using a font outside this tool</h2>
     <div>
 <div class="bc text-[1.0625rem] leading-[1.7] text-brand-soft">
-<p>Copying text from this page never carries the font with it. To use one of these typefaces in another program, install the font family from its Google Fonts page.</p>
+<p>Copying text from this page never carries the font with it. To use one of these typefaces in another program, check the source linked from the card.</p>
 <ol>
-  <li>Press <strong>Get font</strong> on a card (or click a name in the font list above) to open its Google Fonts page, then use the download option to get the family as a ZIP file.</li>
+  <li>Use <strong>Get font</strong> for Google Fonts or the Shobhika releases. For Sanskrit Text, <strong>Font info</strong> opens Microsoft’s list of products that include it. If you already have it, open your app’s font menu.</li>
   <li>On Windows, unzip the file, right-click the font file (.ttf) and choose Install. On a Mac, double-click the file and choose Install Font.</li>
   <li>Close and reopen Word or your design app so it reloads its font list.</li>
 </ol>
@@ -429,7 +429,7 @@ table.tb{min-width:34rem}
 <p>Devanagari is an <strong>abugida</strong>: a writing system where each consonant carries an inherent vowel sound, and other vowels are added with marks called matras. It is written left to right and descends from the ancient Brahmi script through the Nagari scripts of medieval India. Besides Hindi, it is used for Marathi, Nepali, Sanskrit, Konkani, Maithili, Bodo and many other languages. Hindi written in Devanagari is the official language of the Union of India under Article 343 of the Constitution.</p>
 <p>For type designers this makes Devanagari far more demanding than Latin. A single font must draw consonants, independent vowels, matras, numerals and punctuation, and also the many conjunct forms where two or more consonants fuse into one shape. In the days of metal type this meant a very large case of pieces. Digital fonts solve it with <strong>OpenType layout features</strong>, rules that tell the software when to swap letters for a conjunct, when to move a reph (the small hook that stands for a leading <span lang="hi">र्</span>, as in <span lang="hi">कर्म</span>) above the next letter, and how to position matras.</p>
 <p>In Unicode, the main Devanagari block runs from U+0900 to U+097F. Every character you type here, from <span lang="hi">अ</span> to the halant <span lang="hi">्</span>, comes from that block. Good fonts do not change which characters you typed; they only change how the shaping engine draws them. This is why two fonts can show the same word with different conjunct shapes while the stored text stays identical.</p>
-<p>The fonts in this generator come from Google Fonts, whose Devanagari collection has grown considerably over the past decade. It now covers everything from newspaper-style serifs and plain interface sans-serifs to brush-style display faces and handwriting, which is the reason a side-by-side comparison is worth doing before you commit to a design.</p>
+<p>Most fonts in this generator come from Google Fonts, whose Devanagari collection has grown considerably over the past decade. It now covers everything from newspaper-style serifs and plain interface sans-serifs to brush-style display faces and handwriting, which is the reason a side-by-side comparison is worth doing before you commit to a design.</p>
 </div>
 </div>
   </div>
@@ -445,7 +445,7 @@ table.tb{min-width:34rem}
 <table class="tb">
   <thead><tr><th>Project</th><th>What to look for</th><th>Fonts to try</th></tr></thead>
   <tbody>
-    <tr><td>Instagram and WhatsApp quotes</td><td>Friendly, medium weight, clear matras at phone size</td><td>Kalam, Sarala, Playpen Sans Devanagari</td></tr>
+    <tr><td>Instagram and WhatsApp quotes</td><td>Friendly, medium weight, clear matras at phone size</td><td>Kalam, Sarala, Playpen Sans Deva</td></tr>
     <tr><td>YouTube thumbnails</td><td>Heavy strokes, narrow width so long titles fit, strong outline or shadow</td><td>Khand, Teko, Rajdhani, Modak</td></tr>
     <tr><td>Wedding and pooja invitations</td><td>Classic proportions, fine detail that still prints cleanly</td><td>Tiro Devanagari Hindi, Eczar, Sanskrit Text, Annapurna SIL</td></tr>
     <tr><td>Festival greetings</td><td>Expressive display faces with warm, traditional character</td><td>Yatra One, Rozha One, Tillana, Amita</td></tr>
@@ -548,7 +548,7 @@ table.tb{min-width:34rem}
   <li><strong>Always add a fallback.</strong> List a second Devanagari font after your first choice, so text stays readable if the first font fails to load.</li>
   <li><strong>Use <code>display=swap</code>.</strong> The page shows text in a fallback font at once and swaps when the real font arrives, so visitors are never staring at blank space.</li>
   <li><strong>Load only the weights you use.</strong> Each extra weight is another download. Two weights, regular and bold, cover most designs.</li>
-  <li><strong>Check licences.</strong> The fonts listed here are open-licensed on Google Fonts, but you should still read the licence on a font's page before shipping it in a commercial product.</li>
+  <li><strong>Check licences.</strong> Check the family’s licence before embedding or redistributing a font file. The terms for Microsoft’s Sanskrit Text differ from those for Google Fonts.</li>
 </ul>
 </div>
 </div>
@@ -570,7 +570,7 @@ table.tb{min-width:34rem}
     <tr><td lang="hi">स्वतंत्रता दिवस की हार्दिक बधाई</td><td>Independence Day</td><td>Yatra One, Khand, Sarpanch</td><td><button type="button" class="chip chip-sm" data-phrase="स्वतंत्रता दिवस की हार्दिक बधाई" aria-label="Try the phrase स्वतंत्रता दिवस की हार्दिक बधाई">Try</button></td></tr>
     <tr><td lang="hi">नववर्ष मंगलमय हो</td><td>New Year</td><td>Rozha One, Eczar, Gajraj One</td><td><button type="button" class="chip chip-sm" data-phrase="नववर्ष मंगलमय हो" aria-label="Try the phrase नववर्ष मंगलमय हो">Try</button></td></tr>
     <tr><td lang="hi">विवाह की हार्दिक शुभकामनाएं</td><td>Wedding wishes</td><td>Tiro Devanagari Hindi, Sanskrit Text, Inknut Antiqua</td><td><button type="button" class="chip chip-sm" data-phrase="विवाह की हार्दिक शुभकामनाएं" aria-label="Try the phrase विवाह की हार्दिक शुभकामनाएं">Try</button></td></tr>
-    <tr><td lang="hi">शुभ रात्रि</td><td>Good-night images</td><td>Playpen Sans Devanagari, Sahitya, Kalam</td><td><button type="button" class="chip chip-sm" data-phrase="शुभ रात्रि" aria-label="Try the phrase शुभ रात्रि">Try</button></td></tr>
+    <tr><td lang="hi">शुभ रात्रि</td><td>Good-night images</td><td>Playpen Sans Deva, Sahitya, Kalam</td><td><button type="button" class="chip chip-sm" data-phrase="शुभ रात्रि" aria-label="Try the phrase शुभ रात्रि">Try</button></td></tr>
     <tr><td lang="hi">धन्यवाद</td><td>Thank-you cards</td><td>Sarala, Halant, Mukta</td><td><button type="button" class="chip chip-sm" data-phrase="धन्यवाद" aria-label="Try the phrase धन्यवाद">Try</button></td></tr>
     <tr><td lang="hi">जय हिंद</td><td>Patriotic posts</td><td>Khand, Teko, Yatra One</td><td><button type="button" class="chip chip-sm" data-phrase="जय हिंद" aria-label="Try the phrase जय हिंद">Try</button></td></tr>
   </tbody>
@@ -605,7 +605,7 @@ table.tb{min-width:34rem}
   <div class="mx-auto max-w-[1228px] px-4 min-[561px]:px-6 grid gap-6 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-14">
     <h2 class="font-display text-[1.75rem] font-bold leading-tight text-brand-ink sm:text-3xl lg:sticky lg:top-24 lg:self-start">Your text and the preview</h2>
     <div>
-<div class="note max-w-3xl text-[1.0625rem] leading-[1.7] text-brand-soft"><strong class="text-brand-ink">How your text is handled:</strong> previews, colour changes and PNG creation run in your browser, and no account is needed. This site does not save the text you type. To show each font, your browser requests it from Google Fonts, and that request includes the distinct characters you typed (without repeats) so that only those letters are downloaded. See the <a class="lnk" href="https://hindifontgen.in/privacy-policy.html">Privacy Policy</a> for details.</div>
+<div class="note max-w-3xl text-[1.0625rem] leading-[1.7] text-brand-soft"><strong class="text-brand-ink">How your text is handled:</strong> previews, colour changes and PNG creation run in your browser, and no account is needed. This site does not save the text you type. Your browser requests web fonts by family and style. These requests do not include your sample text. See the <a class="lnk" href="https://hindifontgen.in/privacy-policy.html">Privacy Policy</a> for details.</div>
 <div data-x="1" class="bc mt-4 text-[1.0625rem] leading-[1.7] text-brand-soft"><p>When you change the size or colours the previews update instantly without reloading, and the PNG is created on your own device.</p></div>
 </div>
   </div>
@@ -636,10 +636,10 @@ table.tb{min-width:34rem}
     <div><div class="max-w-3xl space-y-3">
 <details><summary>Which is the best Hindi font?</summary><p>It depends on the job. For readable text, clean fonts like Hind, Mukta or Noto Sans Devanagari work well. For wedding cards and invitations, Tiro Devanagari Hindi, Eczar or Rozha One look elegant. For posters and thumbnails, try bold styles like Yatra One, Modak or Khand.</p></details>
 <details><summary>Will copied text keep its font style?</summary><p>No. The clipboard only stores plain Unicode text, so the app you paste into shows it in its own font. Download the PNG if you need the exact look.</p></details>
-<details><summary>Can I use these fonts for commercial work?</summary><p>All fonts in this tool come from Google Fonts, which are published under open licences (mostly the SIL Open Font License). For a large commercial project, check the licence on the font's Google Fonts page first.</p></details>
+<details><summary>Can I use these fonts for commercial work?</summary><p>Google Fonts families are open-licensed. For Shobhika, check the licence in the release. For Sanskrit Text, check Microsoft’s terms. Embedding a font file in an app can involve different rights from publishing a PNG.</p></details>
 <details><summary>Does it work for Marathi, Sanskrit or Nepali?</summary><p>Yes. Any text written in Devanagari script works, including Marathi, Sanskrit, Nepali and Bhojpuri.</p></details>
-<details><summary>Is my text stored anywhere?</summary><p>Not by this site. Previews and PNG creation happen in your browser, and the text you type is not saved on a server. To load the fonts, your browser asks Google Fonts for the letters it needs, so the distinct characters you type are part of that request.</p></details>
-<details><summary>How do I use a font in Word?</summary><p>Click the Get font button on a card to open its Google Fonts page, download the family and install it on your computer. It will then appear in Word's font list.</p></details>
+<details><summary>Is my text stored anywhere?</summary><p>Not by this site. Previews and PNG creation happen in your browser, and the text you type is not saved on a server. The generator keeps your sample out of Google Fonts URLs.</p></details>
+<details><summary>How do I use a font in Word?</summary><p>Check the card’s source and install the family if it is available to you. It will then appear in Word's font list.</p></details>
 <details><summary>Which font is best for names?</summary><p>Slightly bold or handwritten styles such as Sarala, Halant or Kalam usually make names look distinctive. The Names shortcut above the previews shows a few more.</p></details>
     </div>
 <p class="mt-8 max-w-3xl text-sm text-brand-soft">Last reviewed October 2026. If something on this page is wrong, write to <a class="lnk" href="mailto:contact@hindifontgen.in">contact@hindifontgen.in</a>.</p></div>
@@ -671,11 +671,11 @@ table.tb{min-width:34rem}
 // Format: category/Name|GoogleFamilyParam (param optional). Categories: s=Stylish, b=Bold, c=Classic, n=Clean.
 // Self-hosted font: add e.g. s/My Font|/fonts/my-font.woff2 (only use fonts whose licence allows it).
 // If you add or remove a font here, also update the font list section in the page body.
-var RAW="s/Kalam|Kalam:wght@700,s/Playpen Sans Devanagari,s/Amita|Amita:wght@700,s/Tillana|Tillana:wght@700,s/Modak,s/Jaini,s/Jaini Purva,s/Gajraj One,s/Yatra One,s/Rozha One,s/Sahitya|Sahitya:wght@700,s/Sarala|Sarala:wght@700,s/Halant|Halant:wght@600,s/Kurale,s/Sanskrit Text,s/Tiro Devanagari Hindi,s/Tiro Devanagari Marathi,s/Tiro Devanagari Sanskrit,s/Shobhika,s/Amiko|Amiko:wght@700,s/Sura,s/Bakbak One,s/Sansita|Sansita:wght@700,s/Arya|Arya:wght@700,s/Karma|Karma:wght@700,b/Khand|Khand:wght@700,b/Teko|Teko:wght@600,b/Rajdhani|Rajdhani:wght@700,b/Sarpanch|Sarpanch:wght@800,b/Biryani|Biryani:wght@800,b/Jaldi|Jaldi:wght@700,b/Baloo 2|Baloo+2:wght@700,b/Pragati Narrow|Pragati+Narrow:wght@700,b/Khula|Khula:wght@800,b/Kadwa|Kadwa:wght@700,c/Eczar|Eczar:wght@700,c/Noto Serif Devanagari|Noto+Serif+Devanagari:wght@700,c/Inknut Antiqua|Inknut+Antiqua:wght@700,c/Vesper Libre|Vesper+Libre:wght@700,c/Rhodium Libre,c/Glegoo|Glegoo:wght@700,c/Asar,c/Martel|Martel:wght@800,c/Annapurna SIL|Annapurna+SIL:wght@700,n/Hind|Hind:wght@600,n/Mukta|Mukta:wght@600,n/Noto Sans Devanagari|Noto+Sans+Devanagari:wght@600,n/Anek Devanagari|Anek+Devanagari:wght@600,n/Palanquin|Palanquin:wght@700,n/Palanquin Dark|Palanquin+Dark:wght@700,n/Martel Sans|Martel+Sans:wght@800,n/Yantramanav|Yantramanav:wght@700,n/Laila|Laila:wght@700,n/Ranga|Ranga:wght@700,n/Dekko,n/Gotu,n/Sumana,n/Cambay|Cambay:wght@700,n/Akshar|Akshar:wght@700,n/Poppins|Poppins:wght@600,n/Noto Sans|Noto+Sans:wght@600";
+var RAW="s/Kalam|Kalam:wght@700,s/Playpen Sans Deva,s/Amita|Amita:wght@700,s/Tillana|Tillana:wght@700,s/Modak,s/Jaini,s/Jaini Purva,s/Gajraj One,s/Yatra One,s/Rozha One,s/Sahitya|Sahitya:wght@700,s/Sarala|Sarala:wght@700,s/Halant|Halant:wght@600,s/Kurale,s/Sanskrit Text,s/Tiro Devanagari Hindi,s/Tiro Devanagari Marathi,s/Tiro Devanagari Sanskrit,s/Shobhika,s/Amiko|Amiko:wght@700,s/Sura,s/Bakbak One,s/Sansita|Sansita:wght@700,s/Arya|Arya:wght@700,s/Karma|Karma:wght@700,b/Khand|Khand:wght@700,b/Teko|Teko:wght@600,b/Rajdhani|Rajdhani:wght@700,b/Sarpanch|Sarpanch:wght@800,b/Biryani|Biryani:wght@800,b/Jaldi|Jaldi:wght@700,b/Baloo 2|Baloo+2:wght@700,b/Pragati Narrow|Pragati+Narrow:wght@700,b/Khula|Khula:wght@800,b/Kadwa|Kadwa:wght@700,c/Eczar|Eczar:wght@700,c/Noto Serif Devanagari|Noto+Serif+Devanagari:wght@700,c/Inknut Antiqua|Inknut+Antiqua:wght@700,c/Vesper Libre|Vesper+Libre:wght@700,c/Rhodium Libre,c/Glegoo|Glegoo:wght@700,c/Asar,c/Martel|Martel:wght@800,c/Annapurna SIL|Annapurna+SIL:wght@700,n/Hind|Hind:wght@600,n/Mukta|Mukta:wght@600,n/Noto Sans Devanagari|Noto+Sans+Devanagari:wght@600,n/Anek Devanagari|Anek+Devanagari:wght@600,n/Palanquin|Palanquin:wght@700,n/Palanquin Dark|Palanquin+Dark:wght@700,n/Martel Sans|Martel+Sans:wght@800,n/Yantramanav|Yantramanav:wght@700,n/Laila|Laila:wght@700,n/Ranga|Ranga:wght@700,n/Dekko,n/Gotu,n/Sumana,n/Cambay|Cambay:wght@700,n/Akshar|Akshar:wght@700,n/Poppins|Poppins:wght@600,n/Noto Sans|Noto+Sans:wght@600";
 var LAB={s:"Stylish",b:"Bold",c:"Classic",n:"Clean"};
 var FONTS=RAW.split(",").map(function(x){var i=x.indexOf("/"),r=x.slice(i+1).split("|");return {n:r[0],p:r[1]||r[0].replace(/ /g,"+"),c:x.slice(0,i)};});
 var PICKS={
-  names:["Kalam","Sarala","Halant","Amita","Playpen Sans Devanagari","Sahitya","Tillana","Karma"],
+  names:["Kalam","Sarala","Halant","Amita","Playpen Sans Deva","Sahitya","Tillana","Karma"],
   wedding:["Tiro Devanagari Hindi","Eczar","Rozha One","Sanskrit Text","Inknut Antiqua","Amita","Vesper Libre","Shobhika","Annapurna SIL"],
   festival:["Yatra One","Rozha One","Tillana","Jaini","Amita","Modak"],
   poster:["Khand","Teko","Rajdhani","Sarpanch","Modak","Yatra One","Baloo 2","Gajraj One","Bakbak One"],
@@ -694,7 +694,7 @@ function say(m){toast.textContent=m;toast.classList.add("show");clearTimeout(tt)
 var PAGE_FONTS=[{% for f in site.data.fonts %}{% if f.page == page.font_page %}"{{ f.name }}",{% endif %}{% endfor %}];
 function filtering(){return cat!=="all"||!!pick||q.trim()!=="";}
 function list(){
-  var set=pick?PICKS[pick]:null,qq=q.trim().toLowerCase();
+  var set=pick?PICKS[pick]:null,qq=q.trim().toLowerCase().replace(/^playpen sans devanagari$/, "playpen sans deva");
   var src=filtering()?FONTS:FONTS.filter(function(f){return PAGE_FONTS.indexOf(f.n)>-1;});
   var l=src.filter(function(f){
     return (cat==="all"||f.c===cat)&&(!set||set.indexOf(f.n)>-1)&&(!qq||f.n.toLowerCase().indexOf(qq)>-1);
@@ -703,7 +703,6 @@ function list(){
   return l;
 }
 function pages(){return Math.max(1,Math.ceil(list().length/PAGE));}
-function tkey(){return Array.from(new Set((input.value.replace(/[\r\n]/g,"")+" ").split(""))).join("");}
 
 function efx(e,c){
   if(e==="outline")return "-webkit-text-stroke:1.5px "+c+";color:transparent";
@@ -715,42 +714,8 @@ function efx(e,c){
 }
 
 /* ---- font loading: one combined request per page; if it fails, retry each family on its own ---- */
-function cssUrl(fs,key){return "https://fonts.googleapis.com/css2?"+fs.map(function(f){return "family="+f.p;}).join("&")+"&text="+encodeURIComponent(key)+"&display=swap";}
-function sheet(href){
-  return new Promise(function(res){
-    var l=document.createElement("link"),done=false;
-    function fin(ok){if(!done){done=true;res(ok);}}
-    l.rel="stylesheet";l.href=href;
-    l.onload=function(){fin(true);};l.onerror=function(){fin(false);};
-    setTimeout(function(){fin(true);},4000);
-    document.head.appendChild(l);
-  });
-}
-function markFailed(){
-  Array.prototype.forEach.call(grid.querySelectorAll(".font-card"),function(card){
-    var n=card.getAttribute("data-name"),note=card.querySelector("[data-fail]");
-    if(note)note.classList.toggle("hidden",!failed[n]);
-  });
-}
-function loadFonts(items){
-  var key=tkey(),todo=[];
-  items.forEach(function(f){
-    if(f.p.charAt(0)==="/"){
-      if(loaded[f.n])return;loaded[f.n]="local";
-      var st=document.createElement("style");st.textContent='@font-face{font-family:"'+f.n+'";src:url("'+f.p+'");font-display:swap}';document.head.appendChild(st);
-      return;
-    }
-    if(loaded[f.n]===key)return;
-    loaded[f.n]=key;todo.push(f);
-  });
-  if(!todo.length)return Promise.resolve();
-  return sheet(cssUrl(todo,key)).then(function(ok){
-    if(ok){todo.forEach(function(f){failed[f.n]=false;});return;}
-    return Promise.all(todo.map(function(f){
-      return sheet(cssUrl([f],key)).then(function(ok2){failed[f.n]=!ok2;if(!ok2)loaded[f.n]="";});
-    }));
-  }).then(markFailed);
-}
+{% include font-sources.html %}
+{% include preview-loader.html %}
 
 function buildPager(){
   pager.innerHTML="";var n=pages();if(n<2)return;
@@ -787,8 +752,8 @@ function build(){
     var btns=[["Copy","act act-primary",copyText,"Copy your text"],
               ["PNG","act",function(){png(name,false);},"Download PNG in "+name],
               ["Transparent","act",function(){png(name,true);},"Download transparent PNG in "+name]];
-    if(f.p.charAt(0)!=="/")btns.push(["Get font","act",function(){window.open("https://fonts.google.com/specimen/"+name.replace(/ /g,"+"),"_blank","noopener");},"Open "+name+" on Google Fonts"]);
-    btns.forEach(function(a){var b=document.createElement("button");b.type="button";b.className=a[1];b.textContent=a[0];b.setAttribute("aria-label",a[3]);b.onclick=a[2];act.appendChild(b);});
+    if(f.p.charAt(0)!=="/")btns.push([name==="Sanskrit Text"?"Font info":"Get font","act",function(){window.open(fontSource(name),"_blank","noopener");},"Open "+name+" font source"]);
+    btns.forEach(function(a,i){var b=document.createElement("button");if(i===1||i===2)b.setAttribute("data-export","");b.type="button";b.className=a[1];b.textContent=a[0];b.setAttribute("aria-label",a[3]);b.onclick=a[2];act.appendChild(b);});
     grid.appendChild(card);
   });
   shown=items;buildPager();applyStyles();loadFonts(items);markFailed();
@@ -826,8 +791,7 @@ async function png(name,transparent){
   var text=input.value.trim();if(!text)return;
   var size=+range.value,pad=32,MAXW=900,font=size+'px "'+name+'"';
   var f=FONTS.filter(function(x){return x.n===name;})[0];
-  try{await loadFonts([f]);await document.fonts.load(font,text);}catch(e){}
-  if(failed[name]){say("This font could not be loaded, so the PNG was not created.");return;}
+  if(!await loadFonts([f]) || text!==input.value.trim()){say("This font could not be loaded, so the PNG was not created.");return;}
   var cv=document.createElement("canvas"),ctx=cv.getContext("2d");
   ctx.font=font;
   function wrap(line){
@@ -871,7 +835,7 @@ async function png(name,transparent){
   },"image/png");
 }
 
-function onInput(){$("charCount").textContent=input.value.length;applyStyles();clearTimeout(dt);dt=setTimeout(function(){loadFonts(shown);},350);}
+function onInput(){$("charCount").textContent=input.value.length;applyStyles();markFailed();clearTimeout(dt);dt=setTimeout(function(){loadFonts(shown);},350);}
 input.addEventListener("input",onInput);
 range.addEventListener("input",function(){$("sizeVal").textContent=range.value+"px";applyStyles();});
 fc.addEventListener("input",applyStyles);bc.addEventListener("input",applyStyles);eff.addEventListener("change",applyStyles);
