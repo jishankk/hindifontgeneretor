@@ -23,7 +23,7 @@ function prepareFonts(items) {
     if (loaded[f.n]) return;
     if (localSources[f.n]) loaded[f.n] = loadInstalled(f.n);
     else if (f.p.charAt(0) === "/") {
-      var face = new FontFace(f.n, 'url("' + f.p + '")');
+      var face = new FontFace(f.n, 'url("' + f.p + '")', f.n === "Madhuban" ? {weight:"300 700"} : {});
       loaded[f.n] = face.load().then(function () { document.fonts.add(face); return true; }, function () { return false; });
     } else todo.push(f);
   });
