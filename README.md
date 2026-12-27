@@ -12,6 +12,20 @@ Hindi Font Generator lets you type Hindi or Devanagari text and preview it in di
 
 You can experiment with different font sizes, text colors, background colors, and font styles to find the look you want for your text.
 
+## Try the tools
+
+### Make a Hindi poster on a phone
+
+1. Open the [calligraphy editor](https://hindifontgen.in/fonts/stylish.html) and type **पुस्तक मेला**. Compare Kalam with Yatra One at the same size.
+2. Choose **Trim empty space around transparent lettering** and save a **Transparent PNG**. Check the vowel marks above and below the letters against your photo.
+3. Keep the date and venue editable in your design. The PNG preserves the appearance of the heading, so a spelling change means exporting it again. The [Canva mobile walkthrough](https://hindifontgen.in/guides/hindi-fonts-canva-mobile.html) shows how to arrange the layers.
+
+### Check text for an older print layout
+
+Open the [Shree Lipi converter](https://hindifontgen.in/unicode-to-shree-lipi-converter.html) and try converting `मराठी` to Shree-Dev-0708. The expected code is `_amR>r`. To see the lettering in your layout, apply your own licensed copy of that font.
+
+Before converting a whole invitation, try `राम & श्याम` and choose **Check conversion**. The same legacy code can represent both `&` and `।`. Keep the original Unicode draft and check a print proof even when the text converts back correctly.
+
 ## Features
 
 - Generate stylish Hindi and Devanagari text
