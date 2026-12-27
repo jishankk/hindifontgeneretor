@@ -1,8 +1,8 @@
 ---
 layout: null
 permalink: /fonts/stylish.html
-title: "Hindi Calligraphy Fonts – 25 Free Styles & PNGs | HindiFontGen"
-description: "Try 25 Hindi calligraphy fonts for names, wedding cards and quotes. Create gold lettering, save transparent PNGs or download free fonts from Google Fonts."
+title: "Hindi Calligraphy Fonts – Try 25 Free Styles & Save PNGs"
+description: "Type your name in Hindi and compare 25 fonts online. Save a transparent PNG for a wedding card or logo, or get the editable font from Google Fonts."
 families:
   - {"name": "Amita", "weight": 700, "style": "Bold", "tag": "Calligraphic", "use": "Wedding names", "note": "The curved strokes suit a pair of names. Check the space between the last matra and the next word."}
   - {"name": "Kalam", "weight": 400, "style": "Regular", "tag": "Handwriting", "use": "Names and quotes", "note": "Try a first name with a long surname. The slight lean gives a personal note the feel of pen writing."}
@@ -54,8 +54,8 @@ families:
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Eczar:wght@600;700&amp;family=Mukta:wght@400;500;600;700&amp;display=swap">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"WebPage","@id":"https://hindifontgen.in/fonts/stylish.html#page","name":"Hindi Calligraphy Fonts","url":"https://hindifontgen.in/fonts/stylish.html","inLanguage":"en-IN","mainEntity":{"@id":"https://hindifontgen.in/fonts/stylish.html#preview"},"hasPart":{"@id":"https://hindifontgen.in/fonts/stylish.html#stylish-list"}},
-{"@type":"WebApplication","@id":"https://hindifontgen.in/fonts/stylish.html#preview","name":"Hindi Calligraphy Font Generator","applicationCategory":"DesignApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"url":"https://hindifontgen.in/fonts/stylish.html"},
+{"@type":"WebPage","@id":"https://hindifontgen.in/fonts/stylish.html#page","name":"Hindi Calligraphy Fonts","dateModified":"2026-12-27","description":{{ page.description | jsonify }},"url":"https://hindifontgen.in/fonts/stylish.html","inLanguage":"en-IN","mainEntity":{"@id":"https://hindifontgen.in/fonts/stylish.html#preview"},"hasPart":{"@id":"https://hindifontgen.in/fonts/stylish.html#stylish-list"}},
+{"@type":"WebApplication","@id":"https://hindifontgen.in/fonts/stylish.html#preview","name":"Hindi Calligraphy Font Generator","description":{{ page.description | jsonify }},"isAccessibleForFree":true,"featureList":["Compare 25 Devanagari fonts","Shortlist fonts","Save a PNG with a background or transparent lettering","Trim transparent margins"],"applicationCategory":"DesignApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"url":"https://hindifontgen.in/fonts/stylish.html"},
 {"@type":"ItemList","@id":"https://hindifontgen.in/fonts/stylish.html#stylish-list","name":"Hindi calligraphy fonts on Google Fonts","numberOfItems":25,"itemListElement":[{% for f in page.families %}{"@type":"ListItem","position":{{ forloop.index }},"name":"{{ f.name }}","url":"https://fonts.google.com/specimen/{{ f.name | replace: ' ', '+' }}"}{% unless forloop.last %},{% endunless %}{% endfor %}]},
 {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hindifontgen.in/"},{"@type":"ListItem","position":2,"name":"Fonts","item":"https://hindifontgen.in/fonts/"},{"@type":"ListItem","position":3,"name":"Hindi calligraphy fonts","item":"https://hindifontgen.in/fonts/stylish.html"}]}]}
 </script>
@@ -272,7 +272,7 @@ input[type=color]::-webkit-color-swatch-wrapper{padding:0}input[type=color]::-we
 <div class="wrap">
 <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/fonts/">Fonts</a> › Calligraphy</nav>
 <h1>Hindi Calligraphy Fonts</h1>
-<p class="intro">Write a name, wedding invitation or quote in Hindi. Compare 25 Devanagari styles and save your lettering as a high-resolution PNG.</p>
+<p class="intro">Type your name in Hindi and compare 25 Devanagari styles. Save a transparent PNG for a wedding card or logo, or get the font file from Google Fonts.</p>
 <div class="jump"><a href="#preview">Compare fonts ↓</a><a href="#stylish-list">Free font downloads ↓</a></div>
 <svg class="pen" viewBox="0 -16 370 204" aria-hidden="true" fill="none">
 <g stroke="#e9c476" stroke-width="1.5"><path d="M7 150Q124 118 196 147T318 131C359 90 284 82 290 124S355 178 363 137"/><path d="M65 159Q119 141 195 155" opacity=".6"/></g>
@@ -323,6 +323,7 @@ input[type=color]::-webkit-color-swatch-wrapper{padding:0}input[type=color]::-we
 <div class="row spread"><strong id="activeName">Amita</strong><a class="textlink" id="get" href="https://fonts.google.com/specimen/Amita" target="_blank" rel="noopener">Get font on Google Fonts <svg style="display:inline-block;vertical-align:middle" width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 4h10v10M16 4 4 16"/></svg></a></div>
 <div class="paper"><canvas id="canvas" width="1600" height="900" role="img" lang="hi" hidden></canvas><span id="message" role="status">Loading Amita…</span></div>
 <div class="row downloads"><button type="button" id="save" class="btn primary" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Save PNG</button><button type="button" id="alpha" class="btn" disabled>Transparent PNG</button></div>
+<label class="meta"><input type="checkbox" id="trim"> Trim empty space around transparent lettering</label>
 <p class="meta" id="hint">Transparent PNG saves only the lettering. Copy text keeps the plain Hindi words.</p>
 </div>
 </section>
@@ -397,11 +398,11 @@ input[type=color]::-webkit-color-swatch-wrapper{padding:0}input[type=color]::-we
 <section class="guide" id="stylish-list"><div class="wrap">
 <h2>Hindi calligraphy fonts for free download</h2>
 <div class="copy wide">
-<p>Each link opens the official Google Fonts family in a new tab. The collection includes handwriting, brush lettering, decorative display faces and quieter fonts for details. The weight under each name tells you which style to select to reproduce the preview.</p>
+<p>Choose <strong>Try font</strong> to see your own text in a different family. Your words, colours and layout stay in the editor. To use the font in another app, open <strong>Google Fonts</strong> in the last column and download the family. Select the weight shown under its name to match this preview.</p>
 <div class="table"><table>
 <thead><tr><th scope="col">Font and weight</th><th scope="col">How to compare it</th><th scope="col">Font source</th></tr></thead>
 <tbody>
-{% for f in page.families %}<tr><th scope="row">{{ f.name }}<small>{{ f.style }} {{ f.weight }}</small></th><td>{{ f.note }}</td><td><a href="https://fonts.google.com/specimen/{{ f.name | replace: ' ', '+' }}" target="_blank" rel="noopener" aria-label="Open {{ f.name }} on Google Fonts in a new tab">Google Fonts <svg style="display:inline-block;vertical-align:middle" width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 4h10v10M16 4 4 16"/></svg></a></td></tr>
+{% for f in page.families %}<tr><th scope="row">{{ f.name }}<small>{{ f.style }} {{ f.weight }}</small></th><td>{{ f.note }} <button type="button" class="textlink" data-try-font="{{ f.name }}" aria-label="Try font {{ f.name }} with your text">Try font ↑</button></td><td><a href="https://fonts.google.com/specimen/{{ f.name | replace: ' ', '+' }}" target="_blank" rel="noopener" aria-label="Open {{ f.name }} on Google Fonts in a new tab">Google Fonts <svg style="display:inline-block;vertical-align:middle" width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 4h10v10M16 4 4 16"/></svg></a></td></tr>
 {% endfor %}
 </tbody></table></div>
 <p class="muted">For heavier poster lettering, see <a href="/fonts/bold.html">bold Hindi fonts</a>. For longer paragraphs, compare <a href="/fonts/clean.html">clean Devanagari fonts</a>.</p>
@@ -433,8 +434,8 @@ input[type=color]::-webkit-color-swatch-wrapper{padding:0}input[type=color]::-we
 <div class="copy">
 <p>For an invitation with several lines of directions, keep the decorative style for the names. Choose a simpler body font from the <a href="/hindi-font-download.html">free Hindi font download guide</a>. For a large printed sign, compare <a href="/fonts/bold.html">bold Hindi headline fonts</a>.</p>
 <p><strong>For editable text in Word or Photoshop,</strong> open the font family on Google Fonts and choose its download option. Extract the ZIP if necessary. On Windows, right-click the TTF or OTF file and choose Install. Reopen your desktop app, select your Hindi text and choose the family and weight. See <a href="https://support.microsoft.com/en-us/word/add-a-font">Microsoft’s installation steps</a> for help.</p>
-<p><strong>For finished lettering in Canva,</strong> save a transparent PNG and upload the image to your design. Place it above your photo. To change a spelling later, edit the text here and export again. A PNG contains pixels, so the individual letters cannot be edited as text.</p>
-<p><strong>For an older document,</strong> check that the text is Unicode before changing fonts. If the words become Latin characters when you switch away from Kruti Dev, use the <a href="/unicode-to-krutidev-converter.html">Kruti Dev and Unicode converter</a> and proofread the result.</p>
+<p><strong>For finished lettering in Canva,</strong> save a transparent PNG and upload the image to your design. Place it above your photo. To change a spelling later, edit the text here and export again. For a name such as <span lang="hi">श्रुति</span>, turn on <strong>Trim empty space</strong> before saving the transparent PNG. The smaller image is easier to position between two lines of an invitation. Leave trimming off when two exports must share the same canvas. See the <a href="/guides/hindi-fonts-canva-mobile.html">Canva mobile walkthrough</a> for a worked example.</p>
+<p><strong>For an older document,</strong> check that the text is Unicode before changing fonts. If the words become Latin characters when you switch away from Kruti Dev, use the <a href="/unicode-to-krutidev-converter.html">Kruti Dev and Unicode converter</a> and proofread the result. For text from a Shree-Dev-0708 file, try <a href="/unicode-to-shree-lipi-converter.html#converter">Shree Lipi to Unicode</a> before pasting the words here.</p>
 </div></div></section>
 <section class="guide" id="stylish-problems"><div class="wrap">
 <h2>Why does the lettering look different after saving?</h2>
@@ -446,6 +447,7 @@ input[type=color]::-webkit-color-swatch-wrapper{padding:0}input[type=color]::-we
 <section class="guide" id="stylish-faq"><div class="wrap">
 <h2>Hindi calligraphy font questions</h2>
 <div class="copy">
+<details><summary>Can I copy and paste Hindi calligraphy into Instagram?</summary><p>Copy text keeps the Hindi spelling. Instagram chooses the font for a bio or caption. For a Story, choose the Story canvas and save a PNG, or add transparent lettering to a photo. See <a href="/guides/hindi-fonts-instagram.html">how to use Hindi lettering on Instagram</a>.</p></details>
 <details><summary>Is this hand-drawn calligraphy?</summary><p>These are digital fonts. A calligrapher can change a stroke each time a letter is drawn. A font follows its built-in letterforms and shaping rules, which makes it useful for repeating a heading across several designs.</p></details>
 <details><summary>Which font should I try for a Hindi wedding card?</summary><p>Start with Amita for the names. Compare Laila if the names are long or include several vowel marks. Use a quieter family such as Tiro Devanagari Hindi for directions and dates.</p></details>
 <details><summary>Can I make a Hindi name logo without a background?</summary><p>Yes. Type your name, choose a font and press Transparent PNG. This removes the paper and decorative frame. For large signs or professional logo files, recreate the text in a vector editor using the font family.</p></details>
@@ -675,7 +677,7 @@ function paint(clear=false){
   ctx.fillStyle=bg.value;ctx.fillRect(0,0,w,h);
   if(framed)ornament(ctx,w,h);
   editor.setAttribute('aria-label',family.value+' • '+text);
-  $('hint').textContent=(initial!==sz?'Text reduced to fit. ':'')+'Transparent PNG saves the lettering without paper or frame.';
+  $('hint').textContent=(initial!==sz?'Text reduced to fit. ':'')+($('trim').checked?'Transparent PNG keeps the lettering and a small margin. Save PNG keeps the full canvas.':'Transparent PNG saves the lettering without paper or frame.');
  }
  const top=(h-lh*(rows.length-1)+up-down)/2;
  ctx.textAlign='center';ctx.lineJoin='round';
@@ -702,8 +704,34 @@ function ink(ctx,line,x,y,max,width,sz,sc){
  }
  ctx.fillText(line,x,y,max);ctx.restore()
 }
+// Scan only on an explicit trimmed export. Preserve all visible marks and shadows.
+function trimLettering(canvas){
+ const w=canvas.width,h=canvas.height;
+ const pixels=canvas.getContext('2d').getImageData(0,0,w,h).data;
+ let x0=w,y0=h,x1=-1,y1=-1;
+ for(let y=0;y<h;y++){
+  let left=0,right=w-1;
+  const offset=4*y*w+3;
+  while(left<w&&!pixels[offset+4*left])left++;
+  if(left===w)continue;
+  while(right>left&&!pixels[offset+4*right])right--;
+  x0=Math.min(x0,left);x1=Math.max(x1,right);
+  y0=Math.min(y0,y);y1=y;
+ }
+ if(x1<0)return null;
+ const pad=8;
+ const crop=document.createElement('canvas');
+ crop.width=x1-x0+1+2*pad;crop.height=y1-y0+1+2*pad;
+ crop.getContext('2d').drawImage(canvas,pad-x0,pad-y0);
+ return crop;
+}
 function saveDesign(trans){
- const cv=paint(trans);if(!cv)return;
+ let cv=paint(trans);if(!cv)return;
+ if(trans&&$('trim').checked){
+  try{cv=trimLettering(cv)}
+  catch(e){notify('Trimming failed. Turn off Trim empty space to save the full image.');return}
+  if(!cv){notify('No visible lettering. Check the text before saving.');return}
+ }
  const name=family.value.toLowerCase().replace(/ /g,'-')+(trans?'-transparent':'')+'.png';
  cv.toBlob(blob=>{
  if(!blob){notify('Unable to create this PNG. Try again.');return}
@@ -717,7 +745,13 @@ function loadPreset(i){
  words.value=text;family.value=name;palette(swatches[pal]);size.value=n;effect.value=fx;frameBox.checked=decor;format.value=shape;draw()
 }
 $('save').onclick=()=>saveDesign(false);$('alpha').onclick=()=>saveDesign(true);
-family.onchange=format.onchange=frameBox.onchange=draw;
+family.onchange=format.onchange=frameBox.onchange=$('trim').onchange=draw;
+all('[data-try-font]').forEach(b=>b.onclick=()=>{
+ family.value=b.dataset.tryFont;
+ draw();
+ $('studio').scrollIntoView();
+ family.focus({preventScroll:true});
+});
 all('[data-example]').forEach(b=>b.onclick=()=>{loadPreset(+b.dataset.example);if(b.closest('.guide'))$('studio').scrollIntoView()});
 $('more').onclick=()=>{limit+=6;filter()};
 all('[data-group]').forEach(b=>b.onclick=()=>{category=b.dataset.group;only=false;limit=6;$('search').value='';filter()});
@@ -735,7 +769,7 @@ $('shortlist').onclick=()=>{
 $('search').oninput=()=>{limit=6;filter()};$('sort').onchange=filter;
 $('clear').onclick=()=>{$('search').value='';category='';only=false;limit=6;filter()};
 $('reset').onclick=()=>{
- loadPreset(0);chosen.clear();only=false;category='';limit=6;
+ $('trim').checked=false;loadPreset(0);chosen.clear();only=false;category='';limit=6;
  $('search').value='';$('sort').value='default';filter();
 };
 $('copy').onclick=async()=>{
