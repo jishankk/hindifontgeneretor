@@ -31,16 +31,15 @@
 
 <style>
   .et *,.et *::before,.et *::after{box-sizing:border-box}
-  .et h2{font-size:clamp(1.35rem,3.6vw,1.65rem);line-height:1.25;font-weight:700;margin:0 0 10px;color:var(--g900)}
   .et h3{font-size:1.1rem;font-weight:700;margin:0 0 4px;color:var(--ink)}
   .et p{margin:0 0 12px}
   .et a{color:var(--g700);text-decoration:underline;text-underline-offset:3px}
   .et a:hover{color:var(--g900)}
   .et-prose{max-width:68ch}
   .et section{margin-top:48px}
-  .et-grid,.et-twocol{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
-  .et-grid>*,.et-twocol>*{min-width:0}
-  @media (min-width:880px){.et-grid,.et-twocol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .et-grid{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+  .et-grid>*{min-width:0}
+  @media (min-width:880px){.et-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
   .et-pane{border:2px solid var(--line);border-radius:14px;padding:14px;background:#fff;display:flex;flex-direction:column;min-width:0}
   .et-label{display:block;font-weight:700;font-size:1rem;color:var(--g900);margin-bottom:8px}
@@ -54,30 +53,57 @@
   #txt{display:block;width:100%;border:2px solid var(--line);border-radius:10px;padding:12px 14px;font:inherit;font-size:1.1rem;color:var(--ink);background:var(--g50);margin-bottom:10px}
   #txt:focus{outline:3px solid var(--g700);outline-offset:1px;background:#fff}
   .et input[type=range]{accent-color:var(--g700);width:100%;min-height:32px}
-  .et-pre{background:var(--g50);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font-size:.98rem;line-height:1.55;margin-bottom:8px;overflow-wrap:anywhere}
+  .et-pre{background:var(--g50);border:1px solid var(--line);border-radius:6px;padding:10px 12px;font-size:.98rem;line-height:1.55;margin-bottom:8px;overflow-wrap:anywhere}
   .et-btn{font:inherit;font-weight:600;border-radius:10px;padding:8px 16px;min-height:44px;border:2px solid var(--g700);cursor:pointer;background:#fff;color:var(--g900);text-decoration:none!important;display:inline-flex;align-items:center}
   .et-btn:hover{background:var(--g100)}
   .et-btn.primary{background:var(--g700);color:#fff!important}
   .et-btn.primary:hover{background:var(--g900);border-color:var(--g900)}
   .et-btn:focus-visible,.et-chip:focus-visible,.et input:focus-visible,.et summary:focus-visible,.et a:focus-visible{outline:3px solid #E9A400;outline-offset:2px}
   .et-step{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--g700);color:#fff;font-size:.9rem;margin-right:8px}
-  .et-card{border:2px solid var(--line);border-radius:14px;padding:14px;background:#fff}
-  .et-card .sample{background:var(--g900);color:#FFE9A8;border-radius:10px;padding:10px 14px;margin:8px 0;font-size:var(--sz,34px);line-height:1.6;overflow-wrap:anywhere;font-family:"Hind",sans-serif}
-  .et-card .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
   #status{min-height:1.5em;font-size:.95rem;color:var(--g700);font-weight:600;margin:10px 0 0}
   .et-note{background:var(--g50);border-left:5px solid var(--g700);padding:12px 16px;border-radius:0 10px 10px 0;margin:16px 0}
   .et-note p:last-child{margin-bottom:0}
-  .et-steps{max-width:68ch;padding-left:1.25rem;margin:0 0 12px}
-  .et-steps li{margin-bottom:10px}
-  .et-faq details{border-bottom:1px solid var(--line);padding:12px 0}
-  .et-faq summary{font-weight:700;cursor:pointer;color:var(--g900);font-size:1.06rem}
-  .et-faq details p{margin:8px 0 0;max-width:68ch}
-  .et-about{border:2px solid var(--line);border-radius:14px;padding:16px;background:var(--g50);max-width:68ch}
   @media (prefers-reduced-motion:reduce){.et *{transition:none!important;scroll-behavior:auto!important}}
 </style>
 {% endraw %}
 {% include site-head.html %}
 {% include helper-style.html %}
+{% include tool-sections.html %}
+<style>
+#main .et h2{margin-bottom:1rem}
+#main .et .et-chip{font-size:.875rem;line-height:1.25}
+#main .et #txt{font-size:1.5rem;line-height:1.375}
+#main .et .et-label{font-size:.875rem;font-weight:600}
+#main .et .et-meta{font-size:.875rem}
+#main .et .et-note{border-left-width:4px;color:var(--muted);line-height:1.7}
+#main .et .et-note p{margin:0}
+#main .et h3{font:600 1.125rem/1.5 Mukta,system-ui,sans-serif}
+#cards{display:grid;grid-template-columns:minmax(0,1fr);gap:1.25rem}
+#cards .et-card{
+  display:flex;flex-direction:column;min-width:0;gap:.9rem;
+  background:#fff;border:1px solid var(--line);border-radius:.5rem;padding:1.1rem 1.25rem
+}
+#main #cards h3{font-size:.95rem;color:var(--ink);margin:0}
+#cards .et-meta{font:400 .875rem/1.5 Mukta,system-ui,sans-serif}
+#cards .sample{
+  min-height:96px;flex:1;margin:0;padding:14px 16px;
+  font-size:var(--sz,34px);line-height:1.5;overflow-wrap:anywhere
+}
+#cards .sample:not([hidden]){display:grid;place-items:center;grid-template-columns:minmax(0,1fr)}
+#cards .row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:auto}
+#cards .et-btn{
+  min-height:0;font:600 .8125rem/1.5 Mukta,system-ui,sans-serif;
+  border-radius:.375rem;padding:.4rem .8rem
+}
+#cards button.et-btn{background:var(--g700);border-color:var(--g700);color:#fff}
+#cards button.et-btn:hover{background:var(--g900)}
+@media(min-width:768px){#cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){#cards .et-btn{min-height:44px;min-width:44px}}
+@media(max-width:560px){
+  #cards .et-card{padding:.9rem 1rem}
+  #cards .sample{min-height:80px;padding:12px}
+}
+</style>
 </head>
 <body>
 {% include header.html %}
@@ -107,7 +133,7 @@
 
   <h2 id="h-fonts" style="margin-top:32px">Fonts that suit <span id="on">this occasion</span></h2>
   <div class="et-note"><p id="tip"></p></div>
-  <div class="et-twocol" id="cards" aria-live="polite"></div>
+  <div id="cards" aria-live="polite"></div>
   <p id="status" role="status"></p>
   <p style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap"><a class="et-btn primary" id="openEditor" href="/">Open this text in the PNG editor</a><a class="et-btn" href="#prompts">Get AI prompts for this occasion</a></p>
   <noscript><p class="et-note">This helper needs JavaScript. The guide below works without it.</p></noscript>
@@ -131,29 +157,38 @@
     </div>
   </section>
 
-  <section aria-labelledby="h-what">
+</div>
+
+<section class="tool-section" aria-labelledby="h-what">
+  <div class="tool-row">
     <h2 id="h-what">What is an AI Hindi font generator helper?</h2>
-    <div class="et-prose">
+    <div class="tool-copy">
       <p>For a wedding card, try “शुभ विवाह” in Eczar and Tiro Devanagari Hindi. Put the two words over a plain background first. Then try the couple’s full names at the same size and check whether the longer line still fits.</p>
       <p>The AI part happens in Gemini, ChatGPT or any tool you choose. This page prepares the prompts for it. The font part happens here: it shows your Hindi text in fonts suited to the occasion. The helper does not run an AI model on our server, and the font suggestions are chosen by hand, not by AI.</p>
       <p>It is made for anyone who posts a birthday wish on Instagram, sends a WhatsApp status for Raksha Bandhan, designs a small wedding card or just wants a better looking Hindi line, and does not want to learn design software first.</p>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section aria-labelledby="h-how">
+<section class="tool-section mint" aria-labelledby="h-how">
+  <div class="tool-row">
     <h2 id="h-how">How to use it</h2>
-    <ol class="et-steps">
+    <div class="tool-copy">
+      <ol class="et-steps">
       <li><strong>Choose the occasion</strong> at the top. The sample phrases, fonts and prompts change with it.</li>
       <li><strong>Type or pick a Hindi line</strong> and compare it in the four fonts. Use the size slider to see how it looks big or small.</li>
       <li><strong>Copy the prompts</strong> from the section above. Run the wish prompt to get Hindi messages, and the image prompt to get a background with room for your words.</li>
       <li><strong>Paste the wish you like</strong> back into the tool and pick the font you prefer.</li>
       <li><strong>Add the text to the picture.</strong> Open the <a href="/">Hindi font generator</a>, download a Transparent PNG and place it over the AI image in Canva or any photo editor.</li>
     </ol>
-  </section>
+    </div>
+  </div>
+</section>
 
-  <section aria-labelledby="h-wish">
+<section class="tool-section" aria-labelledby="h-wish">
+  <div class="tool-row">
     <h2 id="h-wish">How to write a good prompt for Hindi wishes</h2>
-    <div class="et-prose">
+    <div class="tool-copy">
       <p>A short, vague prompt gives generic lines. A few extra details give a wish that sounds like you wrote it.</p>
       <ul class="et-steps">
         <li><strong>Say who it is for.</strong> A wish for your mother reads differently from one for a friend or a boss.</li>
@@ -166,11 +201,13 @@
       <div class="et-pre">Write 5 emotional Hindi birthday wishes for my elder sister. Use Devanagari script and simple everyday Hindi. Keep each under 15 words and avoid English words.</div>
       <p>You can also write the prompt in Hinglish. Most AI tools understand it, so add a line asking for the reply in Devanagari.</p>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section aria-labelledby="h-bg">
+<section class="tool-section mint" aria-labelledby="h-bg">
+  <div class="tool-row">
     <h2 id="h-bg">How to write a good prompt for the background</h2>
-    <div class="et-prose">
+    <div class="tool-copy">
       <ul class="et-steps">
         <li><strong>Say "no text, no letters, no logos".</strong> Otherwise the AI adds made-up words to the picture.</li>
         <li><strong>Say where the empty space should be:</strong> top, centre or one side, so the subject stays away from your words.</li>
@@ -180,11 +217,13 @@
       <p>An example you can adapt:</p>
       <div class="et-pre">A square Instagram background for a friendship day post: two friends seen from behind at sunset, warm orange sky, empty space across the top third. No text, no letters, no logos.</div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section aria-labelledby="h-wrong">
+<section class="tool-section" aria-labelledby="h-wrong">
+  <div class="tool-row">
     <h2 id="h-wrong">Why AI image tools get Hindi wrong</h2>
-    <div class="et-prose">
+    <div class="tool-copy">
       <p>Image models learn from far more English than Hindi text, and Devanagari is harder to draw. Each word is built from consonants, matras and conjuncts joined along the shirorekha, the line on top. A small slip changes the word.</p>
       <ul class="et-steps">
         <li>A matra sits on the wrong letter or is missing.</li>
@@ -194,11 +233,13 @@
       </ul>
       <p>That is why the prompts here ask for a picture with no text. Adding the words yourself in a real font keeps every letter correct.</p>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section aria-labelledby="h-choose">
+<section class="tool-section mint" aria-labelledby="h-choose">
+  <div class="tool-row">
     <h2 id="h-choose">How to choose a Hindi font</h2>
-    <div class="et-prose">
+    <div class="tool-copy">
       <p>The cards above give a starting point for each occasion. These rules help you decide between them.</p>
       <ul class="et-steps">
         <li><strong>Match the mood.</strong> Soft handwriting feels personal, a serif feels formal, and a heavy display font suits banners and festival titles.</li>
@@ -208,42 +249,57 @@
         <li><strong>Check it on a phone.</strong> Most people will see your image on a small screen.</li>
       </ul>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section aria-labelledby="h-put">
+<section class="tool-section" aria-labelledby="h-put">
+  <div class="tool-row">
     <h2 id="h-put">How to put the text on your AI image</h2>
-    <ol class="et-steps">
+    <div class="tool-copy">
+      <ol class="et-steps">
       <li>In the <a href="/">Hindi font generator</a>, type your line, choose the font and colour, and download a Transparent PNG.</li>
       <li>Open Canva, Photoshop or your phone's photo editor, add the AI image, then add the PNG on top.</li>
       <li>Keep the words inside the central part of the picture. Apps crop images, and text near the edge can get cut.</li>
       <li>Check contrast. If the letters blend into the picture, add a soft shadow or a semi-transparent band behind them.</li>
       <li>Export at full size. Common sizes are 1080 by 1080 for a square post and 1080 by 1920 for stories and status.</li>
     </ol>
-  </section>
+    </div>
+  </div>
+</section>
 
-  <section aria-labelledby="h-mist">
+<section class="tool-section mint" aria-labelledby="h-mist">
+  <div class="tool-row">
     <h2 id="h-mist">Mistakes to avoid</h2>
-    <ul class="et-steps">
+    <div class="tool-copy">
+      <ul class="et-steps">
       <li>Asking the AI to draw the Hindi text inside the image.</li>
       <li>Using a wish that is too long, which forces the letters to become tiny.</li>
       <li>Mixing three or four fonts in one image.</li>
       <li>Putting light text on a light part of the picture.</li>
       <li>Sharing without reading. AI can slip in a wrong matra or an odd word, so read the wish once, or ask a Hindi-speaking friend.</li>
     </ul>
-  </section>
+    </div>
+  </div>
+</section>
 
-  <section aria-labelledby="h-limits">
+<section class="tool-section" aria-labelledby="h-limits">
+  <div class="tool-row">
     <h2 id="h-limits">What it cannot do</h2>
-    <ul class="et-steps">
+    <div class="tool-copy">
+      <ul class="et-steps">
       <li>It does not create AI text or images by itself. You run the prompts in your own AI tool.</li>
       <li>It does not check the spelling of text you paste.</li>
       <li>Copy gives plain Unicode text, so the app you paste into shows it in its own font. Use a PNG to keep the style.</li>
     </ul>
-  </section>
+    </div>
+  </div>
+</section>
 
-  <section class="et-faq" aria-labelledby="h-faq">
-    <h2 id="h-faq">Questions people ask</h2>
-    <details>
+<section class="tool-section et-faq" id="faq" aria-labelledby="h-faq">
+  <div class="tool-row">
+    <h2 id="h-faq">Frequently asked questions</h2>
+    <div class="tool-questions">
+      <details>
       <summary>Does this tool use AI?</summary>
       <p>Not on this site. It gives you prompts to use in an AI tool, and it shows fonts that were picked by hand for each occasion.</p>
     </details>
@@ -271,16 +327,19 @@
       <summary>Can I use these fonts commercially?</summary>
       <p>Check the licence linked from the font card. Google Fonts families have open licences. Sanskrit Text is supplied with certain Microsoft products and has separate terms.</p>
     </details>
-  </section>
+    </div>
+  </div>
+</section>
 
-  <section aria-labelledby="h-about">
-    <div class="et-about">
-      <h2 id="h-about" style="font-size:1.2rem">About this tool</h2>
+<section class="tool-section mint" aria-labelledby="h-about">
+  <div class="tool-row">
+    <h2 id="h-about">About this tool</h2>
+    <div class="tool-copy">
       <p>This helper is part of <a href="/">HindiFontGen</a>, made by <a href="/author.html">Ali Hamza</a>. For more fonts see <a href="/fonts/">fonts by category</a>, the <a href="/character-map.html">Hindi character map</a> and <a href="/how-to-use.html">How to use</a>. If something looks wrong, email <a href="mailto:contact@hindifontgen.in">contact@hindifontgen.in</a>. You can also read the <a href="/about.html">About page</a> or the <a href="/disclaimer.html">Disclaimer</a>.</p>
     </div>
-  </section>
+  </div>
+</section>
 
-</div>
 </main>
 
 {% include footer.html %}
@@ -367,7 +426,9 @@
         }
       });
       r.appendChild(b); r.appendChild(g);
-      c.appendChild(h); c.appendChild(p); c.appendChild(s); c.appendChild(r); cards.appendChild(c);
+      var label = document.createElement("div");
+      label.appendChild(h); label.appendChild(p);
+      c.appendChild(label); c.appendChild(s); c.appendChild(r); cards.appendChild(c);
     });
   }
   function renderPhrases() {

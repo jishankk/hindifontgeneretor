@@ -1,0 +1,56 @@
+<style>
+/* Same section grid, type scale and disclosure cards as the main generator. */
+.tool-section {
+  --ink:#0F1E1A;--soft:#33433F;--rule:#D9E4E0;--accent:#0A6E5A;
+  --g50:#EEF5F2;--line:var(--rule);
+  border-top:1px solid var(--rule);background:#fff;
+  color:var(--ink);font:400 1rem/1.5 Mukta,system-ui,sans-serif;
+  overflow-wrap:anywhere;
+}
+.tool-section.mint{background:#EEF5F2}
+.tool-row {
+  display:grid;grid-template-columns:minmax(0,1fr);gap:1.5rem;
+  max-width:1228px;margin:auto;padding:3.5rem 1rem;
+}
+.tool-row > *{min-width:0}
+.tool-row h2,#main .et h2 {
+  margin:0;color:var(--ink);
+  font:700 1.75rem/1.25 Eczar,"Noto Serif Devanagari",Georgia,serif;
+}
+.tool-copy{max-width:46rem;font-size:1.0625rem;line-height:1.7;color:var(--soft)}
+.tool-copy :is(p,ol,ul){margin:0}
+.tool-copy :is(ol,ul){padding-left:1.25rem}
+.tool-copy ul{list-style:disc}
+.tool-copy ol{list-style:decimal}
+.tool-copy li+li{margin-top:.5rem}
+.tool-copy strong{color:var(--ink)}
+.tool-copy > * + *{margin-top:1rem}
+.tool-copy a:not(.rel),.tool-questions a{
+  color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:2px
+}
+.tool-questions{max-width:48rem}
+.tool-questions details{border:1px solid var(--rule);border-radius:.5rem;background:#fff}
+.tool-questions details+details{margin-top:.75rem}
+.tool-questions summary {
+  display:flex;justify-content:space-between;gap:12px;list-style:none;
+  padding:1rem 1.25rem;cursor:pointer;font:600 1rem/1.5 Mukta,system-ui,sans-serif;color:var(--ink);
+}
+.tool-questions summary::-webkit-details-marker{display:none}
+.tool-questions summary::after{content:"+";color:var(--accent);font-size:1.25rem;line-height:1;flex:none}
+.tool-questions details[open] summary::after{content:"–"}
+.tool-questions summary:focus-visible{outline:2.5px solid #1A56DB;outline-offset:2px;border-radius:.5rem}
+.tool-questions details p{margin:0;padding:0 1.25rem 1.1rem;color:var(--soft)}
+@media(max-width:560px){
+  .tool-questions summary{padding:.9rem 1rem}
+  .tool-questions details p{padding:0 1rem 1rem}
+}
+@media(min-width:561px){.tool-row{padding-inline:1.5rem}}
+@media(min-width:640px){
+  .tool-row{padding-block:4rem}
+  .tool-row h2,#main .et h2{font-size:1.875rem;line-height:1.2}
+}
+@media(min-width:1024px){
+  .tool-row{grid-template-columns:15rem minmax(0,1fr);gap:3.5rem}
+  .tool-row > :first-child{position:sticky;top:6rem;align-self:start}
+}
+</style>
