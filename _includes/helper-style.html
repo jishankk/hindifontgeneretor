@@ -1,0 +1,27 @@
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{font:400 16px/1.5 Mukta,system-ui,sans-serif;color:#0F1E1A}
+.hero .wrap{padding-block:56px 112px}
+.hero p{margin:0}
+.hero .et-by{margin-top:12px;font-size:14px;color:#ffffffd9}
+.hero a{color:inherit;text-underline-offset:3px}
+.et{--g900:#064B3E;--g700:#0A6E5A;--g100:#E6F1ED;--g50:#EEF5F2;--ink:#0F1E1A;--muted:#33433F;--line:#D9E4E0;
+  width:100%;max-width:1228px;margin:-80px auto 0;padding:0 24px 64px;position:relative;
+  line-height:1.65;font-size:17px;overflow-wrap:anywhere}
+.et h2{font:700 clamp(1.5rem,3vw,1.9rem)/1.25 Eczar,Georgia,serif;color:var(--ink)}
+.et .et-pane,.et .et-card,.et .et-about{border-width:1px;border-radius:8px;padding:24px}
+.et .et-label{font-size:15px;color:var(--ink)}
+.et .et-chip,.et .et-btn{border:1px solid var(--line);border-radius:6px;font-weight:600;font-size:15px;line-height:1.35;color:var(--ink);max-width:100%}
+.et .et-chip{min-height:40px}
+.et .et-sub .et-chip[aria-pressed="true"],.et .et-chip[aria-pressed="true"],.et .et-btn.primary{background:var(--g700);border-color:var(--g700);color:#fff}
+.et .et-chip:hover,.et .et-btn:hover{border-color:var(--g700)}
+.et #txt,.et #src{border:1px solid var(--line);border-radius:6px;background:white}
+.et .et-card .sample{border:1px solid var(--line);border-radius:6px;background:white;color:#211B16;padding:16px;text-align:center}
+.et .et-pre,.et .et-note{border-radius:6px}
+@media(max-width:639px){
+  .hero .wrap{padding-top:40px}
+  .et .et-pane,.et .et-card,.et .et-about{padding:16px}
+  .et .et-btn,.et .et-chip{min-height:44px;padding:7px 12px}
+}
+@media(max-width:560px){.et{padding-inline:16px}}
+</style>

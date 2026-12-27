@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Eczar:wght@400;500;600;700&family=Mukta:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
- {% include cookie-banner.html %}
+ {% include site-head.html %}
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script>
     tailwind.config = {
@@ -120,19 +120,19 @@
   <main>
     <!-- Page heading -->
     <section class="bg-brand-deep text-white">
-      <div class="mx-auto max-w-[1228px] px-4 py-12 min-[561px]:px-6 sm:py-16 lg:py-20">
+      <div class="mx-auto max-w-[1228px] px-4 min-[561px]:px-6 pb-14 pt-10 sm:pt-14">
         <div class="max-w-3xl">
-          <p class="mb-3 text-sm font-semibold uppercase tracking-wider text-white/75">
+          <p class="mb-3 text-sm font-bold uppercase tracking-[.08em] text-brand-gold">
             About the Creator
           </p>
 
-          <h1 class="font-display text-4xl font-bold leading-tight sm:text-5xl">
+          <h1 class="max-w-3xl font-display text-[2rem] font-bold leading-[1.15] sm:text-5xl">
             About Ali Hamza
           </h1>
 
-          <div class="mt-5 h-1 w-16 rounded-full bg-brand-gold"></div>
+          <div class="mt-4 h-1 w-24 bg-brand-gold" aria-hidden="true"></div>
 
-          <p class="mt-6 max-w-2xl text-lg leading-8 text-white/85">
+          <p class="mt-5 max-w-2xl text-lg leading-relaxed text-white/90">
             The person behind HindiFontGen and the idea of making Hindi font
             styling easier to explore and use.
           </p>
@@ -270,6 +270,7 @@
           </p>
 
           <h2>Contact and Website Information</h2>
+          <p>Instagram @ali_hamza_786_n · X @ihamzali</p>
 
           <p>
             If you have a question about the website, want to report a

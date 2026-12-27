@@ -1,126 +1,46 @@
-<!DOCTYPE html>
+---
+permalink: /404.html
+---
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <title>Page Not Found | HindiFontGen</title>
-  <meta name="robots" content="noindex, follow">
-  <meta name="theme-color" content="#ffffff">
-
-  <link rel="icon" href="/icon.png" type="image/png">
-
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      padding: 24px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #f8fafc;
-      color: #202124;
-      font-family: Arial, Helvetica, sans-serif;
-      text-align: center;
-    }
-
-    .error-box {
-      width: 100%;
-      max-width: 520px;
-      padding: 42px 28px;
-      background: #ffffff;
-      border: 1px solid #e5e7eb;
-      border-radius: 14px;
-    }
-
-    .error-code {
-      margin: 0;
-      color: #2a5ad9;
-      font-size: clamp(64px, 15vw, 100px);
-      line-height: 1;
-      font-weight: 800;
-      letter-spacing: -4px;
-    }
-
-    h1 {
-      margin: 22px 0 12px;
-      font-size: clamp(23px, 5vw, 30px);
-      line-height: 1.3;
-    }
-
-    p {
-      margin: 0 auto 24px;
-      max-width: 390px;
-      color: #5f6368;
-      font-size: 16px;
-      line-height: 1.7;
-    }
-
-    .home-btn {
-      display: inline-block;
-      padding: 13px 22px;
-      border-radius: 8px;
-      background: #2a5ad9;
-      color: #ffffff;
-      font-size: 15px;
-      font-weight: 700;
-      text-decoration: none;
-      transition: background 0.2s ease;
-    }
-
-    .home-btn:hover {
-      background: #1d43aa;
-    }
-
-    .home-btn:focus-visible {
-      outline: 3px solid #93b4ff;
-      outline-offset: 3px;
-    }
-
-    .site-name {
-      display: block;
-      margin-top: 28px;
-      color: #777777;
-      font-size: 13px;
-    }
-
-    @media (max-width: 480px) {
-      body {
-        padding: 16px;
-      }
-
-      .error-box {
-        padding: 34px 20px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      * {
-        transition: none !important;
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page Not Found | HindiFontGen</title>
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#0A6E5A">
+<link rel="icon" href="/icon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Eczar:wght@600;700&family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet">
+{% include site-head.html %}
+<style>
+body{font:400 16px/1.5 Mukta,system-ui,sans-serif;color:#0F1E1A;min-height:100vh;display:flex;flex-direction:column}
+#missing{flex:1}
+#missing .wrap{padding-block:clamp(40px,6vw,56px)}
+#missing p{margin:0}
+#missing .code{font-size:14px;color:#E9A400;font-weight:700;letter-spacing:.08em;margin-bottom:12px}
+#missing nav{box-sizing:border-box;max-width:1228px;padding:36px 24px 56px;margin:auto;display:flex;gap:12px;flex-wrap:wrap}
+#missing a{font-weight:600;color:#064B3E;padding:10px 18px;border-radius:6px;text-decoration:none;border:1px solid #D9E4E0}
+#missing a:first-child,#missing a:hover{color:white;background:#0A6E5A;border-color:#0A6E5A}
+@media(max-width:560px){#missing nav{padding-inline:16px}}
+</style>
 </head>
-
 <body>
-  <main class="error-box">
-    <p class="error-code">404</p>
-
+{% include header.html %}
+<main id="missing">
+  <section class="hero"><div class="wrap">
+    <p class="code">ERROR 404</p>
     <h1>Page not found</h1>
-
-    <p>
-      The page you're looking for may have been moved,
-      removed, or the address may be incorrect.
-      You can return to HindiFontGen and continue browsing.
-    </p>
-
-    <a class="home-btn" href="/">Back to Homepage</a>
-
-    <span class="site-name">HindiFontGen · Hindi font tools</span>
-  </main>
+    <p>Check the address or use one of these links to find a Hindi font, preview your text or read a guide.</p>
+  </div></section>
+  <nav aria-label="Find a page">
+    <a href="/">Back to homepage</a>
+    <a href="/fonts/">Browse fonts</a>
+    <a href="/guides/">Read guides</a>
+    <a href="/contact.html">Report a broken link</a>
+  </nav>
+</main>
+{% include footer.html %}
 </body>
 </html>

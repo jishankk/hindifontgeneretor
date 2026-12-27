@@ -20,12 +20,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0A6E5A">
 
-<!-- Keep this line only if your other pages load Tailwind the same way. Remove it if your layout already loads it. -->
-<script src="https://cdn.tailwindcss.com"></script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;600&family=Mukta:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600&family=Kalam:wght@400;700&family=Sarala:wght@400;700&family=Eczar:wght@400;700&family=Tiro+Devanagari+Hindi&family=Yatra+One&family=Khand:wght@400;600&family=Baloo+2:wght@400;700&family=Sahitya:wght@400;700&family=Rozha+One&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;600&family=Mukta:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600&family=Kalam:wght@400;700&family=Sarala:wght@400;700&family=Eczar:wght@400;700&family=Tiro+Devanagari+Hindi&family=Yatra+One&family=Khand:wght@400;600&family=Baloo+2:wght@400;700&family=Sahitya:wght@400;700&family=Rozha+One&display=swap" rel="stylesheet">
 
 {% raw %}
 <script type="application/ld+json">
@@ -33,26 +31,20 @@
 </script>
 
 <style>
-  .et{--g900:#064B3E;--g700:#0A6E5A;--g100:#D8EBE5;--g50:#F0F7F4;--ink:#14201C;--muted:#4B5F58;--line:#C5DAD2;
-    font-family:"Mukta","Hind","Noto Sans Devanagari",system-ui,sans-serif;color:var(--ink);line-height:1.65;font-size:17px;
-    width:100%;max-width:1120px;margin:0 auto;padding:24px 16px 56px;overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .et *,.et *::before,.et *::after{box-sizing:border-box}
   .et img,.et table{max-width:100%}
-  .et h1{font-size:clamp(1.85rem,6vw,3rem);line-height:1.12;font-weight:700;letter-spacing:-.01em;margin:0 0 10px;color:var(--g900);overflow-wrap:anywhere}
   .et h2{font-size:clamp(1.35rem,3.6vw,1.65rem);line-height:1.25;font-weight:700;margin:0 0 10px;color:var(--g900)}
   .et h3{font-size:1.1rem;font-weight:700;margin:0 0 8px;color:var(--ink)}
   .et p{margin:0 0 12px}
   .et a{color:var(--g700);text-decoration:underline;text-underline-offset:3px}
   .et a:hover{color:var(--g900)}
   .et code{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--g50);padding:1px 6px;border-radius:6px;font-size:.92em;overflow-wrap:anywhere}
-  .et-lead{max-width:62ch;color:var(--muted);font-size:1.1rem;margin-bottom:8px}
-  .et-by{font-size:.95rem;color:var(--muted);margin-bottom:24px}
   .et-prose{max-width:68ch}
   .et section{margin-top:48px}
 
   .et-grid,.et-twocol{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
   .et-grid>*,.et-twocol>*{min-width:0}
-  @media (min-width:880px){.et-grid,.et-twocol{grid-template-columns:repeat(2,minmax(0,1fr))}.et{padding:36px 24px 72px}}
+  @media (min-width:880px){.et-grid,.et-twocol{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
   .et-pane{border:2px solid var(--line);border-radius:14px;padding:14px;background:#fff;display:flex;flex-direction:column;min-width:0}
   .et-label{font-weight:700;font-size:1rem;color:var(--g900)}
@@ -123,16 +115,20 @@
   @media (prefers-reduced-motion:reduce){.et *{transition:none!important;scroll-behavior:auto!important}}
 </style>
 {% endraw %}
-{% include cookie-banner.html %}
+{% include site-head.html %}
+{% include helper-style.html %}
 </head>
 <body>
 {% include header.html %}
 
-<main id="main" class="et">
+<main id="main">
+<section class="hero"><div class="wrap">
 
   <h1>Hinglish to Hindi converter</h1>
   <p class="et-lead">Type Hindi words in English letters and get real Hindi text in Devanagari. Copy it into WhatsApp, Word or Instagram, preview it in 12 fonts, or save it as an image.</p>
   <p class="et-by">By <a href="/author.html">Ali Hamza</a>. Last reviewed November 2026.</p>
+</div></section>
+<div class="et">
 
   <div class="et-grid" id="tool">
     <div class="et-pane">
@@ -389,6 +385,7 @@
     </div>
   </section>
 
+</div>
 </main>
 
 {% include footer.html %}

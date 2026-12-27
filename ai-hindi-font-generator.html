@@ -22,7 +22,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;600&family=Mukta:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Eczar:wght@600;700&family=Hind:wght@400;600&family=Mukta:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
 
 {% raw %}
 <script type="application/ld+json">
@@ -30,23 +30,17 @@
 </script>
 
 <style>
-  .et{--g900:#064B3E;--g700:#0A6E5A;--g100:#D8EBE5;--g50:#F0F7F4;--ink:#14201C;--muted:#4B5F58;--line:#C5DAD2;
-    font-family:"Mukta","Hind","Noto Sans Devanagari",system-ui,sans-serif;color:var(--ink);line-height:1.65;font-size:17px;
-    width:100%;max-width:1120px;margin:0 auto;padding:24px 16px 56px;overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .et *,.et *::before,.et *::after{box-sizing:border-box}
-  .et h1{font-size:clamp(1.85rem,6vw,3rem);line-height:1.12;font-weight:700;letter-spacing:-.01em;margin:0 0 10px;color:var(--g900);overflow-wrap:anywhere}
   .et h2{font-size:clamp(1.35rem,3.6vw,1.65rem);line-height:1.25;font-weight:700;margin:0 0 10px;color:var(--g900)}
   .et h3{font-size:1.1rem;font-weight:700;margin:0 0 4px;color:var(--ink)}
   .et p{margin:0 0 12px}
   .et a{color:var(--g700);text-decoration:underline;text-underline-offset:3px}
   .et a:hover{color:var(--g900)}
-  .et-lead{max-width:62ch;color:var(--muted);font-size:1.1rem;margin-bottom:8px}
-  .et-by{font-size:.95rem;color:var(--muted);margin-bottom:24px}
   .et-prose{max-width:68ch}
   .et section{margin-top:48px}
   .et-grid,.et-twocol{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
   .et-grid>*,.et-twocol>*{min-width:0}
-  @media (min-width:880px){.et-grid,.et-twocol{grid-template-columns:repeat(2,minmax(0,1fr))}.et{padding:36px 24px 72px}}
+  @media (min-width:880px){.et-grid,.et-twocol{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
   .et-pane{border:2px solid var(--line);border-radius:14px;padding:14px;background:#fff;display:flex;flex-direction:column;min-width:0}
   .et-label{display:block;font-weight:700;font-size:1rem;color:var(--g900);margin-bottom:8px}
@@ -82,16 +76,20 @@
   @media (prefers-reduced-motion:reduce){.et *{transition:none!important;scroll-behavior:auto!important}}
 </style>
 {% endraw %}
-{% include cookie-banner.html %}
+{% include site-head.html %}
+{% include helper-style.html %}
 </head>
 <body>
 {% include header.html %}
 
-<main id="main" class="et">
+<main id="main">
+<section class="hero"><div class="wrap">
 
   <h1>AI Hindi font generator helper</h1>
-  <p class="et-lead">Make a Hindi greeting in three steps. Copy ready AI prompts for the wish and the background, then see your Hindi text in fonts chosen for the occasion. Free, and it runs in your browser.</p>
+  <p class="et-lead">Choose an occasion and preview your Hindi greeting in four handpicked fonts. Copy a prompt into your own AI tool to write a wish or make a background. No AI runs on this page.</p>
   <p class="et-by">By <a href="/author.html">Ali Hamza</a>. Last reviewed December 2026.</p>
+</div></section>
+<div class="et">
 
   <div class="et-pane" id="tool">
     <span class="et-label" id="l1">Choose an occasion</span>
@@ -111,7 +109,7 @@
   <div class="et-note"><p id="tip"></p></div>
   <div class="et-twocol" id="cards" aria-live="polite"></div>
   <p id="status" role="status"></p>
-  <p style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap"><a class="et-btn primary" href="/">Save it as an image in the Hindi font generator</a><a class="et-btn" href="#prompts">Get AI prompts for this occasion</a></p>
+  <p style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap"><a class="et-btn primary" id="openEditor" href="/">Open this text in the PNG editor</a><a class="et-btn" href="#prompts">Get AI prompts for this occasion</a></p>
   <noscript><p class="et-note">This helper needs JavaScript. The guide below works without it.</p></noscript>
 
   <section id="prompts" aria-labelledby="h-prompts">
@@ -136,7 +134,7 @@
   <section aria-labelledby="h-what">
     <h2 id="h-what">What is an AI Hindi font generator helper?</h2>
     <div class="et-prose">
-      <p>People who search for an AI Hindi font generator usually want a finished Hindi greeting: a good wish, a nice picture and clean letters. No single tool does all three well, so this helper splits the job into parts that each tool does best.</p>
+      <p>For a wedding card, try “शुभ विवाह” in Eczar and Tiro Devanagari Hindi. Put the two words over a plain background first. Then try the couple’s full names at the same size and check whether the longer line still fits.</p>
       <p>The AI part happens in Gemini, ChatGPT or any tool you choose. This page prepares the prompts for it. The font part happens here: it shows your Hindi text in fonts suited to the occasion. The helper does not run an AI model on our server, and the font suggestions are chosen by hand, not by AI.</p>
       <p>It is made for anyone who posts a birthday wish on Instagram, sends a WhatsApp status for Raksha Bandhan, designs a small wedding card or just wants a better looking Hindi line, and does not want to learn design software first.</p>
     </div>
@@ -282,11 +280,11 @@
     </div>
   </section>
 
+</div>
 </main>
 
 {% include footer.html %}
 
-{% raw %}
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -382,7 +380,9 @@
     });
   }
   function pick(k) {
-    cur = k; txt.value = D[k].p[0];
+    var useSample = !txt.value.trim() || D[cur].p.indexOf(txt.value) !== -1;
+    cur = k;
+    if (useSample) txt.value = D[k].p[0];
     $("pr1").textContent = wishPrompt(); $("pr2").textContent = D[k].a;
     $("tip").textContent = D[k].t; $("on").textContent = D[k].l; $("on2").textContent = D[k].l;
     Array.prototype.forEach.call(occ.children, function (b) { b.setAttribute("aria-pressed", b.dataset.k === k ? "true" : "false"); });
@@ -391,6 +391,17 @@
   Object.keys(D).forEach(function (k) {
     var b = document.createElement("button"); b.type = "button"; b.className = "et-chip"; b.textContent = D[k].l; b.dataset.k = k;
     b.addEventListener("click", function () { pick(k); }); occ.appendChild(b);
+  });
+  $("openEditor").addEventListener("click", function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    try {
+      sessionStorage.setItem("hfg_font_handoff", JSON.stringify({
+        to: "/", at: Date.now(), text: txt.value || D[cur].p[0], size: Math.min(56, +size.value),
+        ink: "#211B16", paper: "#ffffff", effect: "none", sort: "default"
+      }));
+    } catch (_) {
+      if (!window.confirm("This browser blocks temporary storage. Open the editor without your text? Cancel to copy it first.")) e.preventDefault();
+    }
   });
   $("c1").addEventListener("click", function () { copy($("pr1").textContent); });
   $("c2").addEventListener("click", function () { copy($("pr2").textContent); });
@@ -401,6 +412,5 @@
   pick("birthday");
 })();
 </script>
-{% endraw %}
 </body>
 </html>

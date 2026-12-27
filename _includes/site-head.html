@@ -1,0 +1,49 @@
+{% include cookie-banner.html %}
+{% unless page.url == '/404.html' %}
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9343411281635460" crossorigin="anonymous"></script>
+{% endunless %}
+<style>
+/* Shared navigation and typography, independent of the page's CSS framework. */
+html{scroll-padding-top:5rem}
+body{margin:0;background:#fff}
+header.sbh,.sbd,footer.hfg-footer,#hfg-cc{
+  --ink:#0F1E1A;--accent:#0A6E5A;--accent-dark:#064B3E;--accent-soft:#E6F1ED;--rule:#D9E4E0;
+  font-family:Mukta,system-ui,sans-serif;line-height:1.5;font-size:16px;color:var(--ink)
+}
+:where(.sbh,.sbd,.hfg-footer,#hfg-cc),:where(.sbh,.sbd,.hfg-footer,#hfg-cc) *{box-sizing:border-box}
+.sbh .sbh-sg button,.sbd button{font-family:inherit}
+main h1,main a,main button{overflow-wrap:anywhere}
+main#mt .hero nav.crumb{margin-bottom:16px;font-size:14px}
+@media(max-height:480px){.sbh .sbh-pop{max-height:calc(100dvh - 80px);overflow:auto}}
+/* Match the generator's title, gutters and rule on the CSS-only tools and guides. */
+main .hero{background:#064B3E;color:white}
+main .hero .wrap{box-sizing:border-box;max-width:1228px;margin-inline:auto}
+main:is(#guide,#dl,#mt,#bold,#calligraphy,#main,#missing,#map) .hero .wrap{padding-inline:24px}
+main:is(#guide,#dl,#mt,#bold,#calligraphy,#main,#missing,#map) .hero h1{
+  font:700 3rem/1.15 Eczar,"Noto Serif Devanagari",Georgia,serif;color:#fff;margin:0;max-width:48rem
+}
+main:is(#guide,#dl,#mt,#bold,#calligraphy,#main,#missing,#map) .hero h1::after{
+  content:"";display:block;width:96px;height:4px;background:#E9A400;margin:16px 0 20px
+}
+main .hero nav[aria-label="Breadcrumb"]{margin:0 0 16px;font-size:14px;line-height:1.45;color:#ffffffd9;flex-wrap:wrap}
+main .hero nav[aria-label="Breadcrumb"] a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+main:is(#guide,#dl,#mt,#bold,#calligraphy,#main,#missing,#map) .hero h1+p{
+  margin-top:0;max-width:42rem;font:400 18px/1.625 Mukta,system-ui,sans-serif;color:rgba(255,255,255,.9)
+}
+main .hero .jump{flex-wrap:wrap}
+main:is(#guide,#dl) .hero .wrap{padding-block:56px}
+main:is(#mt,#bold,#calligraphy) .hero{padding-top:56px}
+@media(min-width:881px){
+  main:is(#bold,#calligraphy) .hero :is(h1,h1+p){max-width:min(62%,42rem)}
+  main#mt .hero :is(h1,h1+p){max-width:min(70%,43rem)}
+}
+@media(max-width:639px){
+  main:is(#guide,#dl,#mt,#bold,#calligraphy,#main,#missing,#map) .hero h1{font-size:2rem}
+  main:is(#guide,#dl) .hero .wrap{padding-block:40px}
+  main:is(#mt,#bold,#calligraphy) .hero{padding-top:40px}
+}
+@media(max-width:560px){
+  main:is(#guide,#dl,#mt,#bold,#calligraphy,#main,#missing,#map) .hero .wrap{padding-inline:16px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
