@@ -155,6 +155,11 @@
   page: 3
   look: "Compact bold sans that saves space"
   use: "Headlines that must fit one line"
+- name: "Alkatra"
+  cat: "s"
+  page: 3
+  look: "Broad, ink-like strokes with uneven edges"
+  use: "Short market signs and festival headlines"
 - name: "Baloo 2"
   cat: "b"
   page: 4
@@ -255,6 +260,11 @@
   page: 5
   look: "Clear sans-serif cut from the Martel family"
   use: "Notices, labels, small text"
+- name: "Madhuban"
+  cat: "n"
+  page: 5
+  look: "Regular-weight text with Latin and Devanagari letters"
+  use: "School notices and bilingual paragraphs"
 - name: "Yantramanav"
   cat: "n"
   page: 6
@@ -305,3 +315,8 @@
   page: 6
   look: "Plain, neutral sans-serif"
   use: "Mixed-language text"
+- name: "IBM Plex Sans Devanagari"
+  cat: "n"
+  page: 6
+  look: "Medium-weight sans with distinct shapes for small labels"
+  use: "Payment screens, menus and reference numbers"

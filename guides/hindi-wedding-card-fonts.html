@@ -1,0 +1,82 @@
+---
+layout: guide
+permalink: /guides/hindi-wedding-card-fonts.html
+guide_date: "2026-12-27"
+display_date: "27 December 2026"
+title: "Hindi Wedding Card Fonts and a Name Preview | HindiFontGen"
+description: "Try two Hindi names on one line and in a stacked wedding invitation. Check matras, venue details and the final print with a small proof before ordering cards."
+h1: "How to fit Hindi names on a wedding card"
+short: "Wedding card fonts"
+intro: "A short name and a long one can look unbalanced on a narrow invitation. Try both layouts with the real spelling before shrinking the type."
+sections:
+  - {anchor: names, label: "Try the names"}
+  - {anchor: marks, label: "Check small marks"}
+  - {anchor: details, label: "Set the details"}
+  - {anchor: proof, label: "Approve a proof"}
+next_path: /guides/hindi-text-boxes-and-symbols.html
+next_label: "Fix boxes and symbols"
+---
+<section id="names">
+<h2>Does the second name fit?</h2>
+<p>Start with the space inside the decorative border. A pair of names that fills a full phone screen may have only a few centimetres on a folded card. The two samples below use the same size and typeface. Watch where the browser breaks the first line.</p>
+<div class="demo">
+<h3>Try your names in Eczar</h3>
+<label for="firstName">First name</label><textarea id="firstName" rows="1" maxlength="48" lang="hi" spellcheck="false">श्रेया</textarea>
+<label for="secondName">Second name</label><textarea id="secondName" rows="1" maxlength="48" lang="hi" spellcheck="false">पृथ्वीराज</textarea>
+<label for="joiner">Between the names</label><select id="joiner" lang="hi"><option>एवं</option><option>और</option><option>संग</option></select>
+<p>One continuous line, allowed to wrap</p>
+<div class="specimen"><b class="display" id="together" lang="hi">श्रेया एवं पृथ्वीराज</b></div>
+<p>Separate lines with a smaller connector</p>
+<div class="specimen" lang="hi"><b class="display" id="firstProof">श्रेया</b><span id="andProof">एवं</span><b class="display" id="lastProof">पृथ्वीराज</b></div>
+<div id="fit" class="status" role="status"></div>
+<p>The result follows the width of this preview. Use your actual card dimensions for the print decision.</p>
+</div>
+<p>If only the last few letters wrap, try the stacked version first. If the longest name still breaks, widen the name area or move an ornament. Keep the agreed spelling intact. Use <a href="/fonts2.html">Halant and Tiro Devanagari Hindi</a> to compare the same names in a different face.</p>
+</section>
+<section id="marks">
+<h2>Read the marks a printer might miss</h2>
+<p>Ask the family to send each name as editable text. Keep that message next to the finished design. Read from the last syllable back to the first, so familiarity with the name doesn’t fill in a missing mark.</p>
+<ul>
+<li><b lang="hi">पृथ्वीराज</b> has a vowel sign below the first letter. Check it against the flourish underneath the name.</li>
+<li>Look at the dot over the final letter of <b lang="hi">एवं</b>. Metallic ink and a dotted border can make it look like part of the decoration.</li>
+<li>In <b lang="hi">श्रुति</b>, check both the lower sign and the short i that appears before the last consonant. If the top gets cut off, enlarge the text box vertically before changing the font.</li>
+</ul>
+<p class="note" lang="hi">परिवार से दोनों नाम अलग-अलग लिखवाएँ। “श्री” नाम का हिस्सा है या संबोधन, यह पहले पूछ लें। प्रिंट के लिए भेजने से पहले दोनों परिवारों को वही फ़ाइल दिखाएँ जो प्रेस को मिलेगी।</p>
+</section>
+<section id="details">
+<h2>Keep the venue easy to correct</h2>
+<p>Imagine the hall changes from <span lang="hi">कक्ष २</span> to <span lang="hi">कक्ष ३</span>. If all the lettering is in one image you have to export it again. A separate venue field lets you make that correction without moving the names.</p>
+<div class="paper" lang="hi"><b class="display">विवाह समारोह</b><div>रविवार · शाम ७ बजे</div><div>पुष्प भवन · कक्ष ३</div><div>प्रवेश द्वार २</div></div>
+<p>Keep the hall and the entrance on different lines. Ask someone who hasn’t seen the card which door they would use. If they say “3”, make the entrance label more prominent. Try a <a href="/fonts/clean.html">simple text face</a> for those details.</p>
+</section>
+<section id="proof">
+<h2>Approve one card before the full run</h2>
+<ol><li>Keep an editable file. Export the printer’s requested format and open the exported copy on another device. Check the names, date, time and phone number against the approved message.</li>
+<li>Print the name block at actual size. If the final paper or finish differs from an office print, ask the press for a sample with that finish. Look at thin marks in normal room light.</li>
+<li>Give the approved file a distinct revision name and send just that version. Keep a separate <a href="/fonts/stylish.html">transparent name PNG</a> for a phone invitation. A PNG does not contain editable letters.</li></ol>
+</section>
+<script>
+(function(){
+  const byId=id=>document.getElementById(id);
+  const line=byId('together'),a=byId('firstProof'),b=byId('lastProof');
+  const clean=id=>byId(id).value.trim().replace(/\s+/g,' ');
+  function measure(){
+    const wraps=el=>el.getBoundingClientRect().height>parseFloat(getComputedStyle(el).lineHeight)*1.4;
+    const status=!a.textContent||!b.textContent?'Enter both names to check the layout.':
+      wraps(a)||wraps(b)?'A name wraps even on its own. Try a wider space for the names.':
+      wraps(line)?'The combined line wraps here. Each name fits on a separate line.':'Both names fit together at this width.';
+    if(byId('fit').textContent!==status)byId('fit').textContent=status;
+  }
+  function draw(){
+    a.textContent=clean('firstName');b.textContent=clean('secondName');
+    const word=a.textContent&&b.textContent?byId('joiner').value:'';
+    byId('andProof').textContent=word;
+    line.textContent=[a.textContent,word,b.textContent].filter(Boolean).join(' ');
+    measure();
+  }
+  ['firstName','secondName','joiner'].forEach(id=>byId(id).addEventListener('input',draw));
+  window.addEventListener('resize',measure);
+  draw();
+  if(document.fonts)document.fonts.ready.then(measure);
+})();
+</script>

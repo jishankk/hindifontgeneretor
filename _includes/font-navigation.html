@@ -1,0 +1,43 @@
+// A single same-tab handoff keeps typed text out of links and referrers.
+var draftKey="hfg_font_handoff", previous=null, undo=$("restoreSample");
+$("pageLinks").addEventListener("click",function(e){
+  var link=e.target.closest("a");
+  if(!link || link.origin!==location.origin || link.target || e.defaultPrevented ||
+     e.button!==0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)return;
+  try {
+    sessionStorage.setItem(draftKey,JSON.stringify({
+      to:link.pathname,at:Date.now(),text:input.value,size:range.value,
+      ink:fc.value,paper:bc.value,effect:eff.value,sort:sort.value
+    }));
+  } catch (_) {
+    if(input.value && input.value!==input.defaultValue &&
+       !window.confirm("This browser blocks temporary storage. Your text will reset on the next page. Continue? Cancel to copy it first.")) e.preventDefault();
+  }
+});
+function receiveDraft(){
+  try {
+    var raw=sessionStorage.getItem(draftKey);
+    if(!raw)return;
+    sessionStorage.removeItem(draftKey);
+    var d=JSON.parse(raw);
+    if(!d || d.to!==location.pathname || !Number.isFinite(d.at) ||
+       Date.now()-d.at>90000 || d.at>Date.now() ||
+       typeof d.text!=="string" || d.text.length>input.maxLength)return;
+    input.value=d.text;
+    range.value=d.size;
+    $("sizeVal").textContent=range.value+"px";
+    fc.value=d.ink;bc.value=d.paper;
+    eff.value=d.effect;sort.value=d.sort;
+    if(eff.selectedIndex<0)eff.selectedIndex=0;
+    if(sort.selectedIndex<0)sort.selectedIndex=0;
+  }catch(_){}
+}
+receiveDraft();
+undo.addEventListener("click",function(){
+  if(previous===null)return;
+  input.value=previous;previous=null;undo.hidden=true;
+  onInput();input.focus({preventScroll:true});
+});
+window.addEventListener("pageshow",function(e){
+  if(e.persisted)onInput();
+});

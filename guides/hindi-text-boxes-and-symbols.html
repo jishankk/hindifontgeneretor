@@ -1,0 +1,72 @@
+---
+layout: guide
+permalink: /guides/hindi-text-boxes-and-symbols.html
+guide_date: "2026-12-27"
+display_date: "27 December 2026"
+title: "Fix Hindi Text Showing Boxes or Symbols | HindiFontGen"
+description: "Use one word from a Word file, PDF or old print layout to tell a missing font from legacy codes. Try Kruti Dev and Shree Lipi examples and check the recovered text."
+h1: "Why Hindi text shows boxes or English symbols"
+short: "Boxes and symbols"
+intro: "A poster looks fine at the print shop. At home the same line reads ueLrs. Before replacing the font or converting a whole file, find out what survived the trip."
+sections:
+  - {anchor: test, label: "One-word test"}
+  - {anchor: codes, label: "Two real examples"}
+  - {anchor: pdf, label: "PDF problems"}
+  - {anchor: verify, label: "Check the result"}
+next_path: /guides/hindi-font-copy-paste.html
+next_label: "Compare two copies"
+---
+<section id="test">
+<h2>Start with a copy of one word</h2>
+<p>Keep the original file untouched. In the application where the text looks correct, note the font name shown for the selected word. Copy just that word to a plain text editor on your phone or computer. Avoid copying a whole table, where dates, Hindi and English may use different fonts.</p>
+<div class="demo">
+<h3>What do you see in the plain text editor?</h3>
+<label for="symptom">Choose the closest result</label>
+<select id="symptom">
+<option value="readable">Hindi I can read</option>
+<option value="boxes">Empty square boxes</option>
+<option value="codes">Latin letters or symbols</option>
+<option value="unknown">Diamonds with question marks</option>
+<option value="scan">I cannot select a word</option>
+</select>
+<div class="status" id="step" role="status">Try a Devanagari font in the destination app. The copied Hindi is already readable.</div>
+</div>
+<p>To test a font, type a fresh <span lang="hi">किताब</span> beside the pasted word. If both strings turn into boxes in that font but are readable in another, check the font’s script support. If only the pasted word fails, go back to the original and inspect the characters it contains.</p>
+<p class="note" lang="hi">पहले फ़ाइल की एक कॉपी बनाएँ। उसमें एक शब्द चुनकर उसका फ़ॉन्ट नाम लिख लें। हर अंग्रेज़ी अक्षर पुरानी हिंदी का कोड नहीं होता। ईमेल, फ़ोन नंबर और पता अलग रखें।</p>
+</section>
+<section id="codes">
+<h2>Two tests for an old print file</h2>
+<p>These are known examples. Use them to check the direction of a conversion before trying a word from your own file.</p>
+<div class="pair"><div class="specimen"><code translate="no">ueLrs</code><b lang="hi">नमस्ते</b>Kruti Dev 010</div>
+<div class="specimen"><code translate="no">_amR&gt;r</code><b lang="mr">मराठी</b>Shree-Dev-0708</div></div>
+<ol>
+<li>For a file marked Kruti Dev 010, open the <a href="/unicode-to-krutidev-converter.html">Kruti Dev converter</a>. Choose the direction ending in Unicode. Enter <code translate="no">ueLrs</code> with an uppercase L and check that you get <span lang="hi">नमस्ते</span>.</li>
+<li>For Shree-Dev-0708, open the <a href="/unicode-to-shree-lipi-converter.html">Shree Lipi converter</a>. Choose Shree Lipi to Unicode. Keep the underscore and greater-than sign in <code translate="no">_amR&gt;r</code>. The result should be <span lang="mr">मराठी</span>.</li>
+<li>Now convert your own word using the matching family. If the source names a different version, ask the sender for a Unicode copy or the exact mapping. Similar font names can hide different codes.</li>
+</ol>
+<p>Applying a legacy font may make the file look correct on one computer. To make the words searchable, paste the recovered Hindi into a second app and try finding the word there.</p>
+</section>
+<section id="pdf">
+<h2>When the PDF looks right and copying goes wrong</h2>
+<p>A PDF can contain the shapes needed to print a line without a reliable way to recover its characters. If you can select the line but the clipboard contains unrelated text, ask for the original Word or layout file. Guessing the encoding of every letter can take longer than retyping a short title.</p>
+<p>For a scanned page, try Hindi OCR on a copy if you have permission to process the document. Compare each line with the scan. On a private document, avoid uploading the page to an unfamiliar service. For a small heading, <a href="/hinglish-to-hindi-typing.html">retyping from the visible original</a> may be quicker.</p>
+</section>
+<section id="verify">
+<h2>Proof the parts that can change silently</h2>
+<p>Take a line such as <span lang="hi">श्री राम &amp; श्याम · कक्ष १२</span>. Check the joined consonants, the ampersand and the room number separately. The Shree-Dev-0708 mapping used here can turn <code>&amp;</code> into <span lang="hi">।</span> on a return trip. Keep the symbol in its own Unicode text box if necessary.</p>
+<p>Finish by searching for one recovered name in the saved document. Open it on a device that does not have the print shop’s font. Keep the original, the corrected text and a visual proof until the recipient confirms all three checks.</p>
+</section>
+<script>
+(function(){
+  const messages={
+    readable:'Try a Devanagari font in the destination app. The copied Hindi is already readable.',
+    boxes:'Paste the word in another app with a Hindi font. If the boxes persist, ask for the original editable text before converting.',
+    codes:'Check the exact font name in the source. Try the matching legacy example below. Leave genuine English words alone.',
+    unknown:'The replacement character U+FFFD may mean data was lost. Reopen a fresh copy of the original with the correct encoding before saving any changes.',
+    scan:'The page may be a scan, outlined lettering or a protected file. Ask for an editable copy. For an image you can use, see the PDF steps below.'
+  };
+  const picker=document.getElementById('symptom');
+  function update(){document.getElementById('step').textContent=messages[picker.value];}
+  picker.addEventListener('change',update);update();
+})();
+</script>
