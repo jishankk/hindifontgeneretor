@@ -1,0 +1,75 @@
+---
+layout: guide
+permalink: /guides/mangal-hindi-typing-matra-practice.html
+guide_date: "2026-12-28"
+display_date: "28 December 2026"
+title: "Mangal Hindi Typing Practice for छोटी इ and बड़ी ई | HindiFontGen"
+description: "Practise दिन, दीप and शक्ति with a Hindi typing drill that points out the first different letter. Then repeat the difficult words in a timed Mangal test."
+h1: "Hindi typing practice for छोटी इ and बड़ी ई"
+short: "Mangal typing practice"
+intro: "The word दिन starts with द. Look at a printed page, though, and a stroke from the vowel reaches to the left of द. That tiny detail can cost you the same word in every typing round."
+sections:
+  - {anchor: matra, label: "Read the matra"}
+  - {anchor: drill, label: "Try six words"}
+  - {anchor: keys, label: "Check your keyboard"}
+  - {anchor: repeat, label: "A two-minute routine"}
+next_path: /guides/hindi-font-copy-paste.html
+next_label: "Compare two spellings"
+---
+<section id="matra">
+<h2>Read these two sentences aloud</h2>
+<div class="pair" lang="hi">
+<div class="specimen">आज का <b>दिन</b> अच्छा था।</div>
+<div class="specimen">उसने एक <b>दीप</b> जलाया।</div>
+</div>
+<p>Look at the side of द where the long vertical stroke sits. In दिन it runs down the left. In दीप it runs down the right. Now cover the final consonant in each word. Can you still tell दि from दी?</p>
+<p>In Unicode text, the sequence for दिन is <span lang="hi">द + ि + न</span>. The text renderer places the short vowel sign on the left. It can reach across a whole group of letters. In <span lang="hi">शक्ति</span>, the final part is <span lang="hi">क + ् + त + ि</span>. Keep the joined letters together. A space inserted to move the matra will become part of the word.</p>
+</section>
+<section id="drill">
+<h2>Find the first place your fingers slip</h2>
+<p>Use your usual Hindi keyboard. Type one word without punctuation and press Check. For a quick demonstration, type <span lang="hi">दीन</span> against <span lang="hi">दिन</span>. Both are real words, so a spellchecker alone may miss the substitution.</p>
+<div class="demo">
+<label for="target">Practice word</label>
+<select id="target" lang="hi"><option>दिन</option><option>दीप</option><option>किताब</option><option>कीमत</option><option>दिल्ली</option><option>शक्ति</option></select>
+<label for="answer">Your spelling</label>
+<textarea id="answer" lang="hi" rows="1" maxlength="40" autocomplete="off" spellcheck="false"></textarea>
+<div class="row"><button type="button" class="primary" id="check">Check spelling</button><button type="button" id="next">Next word</button></div>
+<p id="feedback" class="status" role="status">The check ignores spaces at the ends. It keeps spaces inside a word.</p>
+</div>
+<p>The check compares the text you entered with the selected word. It cannot tell which keys you pressed. If your keyboard finishes words for you, try a second round with suggestions switched off.</p>
+</section>
+<section id="keys">
+<h2>When the keys feel backwards</h2>
+<p><a href="https://learn.microsoft.com/en-us/typography/font-list/mangal">Mangal</a> is a typeface. The keyboard setting determines which keys give you the letters. This practice box uses your device keyboard and the site's usual Hindi font. You can work on spelling here even without Mangal installed.</p>
+<p>Open the <a href="/hindi-typing-test-mangal-font.html">Hindi typing test</a>. With Device keyboard selected, type as you do in messages. If you're practising on a physical keyboard with the site's InScript mode, enter the consonant before its vowel sign. With the site's Remington GAIL mode, a short i can wait for the next consonant. Watch the hint below the field before pressing the same key again.</p>
+<p class="note" lang="hi">अगर ‘कि’ की जगह ‘की’ बन रहा है, तो पहले ‘कि’ और ‘की’ अलग-अलग लिखें। फिर ‘किताब की कीमत’ एक साथ लिखकर देखें।</p>
+</section>
+<section id="repeat">
+<h2>Keep the passage fixed for two rounds</h2>
+<p>In the test, choose <strong>Your own text</strong> under Passage and paste this line into the passage box. Type it yourself in the answer field.</p>
+<div class="note" lang="hi">दिल्ली की एक दुकान में किताब की कीमत लिखी थी। कविता ने किताब खरीदी और सीमा को दी।</div>
+<ol>
+<li>Use one minute for a slow pass. Copy the full stop after थी and दी as carefully as the vowels. Write down the first word you miss twice.</li>
+<li>Spend a few seconds on the troublesome pair. For किताब and कीमत, say the first syllable before each attempt. For दिल्ली, pause between दि and ल्ली.</li>
+<li>Repeat for one minute on the same layout. Compare missed words before comparing speed. A single recurring error disappearing is a useful result even at the same WPM.</li>
+</ol>
+<p>If an exam specifies a keyboard, font or scoring rule, use its own practice instructions for the final rehearsal. This site's test counts correct words. The <a href="https://www.unicode.org/versions/Unicode16.0.0/core-spec/chapter-12/">Unicode chapter on Devanagari</a> explains how the vowel attaches to a consonant cluster.</p>
+</section>
+<script>
+(function(){
+ const target=document.getElementById('target'),box=document.getElementById('answer'),out=document.getElementById('feedback');
+ const names={'ि':'short i (ि)','ी':'long ee (ी)','्':'halant (्)',' ':'a space','\n':'a line break'};
+ function label(c){return names[c] || (c ? '“'+c+'” (U+'+c.codePointAt(0).toString(16).toUpperCase().padStart(4,'0')+')' : 'the end of the word')}
+ const clear=()=>{box.value='';out.textContent='Type '+target.value+' to begin.'};
+ target.onchange=clear;
+ box.oninput=()=>{out.textContent=''};
+ document.getElementById('next').onclick=()=>{target.selectedIndex=(target.selectedIndex+1)%target.length;clear();box.focus()};
+ document.getElementById('check').onclick=()=>{
+  const a=Array.from(target.value.normalize()),b=Array.from(box.value.trim().normalize());
+  if(!b.length){out.textContent='Enter the practice word first.';return}
+  let i=0;while(i<a.length&&a[i]===b[i])i++;
+  if(i===a.length&&i===b.length){out.textContent='Correct. '+target.value+' matches.';return}
+  out.textContent=(i?'After '+a.slice(0,i).join(''):'At the start')+', expected '+label(a[i])+' and found '+label(b[i])+'.'+(a[i]==='्'?' Join the consonants with a halant.':'');
+ };
+})();
+</script>

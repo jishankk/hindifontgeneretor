@@ -1,0 +1,88 @@
+---
+layout: guide
+permalink: /guides/hindi-font-licence-client-work.html
+guide_date: "2026-12-28"
+display_date: "28 December 2026"
+title: "Can I Send a Hindi Font to a Client? PNG, PDF and TTF | HindiFontGen"
+description: "Decide what to send a printer or client with a Hindi design. Check a finished image, editable file, PDF or font request against the original font licence."
+h1: "The printer wants the Hindi font. What should you send?"
+short: "Font licences"
+intro: "You send a sweet shop its Diwali price list. A minute later the printer messages, “फ़ॉन्ट भी भेज दो।” Before looking for a TTF file, ask which line they need to change."
+sections:
+  - {anchor: request, label: "Choose a handoff"}
+  - {anchor: source, label: "Check the family"}
+  - {anchor: proof, label: "Proof the job"}
+  - {anchor: reply, label: "Reply to the printer"}
+next_path: /guides/hindi-shop-board-lettering.html
+next_label: "Proof a shop board"
+---
+<section id="request">
+<h2>Start with the change the printer needs</h2>
+<p>Suppose the title is <span lang="hi">दीपावली विशेष</span>. The lettering is approved, but the price of kaju katli will change tomorrow. Keep the title as artwork and put the price on a separate editable line. That way the printer can change the rate without needing the title font.</p>
+<div class="demo">
+<label for="deliver">What does the other person need?</label>
+<select id="deliver">
+<option value="image">A finished image</option>
+<option value="pdf">A PDF for printing</option>
+<option value="edit">A file they can edit</option>
+<option value="file">The actual font file</option>
+</select>
+<label for="origin">Which licence have you confirmed?</label>
+<select id="origin">
+<option value="unknown">I haven't checked yet</option>
+<option value="ofl">SIL Open Font License 1.1</option>
+<option value="windows">Supplied with Windows</option>
+</select>
+<p class="status" role="status" id="handoff">Identify the font and its source before approving the artwork for commercial use. Keep the original licence with your job notes.</p>
+</div>
+<p>A PNG contains pixels. Someone opening it can see the title without installing the font, but cannot put a cursor between two letters to fix a spelling. Ask the printer for the required dimensions before exporting. Enlarging a small screenshot later can leave fuzzy edges.</p>
+<p>For a PDF, inspect the font list in the document properties if your viewer provides one. An embedded subset may contain just the characters used in the document. A proof showing ₹250 correctly tells you little about whether a later edit to ₹380 will work. Try the actual edit on the receiving computer before relying on it.</p>
+</section>
+<section id="source">
+<h2>Find the licence that came with your copy</h2>
+<h3>Example 1 · Madhuban and Shobhika</h3>
+<p>Open the <a href="/assets/madhuban/OFL.txt">licence for the Madhuban preview</a>. The first line names the project authors. The next lines identify the SIL Open Font License, version 1.1. Look for those details in your own download too. The <a href="https://github.com/Sandhi-IITBombay/Shobhika">Shobhika project</a> also publishes its licence with the font.</p>
+<p>Under the OFL, you can sell a menu, poster or invitation made with the font. The OFL does not require you to release the artwork under the same licence. If you distribute a copy of the unchanged font, preserve the copyright notice and licence with it. You cannot sell the font by itself. For a modified family, check the naming and redistribution rules in the <a href="https://openfontlicense.org/ofl-faq/">official OFL questions and answers</a>.</p>
+<h3>Example 2 · Sanskrit Text on a Windows computer</h3>
+<p>Seeing a preview on your laptop only confirms that your browser can use the font there. For a copy provided with Windows, check <a href="https://learn.microsoft.com/en-us/typography/font-list/sanskrit-text">Microsoft's Sanskrit Text page</a> and its <a href="https://learn.microsoft.com/en-us/typography/fonts/font-faq">font redistribution guidance</a>. Windows generally allows ordinary printed output and graphics in an appropriately licensed application. Sending the installed font file to another computer or putting it on a web server needs separate permission.</p>
+<h3>Example 3 · An old file named HindiBold.ttf</h3>
+<p>A renamed attachment gives you very little to go on. Check the family, designer, version and licence in the original package. Ask the sender for the publisher's page. If the source cannot be established, get the owner to approve a replacement from the <a href="/hindi-font-download.html">Hindi font catalogue</a>. The <a href="https://developers.google.com/fonts/faq">Google Fonts FAQ</a> explains commercial use and how licence conditions apply to sharing the files.</p>
+</section>
+<section id="proof">
+<h2>Leave a proof that catches a silent substitution</h2>
+<p>Save one reference image alongside the editable file. For this shop, include a line that tests the same marks and figures the operator will actually use.</p>
+<div class="specimen" lang="hi"><b class="display">दीपावली विशेष</b><span>शुद्ध घी की मिठाई · काजू कतली ₹380 प्रति 500 ग्राम</span></div>
+<p>Ask the operator to open the editable file, change the price and send back a screenshot at normal size. Compare the joined letters in <span lang="hi">शुद्ध</span>, the short vowel in <span lang="hi">मिठाई</span> and the gap before the rupee sign. If a line now wraps, confirm the family and weight on both machines before altering the design.</p>
+</section>
+<section id="reply">
+<h2>A message you can send to the print shop</h2>
+<blockquote class="note" lang="hi">शीर्षक की फ़ाइनल इमेज और दाम बदलने वाली फ़ाइल साथ भेजी हैं। दाम बदलकर एक प्रूफ़ भेज दीजिए। अगर कोई फ़ॉन्ट नहीं खुलता है तो उसका नाम और स्क्रीनशॉट भेजें। मैं उसका सही स्रोत बता दूँगा।</blockquote>
+<p>Keep the approved proof, source link, exact weight and licence together in the job folder. If your copy came under a separate commercial agreement, check that agreement with the publisher before sharing files.</p>
+</section>
+<script>
+(function(){
+ const choices={
+  unknown:{
+   image:'Identify the font and its source before approving the artwork for commercial use. Keep the original licence with your job notes.',
+   pdf:'Check print use and PDF embedding permission first. Ask the publisher if the original licence is missing.',
+   edit:'Share a reference proof once usage is cleared. Find the original source or agree on a replacement before handing over editable text.',
+   file:'Hold the file. A free download label alone does not establish permission to redistribute it.'
+  },
+  ofl:{
+   image:'Send the finished image at the agreed size. You do not need to attach the font or print its licence on the artwork.',
+   pdf:'OFL permits embedding. Export the PDF and compare the final proof on a second device.',
+   edit:'Send the editable file, exact family and weight, official download link and a reference image. Check one changed price on the receiving computer.',
+   file:'For an unmodified OFL font, keep its copyright notice and licence with the file. Share the official package or source link. Do not sell the font on its own.'
+  },
+  windows:{
+   image:'For an ordinary graphic, check that the Windows copy and design application allow your intended use. Send the image without the font file.',
+   pdf:'Use an application that respects the font’s embedding permissions. Check the exported PDF and whether the recipient needs editing rights.',
+   edit:'Ask the recipient to obtain their own licensed copy. Include the family name, weight and a proof so they can spot a substitute.',
+   file:'Keep the installed font on your computer unless you have separate redistribution rights. Refer the recipient to the publisher.'
+  }
+ };
+ const a=document.getElementById('deliver'),b=document.getElementById('origin');
+ function refresh(){document.getElementById('handoff').textContent=choices[b.value][a.value]}
+ a.onchange=b.onchange=refresh;refresh();
+})();
+</script>

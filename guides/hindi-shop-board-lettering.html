@@ -1,0 +1,83 @@
+---
+layout: guide
+permalink: /guides/hindi-shop-board-lettering.html
+guide_date: "2026-12-28"
+display_date: "28 December 2026"
+title: "Hindi Fonts for Shop Boards and Price Signs | HindiFontGen"
+description: "Try your shop name at two widths, compare Eczar with Mukta and check the price, unit and Hindi matras before sending a board to the printer."
+h1: "Will your Hindi shop board still read from across the road?"
+short: "Shop board lettering"
+intro: "The first draft says शर्मा जी की प्रसिद्ध गरमा गरम जलेबी की दुकान. The sign painter has six feet. Which words would you want a passenger on a moving bus to catch?"
+sections:
+  - {anchor: edit, label: "Trim a long line"}
+  - {anchor: proof, label: "Try two widths"}
+  - {anchor: rate, label: "Keep the price clear"}
+  - {anchor: print, label: "Check a paper proof"}
+next_path: /guides/hindi-font-licence-client-work.html
+next_label: "What to send a client"
+---
+<section id="edit">
+<h2>Give the shop one line people can remember</h2>
+<p>Ask a regular customer what they call the place. If the answer is <span lang="hi">“शर्मा जलेबी वाले”</span>, you have a useful starting point for the main line. Keep the registered name wherever the owner needs it. This exercise is about the words a passer-by reads first.</p>
+<div class="pair">
+<div class="specimen"><strong>First draft</strong><p lang="hi">शर्मा जी की प्रसिद्ध गरमा गरम जलेबी की दुकान<br>सुबह सात बजे से ताज़ी जलेबी मिलती है</p></div>
+<div class="specimen"><strong>Street-facing draft</strong><b class="display" lang="hi">शर्मा जलेबी वाले</b><span lang="hi">सुबह ७ बजे से</span></div>
+</div>
+<p>The second draft gives the shop name and opening time different jobs. If the owner also sells samosas in the evening, put the evening menu on a smaller board that can change without repainting the main sign.</p>
+</section>
+<section id="proof">
+<h2>Try the name on a fascia and a narrow placard</h2>
+<p>Start with the wider proof. Change the width while keeping the same words. Both examples use the same nominal letter size, so you can see how much room each face takes. The examples wrap instead of quietly shrinking your lettering.</p>
+<div class="demo">
+<label for="shop">Shop name</label>
+<textarea id="shop" lang="hi" rows="2" maxlength="64">शर्मा जलेबी वाले</textarea>
+<label for="offer">Small line</label>
+<textarea id="offer" lang="hi" rows="1" maxlength="60">सुबह ७ बजे से</textarea>
+<div class="row"><label for="boardWidth">Proof width</label><select id="boardWidth"><option value="480">Wide · 480 px</option><option value="240">Narrow · 240 px</option></select>
+<button type="button" id="alternate">Try a repair shop</button></div>
+<p class="status" id="boardStatus" role="status"></p>
+<div id="boards" style="max-width:100%;width:480px;margin:auto">
+<p><strong>Eczar</strong></p>
+<div class="specimen" lang="hi"><b class="display" style="line-height:1.55;margin:0">शर्मा जलेबी वाले</b><span>सुबह ७ बजे से</span></div>
+<p><strong>Mukta</strong></p>
+<div class="specimen" lang="hi"><b>शर्मा जलेबी वाले</b><span>सुबह ७ बजे से</span></div>
+</div>
+</div>
+<p>Try the repair shop example. Watch the dot in <span lang="hi">फ़ोन</span> and the top of <span lang="hi">रिपेयर</span>. If the last word lands alone on a second line, try moving the service to the smaller line. Keep the spelling the owner uses. Removing the dot just to squeeze a word into a gap changes the lettering itself.</p>
+<p>On a phone both proofs are limited by the space available. The width above is a screen measurement. It cannot tell you how many centimetres tall a painted letter will be. For a heavier alternative, compare the same name in <a href="/fonts/bold.html">Khand and other bold Hindi faces</a>.</p>
+</section>
+<section id="rate">
+<h2>Can a customer tell what ₹60 buys?</h2>
+<p>A customer sees <span lang="hi">जलेबी ₹60</span> and asks for a kilo. The shopkeeper meant 250 grams. This is a costly ambiguity that a prettier font cannot fix.</p>
+<div class="specimen" lang="hi"><b>जलेबी</b><span>₹60 प्रति 250 ग्राम</span></div>
+<p>Keep the amount and unit close. If a line break is unavoidable, put the product on its own line and the complete rate below it. Read the digits aloud from the final proof. In this example, a quick cross-check gives ₹240 for a kilo. Have the owner confirm that figure before printing.</p>
+</section>
+<section id="print">
+<h2>Make a scale proof with an ordinary printer</h2>
+<ol>
+<li>For a board 180 cm wide, print the entire design 18 cm wide. Measure the printed rectangle with a ruler. A printer's fit setting can change the size.</li>
+<li>Put the small proof 1 metre away to approximate the angle of the full board at 10 metres. Ask someone who hasn't seen the draft to read the name and the price with its unit.</li>
+<li>Record the first word they miss. If they read the shop name but lose the price, enlarge the rate or give it its own board. Making the name even bigger will leave less space for the price.</li>
+</ol>
+<p>This scale check helps with spacing. Glare, paint spreading into fine gaps and evening light need a check on the actual material. Ask for a full-size strip containing the smallest line before approving the whole board.</p>
+<p class="note" lang="hi">प्रूफ़ देखते समय दुकानदार से तीन चीज़ें पढ़वाएँ। दुकान का नाम, दाम और उस दाम में मिलने वाली मात्रा। आख़िरी बदलाव के बाद भी यही जाँच दोहराएँ।</p>
+</section>
+<script>
+(function(){
+ const by=id=>document.getElementById(id),shop=by('shop'),offer=by('offer'),width=by('boardWidth'),boards=by('boards');
+ const samples=Array.from(boards.querySelectorAll('b'));
+ function update(){
+  boards.style.width=width.value+'px';
+  samples.forEach(el=>{el.textContent=shop.value.trim();el.nextElementSibling.textContent=offer.value.trim()});
+  const info=samples.map((el,i)=>{
+   const lines=Math.round(el.getBoundingClientRect().height/parseFloat(getComputedStyle(el).lineHeight));
+   return (i?'Mukta':'Eczar')+' uses '+lines+(lines===1?' line':' lines');
+  });
+  by('boardStatus').textContent=shop.value.trim()?'Available width '+boards.clientWidth+' px. '+info.join('. ')+'.':'Enter a shop name to compare the two headings.';
+ }
+ shop.oninput=offer.oninput=width.onchange=update;
+ by('alternate').onclick=()=>{shop.value='नवीन मोबाइल रिपेयर';offer.value='फ़ोन और टैबलेट की मरम्मत';update()};
+ window.addEventListener('resize',update);
+ update();if(document.fonts)document.fonts.ready.then(update);
+})();
+</script>
