@@ -20,10 +20,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Eczar:wght@600;700&family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="https://cdn.tailwindcss.com/3.4.17"></script>
-<script>
-tailwind.config={theme:{extend:{colors:{brand:{DEFAULT:'#0A6E5A',deep:'#064B3E',ink:'#0F1E1A',soft:'#33433F',mint:'#EEF5F2',line:'#D9E4E0',gold:'#E9A400'}},fontFamily:{sans:['Mukta','system-ui','sans-serif'],display:['Eczar','"Noto Serif Devanagari"','Georgia','serif']}}}};
-</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"WebPage","@id":"https://hindifontgen.in{{ page.url }}#webpage","url":"https://hindifontgen.in{{ page.url }}","name":"{{ page.title | escape }}","isPartOf":{"@id":"https://hindifontgen.in/#website"},"inLanguage":"en-IN","author":{"@id":"https://hindifontgen.in/#author"}},
@@ -109,6 +105,7 @@ table.tb{min-width:34rem}
 }
 </style>
 {% include site-head.html %}
+{% include generator-css.html %}
 </head>
 <body class="bg-white text-brand-ink antialiased">
 <a href="#tool" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-brand-ink">Skip to the generator</a>
@@ -307,7 +304,6 @@ function build(){
       '<div class="flex flex-wrap gap-2" data-actions></div>';
     card.querySelector("[data-n]").textContent=name;
     card.querySelector("[data-g]").textContent=LAB[f.c];
-    card.querySelector(".preview").style.fontFamily="'"+name+"',sans-serif";
     var act=card.querySelector("[data-actions]");
     var btns=[["Copy","act act-primary",copyText,"Copy your text"],
               ["PNG","act",function(){png(name,false);},"Download PNG in "+name],
@@ -316,7 +312,7 @@ function build(){
     btns.forEach(function(a,i){var b=document.createElement("button");if(i===1||i===2)b.setAttribute("data-export","");b.type="button";b.className=a[1];b.textContent=a[0];b.setAttribute("aria-label",a[3]);b.onclick=a[2];act.appendChild(b);});
     grid.appendChild(card);
   });
-  shown=items;buildPager();applyStyles();loadFonts(items);markFailed();
+  shown=items;buildPager();applyStyles();watchPreviews(items);markFailed();
 }
 
 function applyStyles(){
@@ -394,7 +390,7 @@ async function png(name,transparent){
   },"image/png");
 }
 
-function onInput(){$("charCount").textContent=input.value.length;applyStyles();markFailed();clearTimeout(dt);dt=setTimeout(function(){loadFonts(shown);},350);}
+function onInput(){$("charCount").textContent=input.value.length;applyStyles();markFailed();clearTimeout(dt);dt=setTimeout(refreshPreviews,350);}
 input.addEventListener("input",onInput);
 range.addEventListener("input",function(){$("sizeVal").textContent=range.value+"px";applyStyles();});
 fc.addEventListener("input",applyStyles);bc.addEventListener("input",applyStyles);eff.addEventListener("change",applyStyles);

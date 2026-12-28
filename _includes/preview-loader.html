@@ -51,3 +51,40 @@ function loadFonts(items) {
     return active.length === items.length && results.every(Boolean);
   });
 }
+
+// One stylesheet per page, but fetch the actual font files only for nearby
+// previews. Export always calls loadFonts directly, including before a scroll.
+var previewObserver, nearby = [];
+function refreshPreviews() {
+  if (!nearby.length || !input.value.trim()) return;
+  var text = input.value.trim();
+  prepareFonts(shown.filter(function (font) {
+    return !localSources[font.n] && font.p.charAt(0) !== "/" && !unsupported(font.n, text);
+  }));
+  loadFonts(nearby);
+}
+function watchPreviews(items) {
+  if (previewObserver) previewObserver.disconnect();
+  nearby = [];
+  var cards = Array.from(grid.querySelectorAll(".font-card"));
+  function activate(card, font) {
+    card.querySelector(".preview").style.fontFamily = "'" + font.n + "',sans-serif";
+    nearby.push(font);
+  }
+  if (!("IntersectionObserver" in window)) {
+    cards.forEach(function (card, i) { activate(card, items[i]); });
+    refreshPreviews();
+    return;
+  }
+  previewObserver = new IntersectionObserver(function (entries, observer) {
+    if (observer !== previewObserver) return;
+    var count = nearby.length;
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      observer.unobserve(entry.target);
+      activate(entry.target, items[cards.indexOf(entry.target)]);
+    });
+    if (nearby.length !== count) refreshPreviews();
+  }, {rootMargin:"650px 0px"});
+  cards.forEach(function (card) { previewObserver.observe(card); });
+}
