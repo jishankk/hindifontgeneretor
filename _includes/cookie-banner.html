@@ -10,23 +10,25 @@
     box-sizing: border-box;
     padding: 14px 16px;
     background: #ffffff;
-    color: #1b2421;
+    color: #0F1E1A;
+    --hfg-focus: #064B3E;
     border: 1px solid #cfdad6;
     border-top: 3px solid #0A6E5A;
     border-radius: 12px;
     box-shadow: 0 6px 22px rgba(10, 30, 25, 0.16);
-    font-size: 13px;
+    font-size: 16px;
     line-height: 1.5;
-    font-family: inherit;
+    font-family: Mukta, system-ui, sans-serif;
+    overflow-wrap: anywhere;
     display: none;
   }
   #hfg-cc.hfg-show { display: block; max-height: 70vh; overflow-y: auto; }
   #hfg-cc .hfg-title { margin: 0 0 4px; font-weight: 700; font-size: 14px; color: #0A6E5A; }
-  #hfg-cc p { margin: 0 0 10px; }
+  #hfg-cc p { margin: 0 0 10px; color: inherit; }
   #hfg-cc a { color: #0A6E5A; text-decoration: underline; }
-  #hfg-cc .hfg-row { display: flex; gap: 8px; }
+  #hfg-cc .hfg-row { display: flex; flex-wrap: wrap; gap: 8px; }
   #hfg-cc button {
-    flex: 1 1 0;
+    flex: 1 1 5em;
     appearance: none;
     cursor: pointer;
     min-height: 36px;
@@ -39,12 +41,15 @@
   #hfg-cc .hfg-accept { background: #0A6E5A; color: #ffffff; }
   #hfg-cc .hfg-reject { background: #ffffff; color: #0A6E5A; }
   #hfg-cc button:focus-visible,
-  #hfg-cc a:focus-visible { outline: 3px solid #f2b705; outline-offset: 2px; }
+  #hfg-cc a:focus-visible { outline: 3px solid var(--hfg-focus); outline-offset: 2px; }
+  @media (max-height: 420px) {
+    #hfg-cc.hfg-show { max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); }
+  }
   @media (max-width: 480px) {
     #hfg-cc { left: 10px; bottom: 10px; width: 280px; max-width: calc(100vw - 20px); }
   }
   @media (prefers-color-scheme: dark) {
-    #hfg-cc { background: #14201c; color: #e6efec; border-color: #2c403a; border-top-color: #2fb89b; }
+    #hfg-cc { background: #14201c; color: #e6efec; --hfg-focus: #f2b705; border-color: #2c403a; border-top-color: #2fb89b; }
     #hfg-cc .hfg-title, #hfg-cc a { color: #6fd9c0; }
     #hfg-cc .hfg-accept { background: #2fb89b; border-color: #2fb89b; color: #07201a; }
     #hfg-cc .hfg-reject { background: transparent; color: #6fd9c0; border-color: #2fb89b; }
